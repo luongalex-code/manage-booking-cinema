@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CineApp Brand Core Colors -->
+    <color name="primary">#E53935</color>
+    <color name="primary_variant">#D32F2F</color>
+    <color name="primary_light">#FF6F60</color>
+    <color name="primary_container">#FF544C</color>
+    <color name="primary_container_alpha20">#33FF544C</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_primary_container">#5C0005</color>
+    <!-- Secondary & Semantic Success Colors -->
+    <color name="secondary">#34A853</color>
+    <color name="secondary_variant">#2E7D32</color>
+    <color name="secondary_light">#6DDD81</color>
+    <color name="secondary_container">#30A550</color>
+    <color name="secondary_container_alpha20">#3330A550</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="on_secondary_container">#003210</color>
+    <!-- Accent & Highlights -->
+    <color name="rating_star">#FBC02D</color>
+    <color name="tag_t18">#E53935</color>
+    <!-- Dark Canvas & Surface Architecture -->
+    <color name="background">#0F111A</color>
+    <color name="on_background">#E1E1EF</color>
+    <color name="surface">#11131C</color>
+    <color name="surface_dim">#0C0E17</color>
+    <color name="surface_bright">#373943</color>
+    <color name="surface_container_lowest">#0C0E17</color>
+    <color name="surface_container_low">#191B24</color>
+    <color name="surface_container">#1D1F29</color>
+    <color name="surface_container_high">#282933</color>
+    <color name="surface_container_highest">#32343E</color>
+    <color name="card_background">#1D1F29</color>
+    <color name="card_background_elevated">#282933</color>
+    <color name="input_background">#191B24</color>
+    <color name="bottom_nav_background">#11131CE6</color>
+    <!-- Text Typography Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B7BBC9</color>
+    <color name="text_tertiary">#8C909E</color>
+    <color name="text_disabled">#555866</color>
+    <color name="on_surface">#E1E1EF</color>
+    <color name="on_surface_variant">#B7BBC9</color>
+    <!-- Hairlines, Outlines & Scrims -->
+    <color name="outline">#303443</color>
+    <color name="outline_variant">#5B403D</color>
+    <color name="divider">#25293A</color>
+    <color name="scrim">#99000000</color>
+    <!-- Error States -->
+    <color name="error">#FF5449</color>
+    <color name="error_container">#93000A</color>
+    <color name="error_container_alpha30">#4D93000A</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="on_error_container">#FFDAD6</color>
+    <!-- Seat Status Specific Colors -->
+    <color name="seat_available">#191B24</color>
+    <color name="seat_available_border">#303443</color>
+    <color name="seat_selected">#FF544C</color>
+    <color name="seat_booked">#32343E</color>
+    <color name="seat_booked_icon">#646777</color>
+    <!-- Status Bar & Nav Bar -->
+    <color name="status_bar_color">#0F111A</color>
+    <color name="navigation_bar_color">#11131C</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="bg_background">#11131C</color>
+    <color name="bg_surface">#191B24</color>
+    <color name="bg_surface_container">#1D1F29</color>
+    <color name="bg_surface_high">#282933</color>
+    <color name="bg_surface_highest">#32343E</color>
+    <color name="bg_surface_lowest">#0C0E17</color>
+    <color name="status_green">#30A550</color>
+    <color name="status_green_bg">#2030A550</color>
+    <color name="status_red_bg">#25FF544C</color>
+    <color name="text_muted">#8C909E</color>
+    <color name="text_hint">#5B403D</color>
+    <color name="divider_line">#32343E</color>
+    <color name="border_outline">#5B403D</color>
+    <color name="border_subtle">#282933</color>
+    <color name="seat_available_stroke">#32343E</color>
+    <color name="seat_booked_stroke">#32343E</color>
+    <color name="gold_star">#FFC107</color>
+</resources>

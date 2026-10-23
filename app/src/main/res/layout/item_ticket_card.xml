@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_ticket_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_md"
+    android:background="@drawable/bg_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_md">
+    <!-- Top Row: Thumbnail + Title + Total Amount -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <!-- Movie Thumbnail with 2D Badge -->
+        <FrameLayout
+            android:layout_width="72dp"
+            android:layout_height="100dp">
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardBackgroundColor="@color/surface_container_highest"
+                app:cardCornerRadius="@dimen/radius_sm"
+                app:cardElevation="0dp">
+                <ImageView
+                    android:id="@+id/iv_ticket_item_poster"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_poster_placeholder"
+                    android:contentDescription="@string/cd_movie_poster"
+                    android:scaleType="centerCrop" />
+            </androidx.cardview.widget.CardView>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="3dp"
+                android:background="@drawable/bg_card_elevated"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="1dp"
+                android:text="2D"
+                android:textColor="@color/primary"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+        <!-- Ticket Summary Metadata -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tv_ticket_item_status"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tag_showing"
+                android:drawableStart="@drawable/ic_check_circle"
+                android:drawablePadding="4dp"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="@string/ticket_status_booked"
+                android:textColor="@color/secondary_light"
+                tools:text="Đã đặt thành công" />
+            <TextView
+                android:id="@+id/tv_ticket_item_title"
+                style="@style/TextAppearance.CineApp.HeadlineSm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Mai"
+                tools:text="Mai" />
+            <TextView
+                android:id="@+id/tv_ticket_item_genre_duration"
+                style="@style/TextAppearance.CineApp.BodySm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Tâm lý, Tình cảm • 131 phút"
+                android:textColor="@color/text_secondary"
+                tools:text="Tâm lý, Tình cảm • 131 phút" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tổng tiền: "
+                    android:textColor="@color/text_secondary" />
+                <TextView
+                    android:id="@+id/tv_ticket_item_total_price"
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="180.000 đ"
+                    android:textColor="@color/primary"
+                    android:textStyle="bold"
+                    tools:text="180.000 đ" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- Dashed Perforation Line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="@dimen/spacing_sm"
+        android:background="@color/divider" />
+    <!-- Bottom Row: Date/Time + Seat Code + Chevron Action -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_clock"
+                    app:tint="@color/primary" />
+                <TextView
+                    android:id="@+id/tv_ticket_item_datetime"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="09:30 - 15/05/2025"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    tools:text="09:30 - 15/05/2025" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:text="•"
+                    android:textColor="@color/text_disabled" />
+                <TextView
+                    android:id="@+id/tv_ticket_item_hall"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Phòng 01"
+                    android:textColor="@color/text_secondary"
+                    tools:text="Phòng 01" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_seat"
+                    app:tint="@color/text_secondary" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodySm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="Ghế: "
+                    android:textColor="@color/text_secondary" />
+                <TextView
+                    android:id="@+id/tv_ticket_item_seats"
+                    style="@style/TextAppearance.CineApp.BodySm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="A4, A5 (2 vé)"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    tools:text="A4, A5 (2 vé)" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Right Chevron Indicator Icon Circle -->
+        <FrameLayout
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_card_elevated">
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_arrow_right"
+                app:tint="@color/text_secondary" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

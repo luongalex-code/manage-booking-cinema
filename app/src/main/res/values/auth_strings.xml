@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_show_password">Hiện mật khẩu</string>
+    <string name="auth_hide_password">Ẩn mật khẩu</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_register_email_label">Email *</string>
+    <string name="auth_email_hint">Nhập địa chỉ email</string>
+    <string name="auth_email_notice">Bạn có thể cần xác minh email trước khi đăng nhập.</string>
+    <string name="auth_loading">Đang xử lý…</string>
+    <string name="auth_retry_session">Tiếp tục phiên đã lưu</string>
+    <string name="auth_verify_email">Nếu email đủ điều kiện, hệ thống sẽ gửi liên kết xác minh. Hãy kiểm tra hộp thư và thư rác, mở liên kết rồi quay lại đăng nhập. Nếu đã có tài khoản, hãy đăng nhập.</string>
+    <string name="auth_validation_title">Thông báo xác thực</string>
+    <string name="auth_account_title">Tài khoản</string>
+    <string name="auth_logout">Đăng xuất</string>
+    <string name="auth_logout_confirm">Bạn muốn đăng xuất khỏi CineApp trên thiết bị này?</string>
+    <string name="auth_cancel">Hủy</string>
+</resources>

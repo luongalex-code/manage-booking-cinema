@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_movie_card_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_md"
+    android:background="@drawable/bg_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="horizontal"
+    android:padding="12dp">
+    <!-- Movie Poster Image Container (Glide loaded from Supabase) -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="@dimen/poster_card_width"
+        android:layout_height="@dimen/poster_card_height"
+        app:cardBackgroundColor="@color/surface_container_highest"
+        app:cardCornerRadius="@dimen/radius_sm"
+        app:cardElevation="0dp">
+        <ImageView
+            android:id="@+id/ivMoviePoster"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_poster_placeholder"
+            android:contentDescription="@string/cd_movie_poster"
+            android:scaleType="centerCrop" />
+    </androidx.cardview.widget.CardView>
+    <!-- Movie Metadata & Action Column -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <!-- Top Status Badge & Duration Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/tv_movie_status_badge"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tag_showing"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="3dp"
+                android:text="@string/movie_published"
+                android:textColor="@color/secondary_light"
+                tools:text="Đang chiếu" />
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView
+                android:id="@+id/tvMovieDuration"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_clock"
+                android:drawablePadding="4dp"
+                android:textColor="@color/text_secondary"
+                tools:text="131 phút" />
+        </LinearLayout>
+        <!-- Movie Title -->
+        <TextView
+            android:id="@+id/tvMovieTitle"
+            style="@style/TextAppearance.CineApp.HeadlineSm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            tools:text="Mai" />
+        <!-- Genre Description -->
+        <TextView
+            android:id="@+id/tvMovieGenre"
+            style="@style/TextAppearance.CineApp.BodySm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_secondary"
+            tools:text="Tâm lý, Tình cảm" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+        <!-- Bottom Action CTA Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnBookMovie"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:background="@drawable/bg_button_primary"
+            android:drawableStart="@drawable/ic_ticket"
+            android:drawablePadding="6dp"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:text="@string/btn_book_ticket"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_label_md"
+            android:textStyle="bold"
+            tools:text="Đặt vé" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <!-- Top App Bar Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_my_tickets"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/appbar_height"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_low"
+        app:contentInsetStart="@dimen/screen_margin_horizontal"
+        app:contentInsetEnd="@dimen/screen_margin_horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_app_logo" />
+            <TextView
+                style="@style/TextAppearance.CineApp.TitleMd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:text="@string/title_my_tickets" />
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_search"
+                android:padding="6dp"
+                android:src="@drawable/ic_search"
+                app:tint="@color/text_secondary" />
+            <ImageView
+                android:id="@+id/iv_tickets_user_avatar"
+                android:layout_width="@dimen/avatar_size_sm"
+                android:layout_height="@dimen/avatar_size_sm"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:background="@drawable/bg_chip_selected"
+                android:contentDescription="@string/cd_profile_avatar"
+                android:src="@drawable/ic_user"
+                app:tint="@color/white" />
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+    <!-- Scrollable Body -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation_tickets"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_my_tickets">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_margin_horizontal"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_xl">
+            <!-- Subheader: Icon + Title + Count Badge -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_ticket"
+                    app:tint="@color/primary" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.HeadlineSm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:layout_weight="1"
+                    android:text="@string/title_my_tickets" />
+                <TextView
+                    android:id="@+id/tv_total_tickets_count_badge"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_elevated"
+                    android:paddingHorizontal="@dimen/spacing_sm"
+                    android:paddingVertical="4dp"
+                    android:text="2 vé"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+            <!-- Filter Chips Row -->
+            <LinearLayout
+                android:id="@+id/ll_tickets_filter_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_filter_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_chip_selected"
+                    android:paddingHorizontal="@dimen/spacing_md"
+                    android:text="@string/filter_all"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_label_md"
+                    android:textStyle="bold" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_filter_booked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:paddingHorizontal="@dimen/spacing_md"
+                    android:text="@string/filter_booked"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_label_md" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_filter_watched"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:paddingHorizontal="@dimen/spacing_md"
+                    android:text="@string/filter_watched"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_label_md" />
+            </LinearLayout>
+            <!-- Cancellation Policy Banner Notice -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/spacing_md">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_info"
+                    app:tint="@color/primary" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodySm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:layout_weight="1"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/ticket_policy_banner"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+            <!-- RecyclerView of Tickets -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_tickets_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="2"
+                tools:listitem="@layout/item_ticket_card" />
+            <!-- Empty State Container -->
+            <LinearLayout
+                android:id="@+id/ll_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:background="@drawable/bg_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_xl"
+                android:visibility="gone"
+                tools:visibility="gone">
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_card_elevated"
+                    android:contentDescription="@null"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_ticket"
+                    app:tint="@color/text_tertiary" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="@string/ticket_empty_title" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodySm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:gravity="center"
+                    android:text="@string/ticket_empty_desc"
+                    android:textColor="@color/text_tertiary" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <!-- Bottom Navigation Bar -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation_tickets"
+        style="@style/Widget.CineApp.BottomNavigationView"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/bottom_nav_height"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/bottom_nav_menu" />
+</androidx.constraintlayout.widget.ConstraintLayout>

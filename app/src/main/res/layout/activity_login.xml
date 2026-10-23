@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/loginRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="36dp"
+        android:paddingBottom="@dimen/spacing_xl">
+
+        <!-- Header Section: Logo + App Title + Subtitle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!-- App Logo Container -->
+            <FrameLayout
+                android:id="@+id/fl_logo_container"
+                android:layout_width="@dimen/logo_size_login"
+                android:layout_height="@dimen/logo_size_login"
+                android:background="@drawable/bg_card_elevated">
+
+                <ImageView
+                    android:id="@+id/iv_logo"
+                    android:layout_width="@dimen/logo_icon_size"
+                    android:layout_height="@dimen/logo_icon_size"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_app_logo" />
+            </FrameLayout>
+
+            <!-- Welcome Title -->
+            <TextView
+                android:id="@+id/tv_login_title"
+                style="@style/TextAppearance.CineApp.HeadlineLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center"
+                android:text="@string/login_welcome_title" />
+
+            <!-- Welcome Subtitle -->
+            <TextView
+                android:id="@+id/tv_login_subtitle"
+                style="@style/TextAppearance.CineApp.BodyMd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:gravity="center"
+                android:text="@string/login_welcome_desc"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <!-- Form Card Container -->
+        <LinearLayout
+            android:id="@+id/ll_login_form_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_lg">
+
+            <!-- Username / Email Label -->
+            <TextView
+                android:id="@+id/tv_label_username"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/auth_email_label"
+                android:textColor="@color/text_primary" />
+
+            <!-- Username Input Field -->
+            <LinearLayout
+                android:id="@+id/ll_input_username"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:background="@drawable/bg_input"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/spacing_md">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_mail"
+                    app:tint="@color/text_tertiary" />
+
+                <EditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:autofillHints="emailAddress"
+                    android:background="@null"
+                    android:hint="@string/auth_email_hint"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_disabled"
+                    android:textSize="@dimen/text_body_md" />
+            </LinearLayout>
+
+            <!-- Password Label Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tv_label_password"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_password"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:id="@+id/tv_label_required"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_required"
+                    android:textColor="@color/text_tertiary" />
+            </LinearLayout>
+
+            <!-- Password Input Field -->
+            <LinearLayout
+                android:id="@+id/ll_input_password"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/input_height"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:background="@drawable/bg_input"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/spacing_md">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_lock"
+                    app:tint="@color/text_tertiary" />
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:layout_weight="1"
+                    android:autofillHints="password"
+                    android:background="@null"
+                    android:hint="@string/hint_password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_disabled"
+                    android:textSize="@dimen/text_body_md" />
+
+                <ImageView
+                    android:id="@+id/iv_toggle_password"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@string/cd_toggle_password"
+                    android:src="@drawable/ic_eye_off"
+                    app:tint="@color/text_tertiary" />
+            </LinearLayout>
+
+            <!-- Validation Feedback Banner -->
+            <LinearLayout
+                android:id="@+id/llValidationBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:background="@drawable/bg_card_elevated"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/spacing_sm"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/iv_validation_icon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_info"
+                    app:tint="@color/primary_container" />
+
+                <TextView
+                    android:id="@+id/tvValidationText"
+                    style="@style/TextAppearance.CineApp.BodySm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_sm"
+                    android:layout_weight="1"
+                    android:text="@string/error_fill_all_fields"
+                    android:textColor="@color/primary_container" />
+            </LinearLayout>
+
+            <!-- Loading Indicator -->
+            <ProgressBar
+                android:id="@+id/progressLogin"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:contentDescription="@string/auth_loading"
+                android:visibility="gone" />
+
+            <!-- Login Primary Action Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/btn_height_primary"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:background="@drawable/bg_button_primary"
+                android:drawableEnd="@drawable/ic_arrow_right"
+                android:paddingHorizontal="@dimen/spacing_lg"
+                android:text="@string/btn_login"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_label_lg"
+                android:textStyle="bold" />
+
+            <!-- Secondary Action Button: Restore Session -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRestoreSession"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="@string/auth_retry_session"
+                android:textColor="@color/text_primary"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Register Link Navigation Row -->
+        <LinearLayout
+            android:id="@+id/ll_register_link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_no_account_prompt"
+                style="@style/TextAppearance.CineApp.BodyMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/prompt_no_account" />
+
+            <TextView
+                android:id="@+id/tvRegisterLink"
+                style="@style/TextAppearance.CineApp.TitleMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:text="@string/btn_register_now"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

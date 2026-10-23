@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/showtimesRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <!-- Top App Bar Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_showtimes"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/appbar_height"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_low"
+        app:contentInsetStart="@dimen/screen_margin_horizontal"
+        app:contentInsetEnd="@dimen/screen_margin_horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageButton
+                android:id="@+id/btn_back_showtimes"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/text_primary" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_app_logo" />
+            <TextView
+                style="@style/TextAppearance.CineApp.TitleMd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:text="@string/title_showtimes" />
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_more_options"
+                android:src="@drawable/ic_more_vert"
+                app:tint="@color/text_secondary" />
+            <ImageView
+                android:layout_width="@dimen/avatar_size_sm"
+                android:layout_height="@dimen/avatar_size_sm"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:background="@drawable/bg_chip_selected"
+                android:contentDescription="@string/cd_profile_avatar"
+                android:src="@drawable/ic_user"
+                app:tint="@color/white" />
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_showtimes"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/fl_showtimes_bottom_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_showtimes">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_margin_horizontal"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_xl">
+            <!-- Movie Summary Card -->
+            <LinearLayout
+                android:id="@+id/ll_movie_summary_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/spacing_md">
+                <!-- Movie Thumbnail with T18 Badge -->
+                <FrameLayout
+                    android:layout_width="64dp"
+                    android:layout_height="88dp">
+                    <ImageView
+                        android:id="@+id/iv_showtime_movie_poster"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_poster_placeholder"
+                        android:contentDescription="@string/cd_movie_poster"
+                        android:scaleType="centerCrop" />
+                    <TextView
+                        android:id="@+id/tv_showtime_movie_age"
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_margin="4dp"
+                        android:background="@drawable/bg_tag_age"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="1dp"
+                        android:text="T18"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <!-- Movie Metadata Details -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tv_showtime_movie_format"
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_card_elevated"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="2dp"
+                            android:text="@string/tag_subtitled"
+                            android:textColor="@color/secondary_light" />
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginStart="@dimen/spacing_sm"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_star" />
+                        <TextView
+                            android:id="@+id/tv_showtime_movie_rating"
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:text="8.6"
+                            android:textColor="@color/text_primary" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/tv_showtime_movie_title"
+                        style="@style/TextAppearance.CineApp.HeadlineSm"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Mai"
+                        tools:text="Mai" />
+                    <TextView
+                        android:id="@+id/tv_showtime_movie_genre"
+                        style="@style/TextAppearance.CineApp.BodySm"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Tâm lý, Tình cảm" />
+                    <TextView
+                        android:id="@+id/tv_showtime_movie_duration"
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:drawableStart="@drawable/ic_clock"
+                        android:drawablePadding="4dp"
+                        android:text="131 phút"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Date Selector Section Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="@color/primary" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/select_screening_date" />
+                <TextView
+                    android:id="@+id/tv_month_year_header"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="THÁNG 05/2025"
+                    android:textColor="@color/text_tertiary" />
+            </LinearLayout>
+            <!-- Horizontal Date Picker RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_dates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="5"
+                tools:listitem="@layout/item_date_card" />
+            <!-- Showtimes List Section Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_movie"
+                    app:tint="@color/primary" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/screening_schedule_list" />
+                <TextView
+                    android:id="@+id/tv_selected_date_indicator"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Thứ Tư, 15/05"
+                    android:textColor="@color/secondary_light"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <!-- Showtimes RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_showtimes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="4"
+                tools:listitem="@layout/item_showtime_slot" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <!-- Sticky Bottom Bar -->
+    <LinearLayout
+        android:id="@+id/fl_showtimes_bottom_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_bottom_nav"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingVertical="@dimen/spacing_sm"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp">
+            <TextView
+                android:id="@+id/tv_summary_selected_slot"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="09:30 • Phòng 01 (Cinema Hall 1)"
+                android:textColor="@color/text_primary" />
+            <TextView
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_check_circle"
+                android:drawablePadding="4dp"
+                android:text="@string/valid_showtime"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_continue_to_seats"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_primary"
+            android:background="@drawable/bg_button_primary"
+            android:drawableEnd="@drawable/ic_arrow_right"
+            android:paddingHorizontal="@dimen/spacing_lg"
+            android:text="@string/btn_continue_seat_selection"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_label_lg"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Loading State Indicator -->
+    <ProgressBar
+        android:id="@+id/progressShowtimes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/movie_loading"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_showtimes" />
+
+    <!-- Empty State View -->
+    <TextView
+        android:id="@+id/tvShowtimesEmpty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="@string/showtimes_empty"
+        android:textColor="@color/text_muted"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_showtimes" />
+
+    <!-- Error State Container -->
+    <LinearLayout
+        android:id="@+id/showtimesErrorContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_showtimes">
+
+        <TextView
+            android:id="@+id/tvShowtimesError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:textColor="@color/text_primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetryShowtimes"
+            style="@style/Widget.CineApp.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/movie_retry" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

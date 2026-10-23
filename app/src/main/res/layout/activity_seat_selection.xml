@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <!-- Top App Bar Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_seats"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/appbar_height"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_low"
+        app:contentInsetStart="@dimen/screen_margin_horizontal"
+        app:contentInsetEnd="@dimen/screen_margin_horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageButton
+                android:id="@+id/btn_back_seats"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/text_primary" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_app_logo" />
+            <TextView
+                style="@style/TextAppearance.CineApp.TitleMd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:text="@string/title_seat_selection" />
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_more_options"
+                android:src="@drawable/ic_more_vert"
+                app:tint="@color/text_secondary" />
+            <ImageView
+                android:layout_width="@dimen/avatar_size_sm"
+                android:layout_height="@dimen/avatar_size_sm"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:background="@drawable/bg_chip_selected"
+                android:contentDescription="@string/cd_profile_avatar"
+                android:src="@drawable/ic_user"
+                app:tint="@color/white" />
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+    <!-- Scrollable Seat Arrangement View -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_seats"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/fl_seats_bottom_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_seats">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_margin_horizontal"
+            android:paddingTop="@dimen/spacing_sm"
+            android:paddingBottom="@dimen/spacing_xl">
+            <!-- Movie Header Brief Card -->
+            <LinearLayout
+                android:id="@+id/ll_seat_movie_brief"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/spacing_md">
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_card_elevated"
+                    android:contentDescription="@null"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_movie"
+                    app:tint="@color/primary" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tv_seat_screen_movie_title"
+                            style="@style/TextAppearance.CineApp.TitleMd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mai"
+                            tools:text="Mai" />
+                        <TextView
+                            android:id="@+id/tv_seat_screen_movie_age"
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_card_elevated"
+                            android:paddingHorizontal="4dp"
+                            android:paddingVertical="1dp"
+                            android:text="T18"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/tv_seat_screen_showtime_meta"
+                        style="@style/TextAppearance.CineApp.BodySm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="09:30 • 15/05/2025 • Phòng 01"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tv_seat_screen_duration"
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag_showing"
+                    android:drawableStart="@drawable/ic_clock"
+                    android:drawablePadding="2dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="4dp"
+                    android:text="131 ph"
+                    android:textColor="@color/secondary_light" />
+            </LinearLayout>
+            <!-- Screen Projection Curve Graphic Indicator -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+                <View
+                    android:id="@+id/view_screen_arch"
+                    android:layout_width="260dp"
+                    android:layout_height="4dp"
+                    android:background="@color/primary_light" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:letterSpacing="0.15"
+                    android:text="@string/screen_projection"
+                    android:textColor="@color/text_tertiary" />
+            </LinearLayout>
+            <!-- Status Legend Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <!-- Legend 1: Available -->
+                <View
+                    android:layout_width="@dimen/seat_legend_box_size"
+                    android:layout_height="@dimen/seat_legend_box_size"
+                    android:background="@drawable/bg_seat_available" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/seat_status_available"
+                    android:textColor="@color/text_secondary" />
+                <!-- Legend 2: Selected -->
+                <View
+                    android:layout_width="@dimen/seat_legend_box_size"
+                    android:layout_height="@dimen/seat_legend_box_size"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:background="@drawable/bg_seat_selected" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/seat_status_selected"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+                <!-- Legend 3: Booked -->
+                <View
+                    android:layout_width="@dimen/seat_legend_box_size"
+                    android:layout_height="@dimen/seat_legend_box_size"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:background="@drawable/bg_seat_booked" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/seat_status_booked"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+            <!-- Dynamic Seat Layout Container -->
+            <!-- Stable ID for Java / Codex dynamic database seat grid inflation -->
+            <LinearLayout
+                android:id="@+id/ll_seat_matrix_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:background="@drawable/bg_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_md"
+                tools:minHeight="240dp" />
+            <!-- Seat Interaction Hint -->
+            <TextView
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:drawableStart="@drawable/ic_info"
+                android:drawablePadding="4dp"
+                android:text="@string/seat_selection_hint"
+                android:textColor="@color/text_tertiary" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <!-- Sticky Bottom Summary Bar & Action Button -->
+    <LinearLayout
+        android:id="@+id/fl_seats_bottom_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_bottom_nav"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingVertical="@dimen/spacing_sm"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="8dp">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_selected_seats_summary"
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="A4, A5 (2 vé)"
+                    tools:text="A4, A5 (2 vé)" />
+                <TextView
+                    android:id="@+id/tv_unit_price_info"
+                    style="@style/TextAppearance.CineApp.BodySm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Đơn giá: 90.000 đ / vé" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="vertical">
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/total_payment"
+                    android:textColor="@color/text_tertiary" />
+                <TextView
+                    android:id="@+id/tv_total_price"
+                    style="@style/TextAppearance.CineApp.HeadlineSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="180.000 đ"
+                    android:textColor="@color/primary"
+                    tools:text="180.000 đ" />
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_continue_to_confirm"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_primary"
+            android:background="@drawable/bg_button_primary"
+            android:drawableEnd="@drawable/ic_arrow_right"
+            android:paddingHorizontal="@dimen/spacing_lg"
+            android:text="TIẾP TỤC (2 GHẾ)"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_label_lg"
+            android:textStyle="bold" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

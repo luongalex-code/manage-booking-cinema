@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ================================================================= -->
+    <!-- 1. THEME GỐC DỰ ÁN (BẢO TOÀN VÀ TÍCH HỢP CHO PROJECT_FINAL_CINEMA) -->
+    <!-- ================================================================= -->
+    <style name="Theme.project_final_cinema" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="android:windowBackground">@color/bg_background</item>
+        <item name="android:colorBackground">@color/bg_background</item>
+        <item name="colorSurface">@color/bg_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/bg_background</item>
+        <item name="android:navigationBarColor">@color/bg_background</item>
+    </style>
+    <style name="Theme.Project_final_cinema" parent="Theme.project_final_cinema" />
+    <!-- ================================================================= -->
+    <!-- 2. BASE CINEAPP DARK THEME DÀNH RIÊNG CHO MÀN HÌNH KHÁCH HÀNG     -->
+    <!-- ================================================================= -->
+    <!-- Nút bấm chính CineApp (52dp, góc bo 12dp, nổi bật) -->
+    <!-- Nút viền ngoài / Nút phụ (Outlined Button 48dp) -->
+    <!-- Trường nhập văn bản TextInputLayout (Bo góc 12dp) -->
+    <style name="Widget.CineApp.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/divider_line</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxBackgroundColor">@color/bg_surface</item>
+        <item name="hintTextColor">@color/text_muted</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="startIconTint">@color/text_muted</item>
+        <item name="endIconTint">@color/text_muted</item>
+    </style>
+    <!-- Thẻ CardView phong cách Dark Cinema -->
+    <style name="Base.Theme.Project_final_cinema" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+</resources>

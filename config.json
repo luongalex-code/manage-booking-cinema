@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cineapp-filesystem": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:\\Users\\luongtrieudi\\AndroidStudioProjects\\project_final_cinema"
+      ]
+    }
+  }
+}

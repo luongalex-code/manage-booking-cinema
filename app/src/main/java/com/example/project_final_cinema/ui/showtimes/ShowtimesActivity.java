@@ -1,0 +1,303 @@
+package com.example.project_final_cinema.ui.showtimes;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.bumptech.glide.Glide;
+import com.example.project_final_cinema.R;
+import com.example.project_final_cinema.model.Cinema;
+import com.example.project_final_cinema.model.Movie;
+import com.example.project_final_cinema.model.ScreeningRoom;
+import com.example.project_final_cinema.model.Showtime;
+import com.example.project_final_cinema.model.ShowtimeDate;
+import com.example.project_final_cinema.session.SessionManager;
+import com.example.project_final_cinema.ui.auth.LoginActivity;
+import com.example.project_final_cinema.ui.home.PosterUrlResolver;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+public class ShowtimesActivity extends AppCompatActivity {
+    public static final String EXTRA_MOVIE_ID = "movie_id";
+
+    private ShowtimesViewModel viewModel;
+    private View scrollShowtimes;
+    private View bottomBar;
+    private View progress;
+    private View emptyView;
+    private View errorContainer;
+    private TextView errorText;
+    private Button retryButton;
+
+    private View movieSummaryCard;
+    private ImageView moviePoster;
+    private TextView tvMovieAge;
+    private TextView tvMovieFormat;
+    private TextView tvMovieRating;
+    private TextView tvMovieTitle;
+    private TextView tvMovieGenre;
+    private TextView tvMovieDuration;
+
+    private TextView tvMonthYearHeader;
+    private RecyclerView rvDates;
+    private DateAdapter dateAdapter;
+
+    private TextView tvSelectedDateIndicator;
+    private RecyclerView rvShowtimes;
+    private ShowtimeSlotAdapter showtimeSlotAdapter;
+
+    private TextView tvSummarySelectedSlot;
+    private Button btnContinueToSeats;
+    private boolean leavingForLogin;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (requireLogin()) return;
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_showtimes);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.showtimesRoot), (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.ime());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
+
+        initViews();
+        setupRecyclerViews();
+        setupListeners();
+
+        viewModel = new ViewModelProvider(this, new ShowtimesViewModel.Factory(getApplicationContext()))
+                .get(ShowtimesViewModel.class);
+
+        observeViewModel();
+
+        String movieId = getIntent().getStringExtra(EXTRA_MOVIE_ID);
+        viewModel.loadShowtimes(movieId);
+    }
+
+    private void initViews() {
+        scrollShowtimes = findViewById(R.id.scroll_showtimes);
+        bottomBar = findViewById(R.id.fl_showtimes_bottom_bar);
+        progress = findViewById(R.id.progressShowtimes);
+        emptyView = findViewById(R.id.tvShowtimesEmpty);
+        errorContainer = findViewById(R.id.showtimesErrorContainer);
+        errorText = findViewById(R.id.tvShowtimesError);
+        retryButton = findViewById(R.id.btnRetryShowtimes);
+
+        movieSummaryCard = findViewById(R.id.ll_movie_summary_card);
+        moviePoster = findViewById(R.id.iv_showtime_movie_poster);
+        tvMovieAge = findViewById(R.id.tv_showtime_movie_age);
+        tvMovieFormat = findViewById(R.id.tv_showtime_movie_format);
+        tvMovieRating = findViewById(R.id.tv_showtime_movie_rating);
+        tvMovieTitle = findViewById(R.id.tv_showtime_movie_title);
+        tvMovieGenre = findViewById(R.id.tv_showtime_movie_genre);
+        tvMovieDuration = findViewById(R.id.tv_showtime_movie_duration);
+
+        tvMonthYearHeader = findViewById(R.id.tv_month_year_header);
+        rvDates = findViewById(R.id.rv_dates);
+
+        tvSelectedDateIndicator = findViewById(R.id.tv_selected_date_indicator);
+        rvShowtimes = findViewById(R.id.rv_showtimes);
+
+        tvSummarySelectedSlot = findViewById(R.id.tv_summary_selected_slot);
+        btnContinueToSeats = findViewById(R.id.btn_continue_to_seats);
+    }
+
+    private void setupRecyclerViews() {
+        dateAdapter = new DateAdapter(dateModel -> viewModel.selectDate(dateModel));
+        rvDates.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        rvDates.setAdapter(dateAdapter);
+
+        showtimeSlotAdapter = new ShowtimeSlotAdapter(showtime -> viewModel.selectShowtime(showtime));
+        rvShowtimes.setLayoutManager(new LinearLayoutManager(this));
+        rvShowtimes.setAdapter(showtimeSlotAdapter);
+    }
+
+    private void setupListeners() {
+        findViewById(R.id.btn_back_showtimes).setOnClickListener(v -> finish());
+        retryButton.setOnClickListener(v -> viewModel.retry());
+
+        if (btnContinueToSeats != null) {
+            btnContinueToSeats.setEnabled(false);
+            btnContinueToSeats.setText("Chọn ghế (Chưa khả dụng - Task T07)");
+            btnContinueToSeats.setOnClickListener(v ->
+                    Toast.makeText(this, "Tính năng chọn ghế sẽ khả dụng ở Task T07.", Toast.LENGTH_SHORT).show());
+        }
+    }
+
+    private void observeViewModel() {
+        viewModel.getMovie().observe(this, this::bindMovieSummary);
+        viewModel.getDateList().observe(this, dates -> {
+            ShowtimeDate currentSelected = viewModel.getSelectedDate().getValue();
+            String selectedYmd = currentSelected != null ? currentSelected.getDateYmd() : null;
+            dateAdapter.setDates(dates, selectedYmd);
+        });
+
+        viewModel.getSelectedDate().observe(this, dateModel -> {
+            if (dateModel != null) {
+                tvMonthYearHeader.setText("THÁNG " + dateModel.getMonthYear());
+                String dayLabel = dateModel.getDayOfWeek() + ", " + dateModel.getDayOfMonth() + "/" + dateModel.getMonthYear();
+                tvSelectedDateIndicator.setText(dayLabel);
+                dateAdapter.setSelectedDateYmd(dateModel.getDateYmd());
+            }
+        });
+
+        viewModel.getShowtimesForDate().observe(this, showtimes -> {
+            Showtime currentSelected = viewModel.getSelectedShowtime().getValue();
+            String selectedId = currentSelected != null ? currentSelected.getId() : null;
+            showtimeSlotAdapter.setShowtimes(showtimes, selectedId);
+        });
+
+        viewModel.getSelectedShowtime().observe(this, showtime -> {
+            bindSelectedShowtime(showtime);
+            String selectedId = showtime != null ? showtime.getId() : null;
+            showtimeSlotAdapter.setSelectedShowtimeId(selectedId);
+        });
+
+        viewModel.getLoadingState().observe(this, ignored -> renderState());
+        viewModel.getErrorMessage().observe(this, ignored -> renderState());
+        viewModel.getEmptyState().observe(this, ignored -> renderState());
+    }
+
+    private void bindMovieSummary(Movie movie) {
+        if (movieSummaryCard == null) return;
+        if (movie == null) {
+            movieSummaryCard.setVisibility(View.GONE);
+            return;
+        }
+        movieSummaryCard.setVisibility(View.VISIBLE);
+
+        String name = movie.getTitle();
+        if (name == null || name.trim().isEmpty()) {
+            name = getString(R.string.movie_untitled);
+        }
+        tvMovieTitle.setText(name);
+
+        String ageRating = movie.getAgeRating();
+        if (ageRating != null && !ageRating.trim().isEmpty()) {
+            tvMovieAge.setText(ageRating.trim());
+            tvMovieAge.setVisibility(View.VISIBLE);
+        } else {
+            tvMovieAge.setVisibility(View.GONE);
+        }
+
+        Integer duration = movie.getDurationMinutes();
+        if (duration != null && duration > 0) {
+            tvMovieDuration.setText(getString(R.string.movie_duration, duration));
+            tvMovieDuration.setVisibility(View.VISIBLE);
+        } else {
+            tvMovieDuration.setVisibility(View.GONE);
+        }
+
+        String country = movie.getCountryCode();
+        if (country != null && !country.trim().isEmpty()) {
+            tvMovieGenre.setText(country.trim().toUpperCase(Locale.ROOT));
+            tvMovieGenre.setVisibility(View.VISIBLE);
+        } else {
+            tvMovieGenre.setVisibility(View.GONE);
+        }
+
+        if (tvMovieFormat != null) tvMovieFormat.setVisibility(View.GONE);
+        if (tvMovieRating != null) tvMovieRating.setVisibility(View.GONE);
+
+        Glide.with(this)
+                .load(PosterUrlResolver.resolve(movie.getPosterPath()))
+                .placeholder(R.drawable.movie_poster_placeholder)
+                .error(R.drawable.movie_poster_placeholder)
+                .fallback(R.drawable.movie_poster_placeholder)
+                .centerCrop()
+                .into(moviePoster);
+    }
+
+    private void bindSelectedShowtime(Showtime showtime) {
+        if (showtime == null) {
+            tvSummarySelectedSlot.setText("Vui lòng chọn suất chiếu");
+            return;
+        }
+
+        String timeStr = showtime.getFormattedStartTime();
+        if (timeStr == null || timeStr.isEmpty()) timeStr = "00:00";
+
+        String room = showtime.getRoomName();
+        String cinema = showtime.getCinemaName();
+        String hallInfo;
+        if (!cinema.isEmpty() && !room.isEmpty()) {
+            hallInfo = room + " (" + cinema + ")";
+        } else if (!room.isEmpty()) {
+            hallInfo = room;
+        } else if (!cinema.isEmpty()) {
+            hallInfo = cinema;
+        } else {
+            hallInfo = "Phòng chiếu";
+        }
+
+        tvSummarySelectedSlot.setText(timeStr + " • " + hallInfo);
+    }
+
+    private void renderState() {
+        boolean loading = Boolean.TRUE.equals(viewModel.getLoadingState().getValue());
+        boolean empty = Boolean.TRUE.equals(viewModel.getEmptyState().getValue());
+        String error = viewModel.getErrorMessage().getValue();
+
+        scrollShowtimes.setVisibility(View.VISIBLE);
+        bottomBar.setVisibility(View.VISIBLE);
+
+        progress.setVisibility(loading ? View.VISIBLE : View.GONE);
+
+        boolean showError = !loading && error != null && !empty;
+        errorContainer.setVisibility(showError ? View.VISIBLE : View.GONE);
+        if (showError) {
+            errorText.setText(error);
+        }
+
+        boolean showEmpty = !loading && error == null && empty;
+        emptyView.setVisibility(showEmpty ? View.VISIBLE : View.GONE);
+
+        boolean showShowtimesList = !loading && error == null && !empty;
+        rvShowtimes.setVisibility(showShowtimesList ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        requireLogin();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.revalidateSelection();
+        }
+    }
+
+    private boolean requireLogin() {
+        SessionManager session = SessionManager.getInstance(getApplicationContext());
+        if (session.getAccessToken() == null) {
+            openLogin();
+            return true;
+        }
+        return false;
+    }
+
+    private void openLogin() {
+        if (leavingForLogin) return;
+        leavingForLogin = true;
+        startActivity(new Intent(this, LoginActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        finish();
+    }
+}

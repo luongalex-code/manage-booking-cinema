@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="12dp"
+        android:paddingBottom="@dimen/spacing_xl">
+        <!-- Top Navigation Bar -->
+        <ImageButton
+            android:id="@+id/btn_back_ticket_detail"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_back"
+            android:src="@drawable/ic_arrow_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary" />
+        <ImageView
+            android:id="@+id/iv_ticket_detail_logo"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_app_logo"
+            app:layout_constraintBottom_toBottomOf="@id/btn_back_ticket_detail"
+            app:layout_constraintStart_toEndOf="@id/btn_back_ticket_detail"
+            app:layout_constraintTop_toTopOf="@id/btn_back_ticket_detail" />
+        <TextView
+            android:id="@+id/tv_ticket_detail_toolbar_title"
+            style="@style/TextAppearance.CineApp.TitleMd"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:text="@string/title_ticket_detail"
+            app:layout_constraintBottom_toBottomOf="@id/btn_back_ticket_detail"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/iv_ticket_detail_logo"
+            app:layout_constraintTop_toTopOf="@id/btn_back_ticket_detail" />
+        <!-- Status Feedback Banner -->
+        <LinearLayout
+            android:id="@+id/ll_ticket_status_banner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/bg_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingVertical="@dimen/spacing_sm"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_back_ticket_detail">
+            <TextView
+                style="@style/TextAppearance.CineApp.BodyMd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/ticket_status_label" />
+            <TextView
+                android:id="@+id/tv_ticket_status_badge"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tag_showing"
+                android:drawableStart="@drawable/ic_check_circle"
+                android:drawablePadding="4dp"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="4dp"
+                android:text="@string/ticket_status_active"
+                android:textColor="@color/secondary_light"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <!-- Stitched Cinema Ticket Card -->
+        <LinearLayout
+            android:id="@+id/ll_ticket_stitched_card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_ticket_status_banner">
+            <!-- Movie Visual Header on Ticket -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/ticket_header_poster_height">
+                <ImageView
+                    android:id="@+id/iv_ticket_detail_poster"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_poster_placeholder"
+                    android:contentDescription="@string/cd_movie_poster"
+                    android:scaleType="centerCrop" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_banner_gradient" />
+                <!-- Header Top Details -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_margin="@dimen/spacing_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <TextView
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card_elevated"
+                        android:drawableStart="@drawable/ic_movie"
+                        android:drawablePadding="4dp"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="3dp"
+                        android:text="@string/standard_theater_pass"
+                        android:textColor="@color/text_primary" />
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+                    <TextView
+                        android:id="@+id/tv_ticket_code"
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card_elevated"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="3dp"
+                        android:text="MÃ: #CNP-89214"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+                <!-- Movie Title Banner on Ticket -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:layout_margin="@dimen/spacing_md"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tv_ticket_movie_title"
+                            style="@style/TextAppearance.CineApp.HeadlineSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mai"
+                            tools:text="Mai" />
+                        <TextView
+                            android:id="@+id/tv_ticket_format_badge"
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_xs"
+                            android:background="@drawable/bg_tag_age"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="1dp"
+                            android:text="@string/tag_subtitled"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/tv_ticket_duration_age"
+                        style="@style/TextAppearance.CineApp.BodySm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="131 phút • T18 (Dành cho khán giả từ 18 tuổi)"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+            </FrameLayout>
+            <!-- Upper Body Details -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_md">
+                <!-- Cinema Room Location Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_elevated"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_md">
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_card"
+                        android:contentDescription="@null"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_movie"
+                        app:tint="@color/primary" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_cinema_hall"
+                            android:textColor="@color/text_tertiary" />
+                        <TextView
+                            android:id="@+id/tv_ticket_hall_name"
+                            style="@style/TextAppearance.CineApp.TitleMd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="CineApp - Phòng 01"
+                            tools:text="CineApp - Phòng 01" />
+                        <TextView
+                            style="@style/TextAppearance.CineApp.BodySm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/cinema_address" />
+                    </LinearLayout>
+                </LinearLayout>
+                <!-- Date & Showtime Matrix Grid -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:orientation="horizontal">
+                    <!-- Date Block -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card_elevated"
+                        android:orientation="vertical"
+                        android:padding="@dimen/spacing_md">
+                        <TextView
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawableStart="@drawable/ic_calendar"
+                            android:drawablePadding="4dp"
+                            android:text="@string/label_screening_date"
+                            android:textColor="@color/text_tertiary" />
+                        <TextView
+                            android:id="@+id/tv_ticket_screening_date"
+                            style="@style/TextAppearance.CineApp.TitleMd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="15/05/2025"
+                            tools:text="15/05/2025" />
+                        <TextView
+                            android:id="@+id/tv_ticket_day_name"
+                            style="@style/TextAppearance.CineApp.BodySm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Thứ Năm" />
+                    </LinearLayout>
+                    <!-- Time Block -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card_elevated"
+                        android:orientation="vertical"
+                        android:padding="@dimen/spacing_md">
+                        <TextView
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawableStart="@drawable/ic_clock"
+                            android:drawablePadding="4dp"
+                            android:text="@string/label_screening_time"
+                            android:textColor="@color/primary"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tv_ticket_screening_time"
+                            style="@style/TextAppearance.CineApp.HeadlineSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="09:30"
+                            android:textColor="@color/primary"
+                            tools:text="09:30" />
+                        <TextView
+                            style="@style/TextAppearance.CineApp.BodySm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Suất sáng" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Perforation Dash Divider Line -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginVertical="4dp"
+                android:background="@color/divider" />
+            <!-- Lower Stub: Seats, Total Price, Dynamic QR Code -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_md">
+                <!-- Seats Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_elevated"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_md">
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_seat"
+                        app:tint="@color/primary" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_seat_positions"
+                            android:textColor="@color/text_tertiary" />
+                        <TextView
+                            style="@style/TextAppearance.CineApp.BodySm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/seat_type_adjacent" />
+                    </LinearLayout>
+                    <!-- Seat Badges -->
+                    <LinearLayout
+                        android:id="@+id/ll_ticket_seat_badges"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_chip_selected"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:text="A4"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_chip_selected"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:text="A5"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+                <!-- Total Ticket Price Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <TextView
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/total_ticket_price_label"
+                        android:textColor="@color/text_secondary"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tv_ticket_total_price"
+                        style="@style/TextAppearance.CineApp.HeadlineMd"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="180.000 đ"
+                        android:textColor="@color/secondary_light"
+                        tools:text="180.000 đ" />
+                </LinearLayout>
+                <!-- QR Code Dynamic Container (No fake QR hardcoded) -->
+                <FrameLayout
+                    android:id="@+id/fl_qr_code_container"
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:background="@drawable/bg_card_elevated">
+                    <ImageView
+                        android:id="@+id/iv_dynamic_qr_code"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cd_qr_code"
+                        android:scaleType="fitCenter" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Cancellation Notice Box -->
+        <LinearLayout
+            android:id="@+id/ll_cancel_policy_box"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/bg_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_md"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_ticket_stitched_card">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_info"
+                app:tint="@color/primary" />
+            <TextView
+                style="@style/TextAppearance.CineApp.BodySm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:text="@string/ticket_cancellation_policy_desc"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+        <!-- Cancellation Action Button Container -->
+        <LinearLayout
+            android:id="@+id/ll_cancel_ticket_action"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_cancel_policy_box">
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_cancel_ticket"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/btn_height_primary"
+                android:background="@drawable/bg_button_danger"
+                android:drawableStart="@drawable/ic_close"
+                android:drawablePadding="@dimen/spacing_sm"
+                android:paddingHorizontal="@dimen/spacing_lg"
+                android:text="@string/btn_cancel_ticket"
+                android:textColor="@color/error"
+                android:textSize="@dimen/text_label_lg"
+                android:textStyle="bold" />
+            <TextView
+                style="@style/TextAppearance.CineApp.BodySm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:text="@string/cancel_ticket_subtext"
+                android:textColor="@color/text_tertiary" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

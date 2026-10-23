@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movie_loading">Đang tải phim</string>
+    <string name="movie_empty">Hiện chưa có phim được công bố</string>
+    <string name="movie_search_empty">Không tìm thấy phim phù hợp</string>
+    <string name="movie_retry">Thử lại</string>
+    <string name="movie_published">Đã công bố</string>
+    <string name="movie_untitled">Chưa có tên phim</string>
+    <string name="movie_duration">%1$d phút</string>
+    <string name="movie_metadata_missing">Chưa có thông tin bổ sung</string>
+    <string name="movie_synopsis_missing">Chưa có mô tả nội dung cho phim này.</string>
+    <string name="movie_poster_description">Áp phích phim %1$s</string>
+    <string name="movie_detail_pending">Đã chọn %1$s. Màn hình chi tiết phim chưa được triển khai.</string>
+    <string name="movie_release_date">Khởi chiếu: %1$s</string>
+    <string name="showtimes_not_available">Lịch chiếu chưa khả dụng</string>
+    <string name="showtimes_empty">Hiện chưa có lịch chiếu khả dụng cho phim này.</string>
+    <string name="profile_empty">Chưa có thông tin tài khoản.</string>
+    <string name="action_edit">Chỉnh sửa</string>
+</resources>

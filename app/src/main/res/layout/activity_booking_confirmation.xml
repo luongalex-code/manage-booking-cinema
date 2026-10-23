@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="12dp"
+        android:paddingBottom="@dimen/spacing_xl">
+        <!-- Top Navigation Bar -->
+        <ImageButton
+            android:id="@+id/btn_back_confirm"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_back"
+            android:src="@drawable/ic_arrow_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary" />
+        <ImageView
+            android:id="@+id/iv_confirm_header_logo"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_app_logo"
+            app:layout_constraintBottom_toBottomOf="@id/btn_back_confirm"
+            app:layout_constraintStart_toEndOf="@id/btn_back_confirm"
+            app:layout_constraintTop_toTopOf="@id/btn_back_confirm" />
+        <TextView
+            android:id="@+id/tv_confirm_toolbar_title"
+            style="@style/TextAppearance.CineApp.TitleMd"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:text="@string/title_booking_confirmation"
+            app:layout_constraintBottom_toBottomOf="@id/btn_back_confirm"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/iv_confirm_header_logo"
+            app:layout_constraintTop_toTopOf="@id/btn_back_confirm" />
+        <!-- Step & Timer Progress Row -->
+        <LinearLayout
+            android:id="@+id/ll_step_row"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_back_confirm">
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="@drawable/bg_chip_selected"
+                android:gravity="center"
+                android:text="3"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <TextView
+                style="@style/TextAppearance.CineApp.TitleMd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:text="@string/step_check_info" />
+            <TextView
+                android:id="@+id/tv_countdown_timer"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_elevated"
+                android:drawableStart="@drawable/ic_clock"
+                android:drawablePadding="4dp"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="4dp"
+                android:text="@string/countdown_timer"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+        <!-- Main Booking Details Card -->
+        <LinearLayout
+            android:id="@+id/ll_booking_card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_step_row">
+            <!-- Movie Snippet Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <FrameLayout
+                    android:layout_width="64dp"
+                    android:layout_height="88dp">
+                    <ImageView
+                        android:id="@+id/iv_confirm_movie_poster"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_poster_placeholder"
+                        android:contentDescription="@string/cd_movie_poster"
+                        android:scaleType="centerCrop" />
+                    <TextView
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_margin="4dp"
+                        android:background="@drawable/bg_tag_age"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="1dp"
+                        android:text="T18"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_star" />
+                        <TextView
+                            android:id="@+id/tv_confirm_rating_format"
+                            style="@style/TextAppearance.CineApp.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:text="8.4 / 10 • 2D Lồng tiếng"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/tv_confirm_movie_title"
+                        style="@style/TextAppearance.CineApp.HeadlineSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Mai"
+                        tools:text="Mai" />
+                    <TextView
+                        android:id="@+id/tv_confirm_movie_genre"
+                        style="@style/TextAppearance.CineApp.BodySm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tâm lý, Tình cảm" />
+                    <TextView
+                        android:id="@+id/tv_confirm_movie_duration"
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:drawableStart="@drawable/ic_clock"
+                        android:drawablePadding="4dp"
+                        android:text="131 phút"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Hairline Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/spacing_md"
+                android:background="@color/divider" />
+            <!-- Row 1: Ngày chiếu -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_calendar"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:text="@string/label_screening_date" />
+                <TextView
+                    android:id="@+id/tv_confirm_date"
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="15/05/2025"
+                    tools:text="15/05/2025" />
+            </LinearLayout>
+            <!-- Row 2: Giờ chiếu -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_clock"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:text="@string/label_screening_time" />
+                <TextView
+                    android:id="@+id/tv_confirm_time"
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="09:30"
+                    tools:text="09:30" />
+            </LinearLayout>
+            <!-- Row 3: Phòng chiếu -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_movie"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:text="@string/label_theater_room" />
+                <TextView
+                    android:id="@+id/tv_confirm_hall"
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Phòng 01 (Screen 1)"
+                    tools:text="Phòng 01 (Screen 1)" />
+            </LinearLayout>
+            <!-- Row 4: Mã ghế đã chọn -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_seat"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:text="@string/label_selected_seats" />
+                <LinearLayout
+                    android:id="@+id/ll_confirm_seats_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip_selected"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="A4"
+                        android:textColor="@color/white"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_chip_selected"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="A5"
+                        android:textColor="@color/white"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Row 5: Số lượng vé -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_ticket"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:text="@string/label_ticket_quantity" />
+                <TextView
+                    android:id="@+id/tv_confirm_quantity"
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="02 vé"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    tools:text="02 vé" />
+            </LinearLayout>
+            <!-- Row 6: Đơn giá -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_info"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:text="@string/label_unit_price" />
+                <TextView
+                    android:id="@+id/tv_confirm_unit_price"
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="90.000 đ / vé" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Highlight Total Payment Card -->
+        <LinearLayout
+            android:id="@+id/ll_confirm_total_card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/bg_card_elevated"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_booking_card">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/total_amount_label"
+                    android:textColor="@color/text_secondary"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tv_confirm_total_amount"
+                    style="@style/TextAppearance.CineApp.HeadlineLg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="180.000 đ"
+                    android:textColor="@color/primary"
+                    tools:text="180.000 đ" />
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/spacing_xs"
+                android:background="@color/divider" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_check_circle"
+                    app:tint="@color/secondary" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodySm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/booking_guarantee_notice"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Primary Action Button: Confirm -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_submit_booking_confirm"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/btn_height_primary"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:background="@drawable/bg_button_primary"
+            android:drawableStart="@drawable/ic_check_circle"
+            android:drawablePadding="@dimen/spacing_sm"
+            android:paddingHorizontal="@dimen/spacing_lg"
+            android:text="@string/btn_confirm_booking"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_label_lg"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_confirm_total_card" />
+        <!-- Secondary Action Button: Back to Seats -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_return_seats"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/btn_height_secondary"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:background="@drawable/bg_button_secondary"
+            android:drawableStart="@drawable/ic_arrow_back"
+            android:drawablePadding="@dimen/spacing_xs"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:text="@string/btn_back_to_seats"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_label_md"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_submit_booking_confirm" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base CineApp Theme (MaterialComponents Dark) -->
+    <style name="Theme.CineApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary Brand Colors -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_variant</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <!-- Secondary Palette -->
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryVariant">@color/secondary_variant</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <!-- Canvas and Surfaces -->
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <!-- System Windows Styling -->
+        <item name="android:statusBarColor">@color/status_bar_color</item>
+        <item name="android:navigationBarColor">@color/navigation_bar_color</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <!-- Bottom Navigation View Default Style -->
+        <item name="bottomNavigationStyle">@style/Widget.CineApp.BottomNavigationView</item>
+    </style>
+    <!-- Bottom Navigation Bar Widget Style -->
+    <style name="Widget.CineApp.BottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@color/surface</item>
+        <item name="itemIconTint">@color/nav_item_tint</item>
+        <item name="itemTextColor">@color/nav_item_tint</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+        <item name="elevation">@dimen/elevation_bottom_nav</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemIconSize">22dp</item>
+        <item name="itemPaddingTop">6dp</item>
+        <item name="itemPaddingBottom">6dp</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.CineApp.BottomNav.Active</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.CineApp.BottomNav.Inactive</item>
+    </style>
+
+    <style name="TextAppearance.CineApp.BottomNav.Active" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+
+    <style name="TextAppearance.CineApp.BottomNav.Inactive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_tertiary</item>
+    </style>
+    <!-- Typography Styles -->
+    <style name="TextAppearance.CineApp.HeadlineLg" parent="TextAppearance.MaterialComponents.Headline3">
+        <item name="android:textSize">@dimen/text_headline_lg</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.CineApp.HeadlineMd" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="android:textSize">@dimen/text_headline_md</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.CineApp.HeadlineSm" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textSize">@dimen/text_headline_sm</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.CineApp.TitleMd" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">@dimen/text_title_md</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.CineApp.BodyMd" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">@dimen/text_body_md</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.CineApp.BodySm" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">@dimen/text_body_sm</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.CineApp.LabelLg" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textSize">@dimen/text_label_lg</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.CineApp.LabelSm" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">@dimen/text_label_sm</item>
+        <item name="android:textColor">@color/text_tertiary</item>
+    </style>
+    <!-- Component Buttons Styles -->
+    <style name="Widget.CineApp.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_height">@dimen/btn_height_primary</item>
+        <item name="android:backgroundTint">@color/primary_container</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">@dimen/text_label_lg</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="elevation">@dimen/elevation_card</item>
+    </style>
+    <style name="Widget.CineApp.Button.PillPrimary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_height">@dimen/btn_height_primary</item>
+        <item name="android:backgroundTint">@color/primary_container</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">@dimen/text_label_lg</item>
+        <item name="cornerRadius">@dimen/radius_full</item>
+        <item name="elevation">@dimen/elevation_card</item>
+    </style>
+    <style name="Widget.CineApp.Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_height">@dimen/btn_height_secondary</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/text_label_lg</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">@dimen/stroke_hairline</item>
+    </style>
+    <!-- Cards Styles -->
+    <style name="Widget.CineApp.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/surface_container</item>
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardElevation">@dimen/elevation_low</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">@dimen/stroke_hairline</item>
+    </style>
+</resources>

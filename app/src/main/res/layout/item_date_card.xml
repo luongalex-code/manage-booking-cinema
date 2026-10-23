@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_date_container"
+    android:layout_width="80dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/spacing_sm"
+    android:background="@drawable/bg_button_primary"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingVertical="@dimen/spacing_md">
+    <TextView
+        android:id="@+id/tv_date_day_name"
+        style="@style/TextAppearance.CineApp.LabelSm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="THỨ TƯ"
+        android:textColor="@color/white"
+        tools:text="THỨ TƯ" />
+    <TextView
+        android:id="@+id/tv_date_day_number"
+        style="@style/TextAppearance.CineApp.HeadlineSm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="2dp"
+        android:text="15"
+        android:textColor="@color/white"
+        tools:text="15" />
+    <TextView
+        android:id="@+id/tv_date_month_year"
+        style="@style/TextAppearance.CineApp.LabelSm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="05/2025"
+        android:textColor="@color/white"
+        tools:text="05/2025" />
+</LinearLayout>
