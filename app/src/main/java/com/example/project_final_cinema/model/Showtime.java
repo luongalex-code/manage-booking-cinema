@@ -93,6 +93,12 @@ public class Showtime {
     public String getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(String updatedAt) { this.updatedAt = updatedAt; }
 
+    @SerializedName(value = "movie", alternate = {"movies"})
+    private Movie movie;
+
+    public Movie getMovie() { return movie; }
+    public void setMovie(Movie movie) { this.movie = movie; }
+
     public ScreeningRoom getScreeningRoom() { return screeningRoom; }
     public void setScreeningRoom(ScreeningRoom screeningRoom) { this.screeningRoom = screeningRoom; }
 

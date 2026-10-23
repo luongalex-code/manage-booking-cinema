@@ -37,6 +37,7 @@
                     android:scaleType="centerCrop" />
             </androidx.cardview.widget.CardView>
             <TextView
+                android:id="@+id/tv_ticket_item_format"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|start"
@@ -44,10 +45,11 @@
                 android:background="@drawable/bg_card_elevated"
                 android:paddingHorizontal="4dp"
                 android:paddingVertical="1dp"
-                android:text="2D"
                 android:textColor="@color/primary"
                 android:textSize="9sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="2D" />
         </FrameLayout>
         <!-- Ticket Summary Metadata -->
         <LinearLayout

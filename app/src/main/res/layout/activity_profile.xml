@@ -109,7 +109,6 @@
                             style="@style/TextAppearance.CineApp.HeadlineSm"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Nguyễn Văn A"
                             tools:text="Nguyễn Văn A" />
                         <ImageView
                             android:layout_width="16dp"
@@ -128,6 +127,7 @@
                         android:text="@string/hint_register_username"
                         android:textColor="@color/text_tertiary" />
                     <TextView
+                        android:id="@+id/tv_membership_badge"
                         style="@style/TextAppearance.CineApp.LabelSm"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -136,7 +136,8 @@
                         android:paddingHorizontal="@dimen/spacing_sm"
                         android:paddingVertical="2dp"
                         android:text="@string/membership_vip"
-                        android:textColor="@color/primary" />
+                        android:textColor="@color/primary"
+                        android:visibility="gone" />
                 </LinearLayout>
             </LinearLayout>
             <!-- Personal Info Card Form -->
@@ -198,7 +199,6 @@
                         android:layout_weight="1"
                         android:background="@null"
                         android:inputType="textPersonName"
-                        android:text="Nguyễn Văn A"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body_md"
                         tools:text="Nguyễn Văn A" />
@@ -248,7 +248,6 @@
                         android:background="@null"
                         android:enabled="false"
                         android:inputType="text"
-                        android:text="nguyenvana"
                         android:textColor="@color/text_tertiary"
                         android:textSize="@dimen/text_body_md"
                         tools:text="nguyenvana" />
@@ -282,7 +281,6 @@
                         android:layout_weight="1"
                         android:background="@null"
                         android:inputType="phone"
-                        android:text="0987654321"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body_md"
                         tools:text="0987654321" />
@@ -316,7 +314,6 @@
                         android:layout_weight="1"
                         android:background="@null"
                         android:inputType="textEmailAddress"
-                        android:text="nguyenvana@gmail.com"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_body_md"
                         tools:text="nguyenvana@gmail.com" />

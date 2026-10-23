@@ -14,11 +14,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.project_final_cinema.R;
-import com.example.project_final_cinema.model.UserProfile;
+import com.example.project_final_cinema.model.Profile;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.auth.LoginViewModel;
 import com.example.project_final_cinema.ui.home.HomeActivity;
+import com.example.project_final_cinema.ui.tickets.MyTicketsActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -28,6 +29,8 @@ public class ProfileActivity extends AppCompatActivity {
     private LoginViewModel authViewModel;
 
     private View scrollProfile;
+    private View personalInfoCard;
+    private View overviewCard;
     private View progress;
     private View emptyView;
     private View errorContainer;
@@ -37,6 +40,7 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView tvDisplayName;
     private TextView tvHandle;
     private TextView tvToggleEdit;
+    private TextView tvMembershipBadge;
     private EditText etFullName;
     private EditText etUsernameFixed;
     private EditText etPhone;
@@ -73,12 +77,14 @@ public class ProfileActivity extends AppCompatActivity {
 
         observeViewModels();
 
-        setEditMode(false);
         profileViewModel.loadProfile();
     }
 
     private void initViews() {
         scrollProfile = findViewById(R.id.scroll_profile);
+        overviewCard = findViewById(R.id.ll_profile_overview_card);
+        personalInfoCard = findViewById(R.id.ll_personal_info_card);
+
         progress = findViewById(R.id.progressProfile);
         emptyView = findViewById(R.id.tvProfileEmpty);
         errorContainer = findViewById(R.id.profileErrorContainer);
@@ -88,10 +94,13 @@ public class ProfileActivity extends AppCompatActivity {
         tvDisplayName = findViewById(R.id.tv_profile_display_name);
         tvHandle = findViewById(R.id.tv_profile_handle);
         tvToggleEdit = findViewById(R.id.tv_btn_toggle_edit);
+        tvMembershipBadge = findViewById(R.id.tv_membership_badge);
+
         etFullName = findViewById(R.id.et_profile_fullname);
         etUsernameFixed = findViewById(R.id.et_profile_username_fixed);
         etPhone = findViewById(R.id.et_profile_phone);
         etEmail = findViewById(R.id.et_profile_email);
+
         btnSave = findViewById(R.id.btn_save_profile);
         btnCancelEdit = findViewById(R.id.btn_cancel_profile_edit);
         btnLogout = findViewById(R.id.btn_logout);
@@ -99,6 +108,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         if (etUsernameFixed != null) etUsernameFixed.setEnabled(false);
         if (etEmail != null) etEmail.setEnabled(false);
+        if (tvMembershipBadge != null) tvMembershipBadge.setVisibility(View.GONE);
     }
 
     private void setupListeners() {
@@ -107,18 +117,27 @@ public class ProfileActivity extends AppCompatActivity {
         }
 
         if (tvToggleEdit != null) {
-            tvToggleEdit.setOnClickListener(v -> setEditMode(!isEditing));
+            tvToggleEdit.setOnClickListener(v -> {
+                if (Boolean.TRUE.equals(profileViewModel.getSavingState().getValue())) return;
+                if (isEditing) {
+                    cancelEditing();
+                } else {
+                    profileViewModel.clearMessages();
+                    profileViewModel.setEditingMode(true);
+                }
+            });
         }
 
         if (btnCancelEdit != null) {
             btnCancelEdit.setOnClickListener(v -> {
-                bindProfile(profileViewModel.getProfile().getValue());
-                setEditMode(false);
+                if (Boolean.TRUE.equals(profileViewModel.getSavingState().getValue())) return;
+                cancelEditing();
             });
         }
 
         if (btnSave != null) {
             btnSave.setOnClickListener(v -> {
+                if (Boolean.TRUE.equals(profileViewModel.getSavingState().getValue())) return;
                 String fullName = etFullName.getText().toString();
                 String phone = etPhone.getText().toString();
                 profileViewModel.updateProfile(fullName, phone);
@@ -126,14 +145,12 @@ public class ProfileActivity extends AppCompatActivity {
         }
 
         if (btnLogout != null) {
-            btnLogout.setOnClickListener(v -> {
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.auth_account_title)
-                        .setMessage(R.string.auth_logout_confirm)
-                        .setNegativeButton(R.string.auth_cancel, null)
-                        .setPositiveButton(R.string.auth_logout, (dialog, which) -> authViewModel.logout())
-                        .show();
-            });
+            btnLogout.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.auth_account_title)
+                    .setMessage(R.string.auth_logout_confirm)
+                    .setNegativeButton(R.string.auth_cancel, null)
+                    .setPositiveButton(R.string.auth_logout, (dialog, which) -> authViewModel.logout())
+                    .show());
         }
 
         if (bottomNavigation != null) {
@@ -145,13 +162,27 @@ public class ProfileActivity extends AppCompatActivity {
                     finish();
                     return true;
                 }
+                if (item.getItemId() == R.id.nav_tickets) {
+                    startActivity(new Intent(this, MyTicketsActivity.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+                    finish();
+                    return true;
+                }
                 return item.getItemId() == R.id.nav_profile;
             });
         }
     }
 
+    private void cancelEditing() {
+        profileViewModel.clearMessages();
+        bindProfile(profileViewModel.getProfile().getValue());
+        profileViewModel.setEditingMode(false);
+    }
+
     private void observeViewModels() {
         profileViewModel.getProfile().observe(this, this::bindProfile);
+
+        profileViewModel.getIsEditing().observe(this, this::applyEditMode);
 
         profileViewModel.getLoadingState().observe(this, ignored -> renderState());
         profileViewModel.getErrorMessage().observe(this, error -> {
@@ -164,8 +195,12 @@ public class ProfileActivity extends AppCompatActivity {
 
         profileViewModel.getSavingState().observe(this, saving -> {
             boolean isSaving = Boolean.TRUE.equals(saving);
-            if (btnSave != null) btnSave.setEnabled(!isSaving);
+            if (btnSave != null) {
+                btnSave.setEnabled(!isSaving);
+                btnSave.setText(isSaving ? "Đang lưu..." : getString(R.string.btn_save_changes));
+            }
             if (btnCancelEdit != null) btnCancelEdit.setEnabled(!isSaving);
+            if (tvToggleEdit != null) tvToggleEdit.setEnabled(!isSaving);
             if (etFullName != null) etFullName.setEnabled(!isSaving && isEditing);
             if (etPhone != null) etPhone.setEnabled(!isSaving && isEditing);
         });
@@ -174,7 +209,13 @@ public class ProfileActivity extends AppCompatActivity {
             if (msg != null) {
                 Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
                 profileViewModel.clearMessages();
-                setEditMode(false);
+            }
+        });
+
+        profileViewModel.getAuthExpired().observe(this, expired -> {
+            if (Boolean.TRUE.equals(expired)) {
+                Toast.makeText(this, "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.", Toast.LENGTH_LONG).show();
+                openLogin();
             }
         });
 
@@ -186,42 +227,53 @@ public class ProfileActivity extends AppCompatActivity {
         });
     }
 
-    private void bindProfile(UserProfile profile) {
+    private void bindProfile(Profile profile) {
         if (profile == null) return;
 
-        String name = profile.getFullName();
-        if (name == null || name.trim().isEmpty()) name = "Người dùng CineApp";
+        String displayName = profile.getDisplayName();
+        if (tvDisplayName != null) tvDisplayName.setText(displayName);
 
-        if (tvDisplayName != null) tvDisplayName.setText(name);
-        if (etFullName != null) etFullName.setText(name);
+        String fullName = profile.getFullName();
+        if (etFullName != null) etFullName.setText(fullName);
 
-        String phone = profile.getPhoneE164();
-        if (etPhone != null) etPhone.setText(phone != null ? phone : "");
+        String phoneDisplay = profile.getPhoneDisplay();
+        if (etPhone != null) etPhone.setText(phoneDisplay);
 
         String email = profile.getEmail();
         if (email == null || email.trim().isEmpty()) {
             SessionManager session = SessionManager.getInstance(getApplicationContext());
-            email = session.getAccessToken() != null ? "Tài khoản cá nhân" : "";
+            email = session.getUserEmail();
+            if (email == null) email = "";
         }
-        if (tvHandle != null) tvHandle.setText(email);
+
+        String handle = profile.getHandle();
+        if (tvHandle != null) tvHandle.setText(!handle.isEmpty() ? handle : email);
+
         if (etEmail != null) etEmail.setText(email);
-        if (etUsernameFixed != null) etUsernameFixed.setText(email);
+        if (etUsernameFixed != null) etUsernameFixed.setText(!handle.isEmpty() ? handle : email);
     }
 
-    private void setEditMode(boolean edit) {
+    private void applyEditMode(boolean edit) {
         this.isEditing = edit;
-        if (etFullName != null) etFullName.setEnabled(edit);
-        if (etPhone != null) etPhone.setEnabled(edit);
+        boolean isSaving = Boolean.TRUE.equals(profileViewModel.getSavingState().getValue());
+
+        if (etFullName != null) etFullName.setEnabled(edit && !isSaving);
+        if (etPhone != null) etPhone.setEnabled(edit && !isSaving);
 
         if (btnSave != null) btnSave.setVisibility(edit ? View.VISIBLE : View.GONE);
         if (btnCancelEdit != null) btnCancelEdit.setVisibility(edit ? View.VISIBLE : View.GONE);
-        if (tvToggleEdit != null) tvToggleEdit.setText(edit ? "Hủy" : getString(R.string.action_edit));
+        if (tvToggleEdit != null) tvToggleEdit.setText(edit ? "Đóng" : "Chỉnh sửa");
+
+        renderState();
     }
 
     private void renderState() {
         boolean loading = Boolean.TRUE.equals(profileViewModel.getLoadingState().getValue());
         boolean empty = Boolean.TRUE.equals(profileViewModel.getEmptyState().getValue());
         String error = profileViewModel.getErrorMessage().getValue();
+
+        // P06: Scroll container and btnLogout must ALWAYS remain accessible!
+        if (scrollProfile != null) scrollProfile.setVisibility(View.VISIBLE);
 
         progress.setVisibility(loading ? View.VISIBLE : View.GONE);
 
@@ -234,8 +286,9 @@ public class ProfileActivity extends AppCompatActivity {
         boolean showEmpty = !loading && error == null && empty;
         emptyView.setVisibility(showEmpty ? View.VISIBLE : View.GONE);
 
-        boolean showContent = !loading && (error == null || isEditing) && !empty;
-        scrollProfile.setVisibility(showContent ? View.VISIBLE : View.GONE);
+        boolean showCards = !loading && !empty && profileViewModel.getProfile().getValue() != null && (!showError || isEditing);
+        if (overviewCard != null) overviewCard.setVisibility(showCards ? View.VISIBLE : View.GONE);
+        if (personalInfoCard != null) personalInfoCard.setVisibility(showCards ? View.VISIBLE : View.GONE);
     }
 
     @Override

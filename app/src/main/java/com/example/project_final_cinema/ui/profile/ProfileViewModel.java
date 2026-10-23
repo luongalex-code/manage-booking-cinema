@@ -6,9 +6,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
-import com.example.project_final_cinema.model.UserProfile;
+import com.example.project_final_cinema.data.ApiResult;
+import com.example.project_final_cinema.model.Profile;
 import com.example.project_final_cinema.network.ApiClient;
 import com.example.project_final_cinema.network.ProfileApi;
+import com.example.project_final_cinema.repository.AuthRepository;
 import com.example.project_final_cinema.repository.ProfileRepository;
 import com.example.project_final_cinema.session.SessionManager;
 import java.util.List;
@@ -18,27 +20,36 @@ import retrofit2.Call;
 public class ProfileViewModel extends ViewModel {
     private final ProfileRepository repository;
 
-    private final MutableLiveData<UserProfile> profile = new MutableLiveData<>();
+    private final MutableLiveData<Profile> profile = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loadingState = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> savingState = new MutableLiveData<>(false);
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
     private final MutableLiveData<String> successMessage = new MutableLiveData<>();
     private final MutableLiveData<Boolean> emptyState = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> authExpired = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> isEditing = new MutableLiveData<>(false);
 
-    private Call<List<UserProfile>> activeProfileCall;
-    private Call<Void> activeUpdateCall;
+    private Call<List<Profile>> activeProfileCall;
+    private Call<List<Profile>> activeUpdateCall;
     private boolean cleared;
 
     public ProfileViewModel(ProfileRepository repository) {
         this.repository = Objects.requireNonNull(repository, "ProfileRepository không được null.");
     }
 
-    public LiveData<UserProfile> getProfile() { return profile; }
+    public LiveData<Profile> getProfile() { return profile; }
     public LiveData<Boolean> getLoadingState() { return loadingState; }
     public LiveData<Boolean> getSavingState() { return savingState; }
     public LiveData<String> getErrorMessage() { return errorMessage; }
     public LiveData<String> getSuccessMessage() { return successMessage; }
     public LiveData<Boolean> getEmptyState() { return emptyState; }
+    public LiveData<Boolean> getAuthExpired() { return authExpired; }
+    public LiveData<Boolean> getIsEditing() { return isEditing; }
+
+    public void setEditingMode(boolean editing) {
+        if (Boolean.TRUE.equals(savingState.getValue())) return; // Do not allow changing edit mode while saving!
+        isEditing.setValue(editing);
+    }
 
     public void loadProfile() {
         if (cleared) return;
@@ -55,12 +66,14 @@ public class ProfileViewModel extends ViewModel {
     public void updateProfile(String fullName, String phone) {
         if (cleared || Boolean.TRUE.equals(savingState.getValue())) return;
 
-        if (fullName == null || fullName.trim().isEmpty()) {
-            errorMessage.setValue("Họ và tên không được để trống.");
+        if (!Profile.isValidFullName(fullName)) {
+            errorMessage.setValue("Họ và tên không được để trống và tối đa 120 ký tự.");
             return;
         }
-        if (fullName.trim().length() > 120) {
-            errorMessage.setValue("Họ và tên không được quá 120 ký tự.");
+
+        String normalizedPhone = Profile.normalizePhoneE164(phone);
+        if (normalizedPhone != null && !Profile.isValidPhoneE164(normalizedPhone)) {
+            errorMessage.setValue("Số điện thoại không đúng định dạng.");
             return;
         }
 
@@ -69,19 +82,20 @@ public class ProfileViewModel extends ViewModel {
         errorMessage.setValue(null);
         successMessage.setValue(null);
 
-        activeUpdateCall = repository.updateProfile(fullName, phone, result -> {
+        activeUpdateCall = repository.updateCurrentProfile(fullName, phone, result -> {
             if (cleared) return;
             savingState.setValue(false);
             if (result.isSuccess()) {
-                UserProfile current = profile.getValue();
-                if (current != null) {
-                    current.setFullName(fullName.trim());
-                    if (phone != null) current.setPhoneE164(phone.trim());
-                    profile.setValue(current);
+                Profile updatedServerProfile = result.getData();
+                if (updatedServerProfile != null) {
+                    profile.setValue(updatedServerProfile);
                 } else {
                     requestProfile();
                 }
                 successMessage.setValue("Cập nhật thông tin cá nhân thành công.");
+                isEditing.setValue(false);
+            } else if (result.getHttpStatus() == 401) {
+                authExpired.setValue(true);
             } else {
                 errorMessage.setValue(result.getMessage());
             }
@@ -99,21 +113,31 @@ public class ProfileViewModel extends ViewModel {
         errorMessage.setValue(null);
         emptyState.setValue(false);
 
-        activeProfileCall = repository.getProfile(result -> {
+        activeProfileCall = repository.getCurrentProfile(result -> {
             if (cleared) return;
             loadingState.setValue(false);
             if (result.isSuccess()) {
-                UserProfile data = result.getData();
+                Profile data = result.getData();
                 if (data != null) {
                     profile.setValue(data);
                     emptyState.setValue(false);
+                    errorMessage.setValue(null);
                 } else {
                     profile.setValue(null);
                     emptyState.setValue(true);
+                    errorMessage.setValue(null);
                 }
+            } else if (result.getHttpStatus() == 401) {
+                profile.setValue(null);
+                authExpired.setValue(true);
+            } else if (result.getHttpStatus() == 403) {
+                profile.setValue(null);
+                errorMessage.setValue("Bạn không có quyền truy cập hồ sơ này.");
+                emptyState.setValue(false);
             } else if (result.getHttpStatus() == 404) {
                 profile.setValue(null);
                 emptyState.setValue(true);
+                errorMessage.setValue(null);
             } else {
                 profile.setValue(null);
                 errorMessage.setValue(result.getMessage());
@@ -158,7 +182,8 @@ public class ProfileViewModel extends ViewModel {
             }
             ApiClient.initialize(applicationContext);
             SessionManager session = SessionManager.getInstance(applicationContext);
-            ProfileRepository repo = new ProfileRepository(ApiClient.createService(ProfileApi.class), session);
+            AuthRepository authRepo = AuthRepository.getInstance(applicationContext);
+            ProfileRepository repo = new ProfileRepository(ApiClient.createService(ProfileApi.class), session, authRepo);
             return modelClass.cast(new ProfileViewModel(repo));
         }
     }

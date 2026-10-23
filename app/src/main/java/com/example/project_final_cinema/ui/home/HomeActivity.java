@@ -26,6 +26,8 @@ import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.auth.LoginViewModel;
 import com.example.project_final_cinema.ui.moviedetail.MovieDetailActivity;
+import com.example.project_final_cinema.ui.profile.ProfileActivity;
+import com.example.project_final_cinema.ui.tickets.MyTicketsActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -90,16 +92,15 @@ public class HomeActivity extends AppCompatActivity {
         });
         BottomNavigationView navigation = findViewById(R.id.bottomNavigationView);
         navigation.setOnItemSelectedListener(item -> {
-            if (item.getItemId() != R.id.nav_profile) return item.getItemId() == R.id.nav_home;
-            if (!Boolean.TRUE.equals(authViewModel.getLoading().getValue())) {
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.auth_account_title)
-                        .setMessage(R.string.auth_logout_confirm)
-                        .setNegativeButton(R.string.auth_cancel, null)
-                        .setPositiveButton(R.string.auth_logout, (dialog, which) -> authViewModel.logout())
-                        .show();
+            if (item.getItemId() == R.id.nav_tickets) {
+                startActivity(new Intent(this, MyTicketsActivity.class));
+                return false;
             }
-            return false;
+            if (item.getItemId() == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                return false;
+            }
+            return item.getItemId() == R.id.nav_home;
         });
         authViewModel.getLoading().observe(this, loading -> navigation.setEnabled(!Boolean.TRUE.equals(loading)));
     }

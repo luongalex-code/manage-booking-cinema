@@ -22,6 +22,48 @@ mật khẩu hoặc nội dung nhạy cảm của request/response vào docs/log
 
 ### Nhật ký hiện tại
 
+**23/10/2026 — Backend Agent — T06 Seat Hold & Booking API Contract Proposal**
+
+- File tạo/sửa:
+  - Tạo `agent-review/reports/T06_BACKEND_CONTRACT.md`: Đầy đủ 10 mục đặc tả hợp đồng API, phân tích bảng DB (`showtimes`, `room_seats`, `showtime_seats`, `bookings`, `booking_items`, `payments`, `tickets`), cơ chế khóa chống deadlock (`ORDER BY seat_id FOR UPDATE`), bảo đảm nguyên tử (atomic RPC), idempotency (`client_request_id`), server-side validation & pricing, phân định rõ ràng giữa các trạng thái Hold / Booking / Payment / Ticket, đề xuất chi tiết 4 hàm RPC PostgreSQL bảo đảm an toàn với `SECURITY DEFINER` và `SET search_path = ''`, phân định phần dùng được ngay vs phần đề xuất cần phê duyệt.
+- Evidence: Phân tích kiến trúc dựa trên `cineapp_supabase_schema.sql`, `agent-review/PLAN.md`, `agent-review/tasks/T06A-API-CONTRACT.md`, đối chiếu và đồng bộ với `agent-review/reports/T06_ANDROID_INTEGRATION.md`.
+- Result: Bản đặc tả hoàn tất, đáp ứng toàn diện yêu cầu T06A; không tự ý sửa schema production hay tạo data giả; `RUNTIME_NOT_TESTED` (tuân thủ nghiêm ngặt chỉ thị).
+- Trạng thái: Đã hoàn thành bàn giao hợp đồng T06A — sẵn sàng chờ duyệt để chuyển sang T06B (Backend implementation) và T07 (Android UI booking flow).
+
+**23/10/2026 — Backend Agent — T05 My Tickets & Ticket Detail, sửa theo T05_REVIEW.md (V01 & V05)**
+
+- File sửa:
+  - Sửa `network/TicketApi.java` (V01: loại bỏ `experience_format` khỏi embedded `showtimes(...)` trong `TICKET_COLUMNS`, khớp chính xác schema `public.showtimes`).
+  - Sửa `model/Ticket.java` (V05: không mặc định `status` thành `ISSUED` khi null; `getStatus()` trả `""` nếu null; `getStatusDisplay()` trả `"Chưa xác định"` khi dữ liệu thiếu/null và `"Không xác định"` khi giá trị ngoài enum).
+  - Cập nhật `agent-review/reports/T05_BACKEND_REPORT.md` (ghi nhận chi tiết khắc phục V01, V05 và contract hoàn chỉnh).
+- Evidence: Static code analysis, đối chiếu schema SQL Supabase (`cineapp_supabase_schema.sql`).
+- Result: Query PostgREST bám sát 100% các cột có trong schema; trạng thái vé an toàn không khẳng định khống khi thiếu dữ liệu; chưa build APK / chưa test emulator / chưa gọi API Supabase cloud live (tuân thủ chỉ thị).
+- Trạng thái: Đã sửa — hoàn thành V01 và V05 Backend.
+
+**23/10/2026 — Backend Agent — T05 My Tickets & Ticket Detail (Backend / Data Layer)**
+
+- File tạo/sửa:
+  - Tạo `model/Booking.java` (ánh xạ bảng `public.bookings` và nhúng `Showtime`).
+  - Sửa `model/BookingItem.java` (ánh xạ bảng `public.booking_items` với `seat_code_snapshot`, `seat_category_snapshot`, `unit_price_vnd`, liên kết `Booking`).
+  - Sửa `model/Ticket.java` (ánh xạ bảng `public.tickets` với `id`, `booking_item_id`, `ticket_code`, `status`, `issued_at`, `checked_in_at`, `voided_at`; không sinh QR giả).
+  - Sửa `network/TicketApi.java` (truy vấn PostgREST nhúng chuẩn quan hệ foreign key: `tickets -> booking_items -> bookings -> showtimes -> movies, screening_rooms -> cinemas`; sắp xếp `issued_at.desc`).
+  - Sửa `repository/TicketRepository.java` (triển khai `getMyTickets()` và `getTicketById()`, kiểm tra token/UUID, xử lý 401/403/404 và danh sách rỗng, bao phủ vòng đời hủy và đóng errorBody).
+  - Tạo `agent-review/reports/T05_BACKEND_REPORT.md` (bàn giao đầy đủ contract cho Android Agent).
+- Evidence: Static code analysis, đối chiếu trực tiếp schema SQL Supabase (`cineapp_supabase_schema.sql`), kiểm tra biên dịch độc lập javac.
+- Result: Code hoàn toàn khớp API contract và schema database; chưa build APK / chưa test emulator / chưa gọi API Supabase cloud live (tuân thủ chỉ thị).
+- Trạng thái: Đã triển khai — hoàn thành Backend/Data Layer Task T05.
+
+**23/10/2026 — Backend Agent — T04 Profile, sửa Backend/Data Layer theo T04_REVIEW.md (P01, P02, P05, P08 & P06)**
+
+- File sửa/xóa:
+  - Xóa `model/UserProfile.java` (P01: loại bỏ model dư thừa, thống nhất duy nhất `Profile.java`).
+  - Sửa `model/ProfileUpdateRequest.java` (P05: thêm `@JsonAdapter` với `Adapter` tùy biến serialize `phone_e164: null` khi phone rỗng/null để xóa số trong Supabase; chỉ serialize `avatar_path` khi khác null, tránh xóa nhầm ảnh).
+  - Sửa `repository/ProfileRepository.java` (P02, P06, P08: xóa mọi tham chiếu `ErrorType.AUTH` không tồn tại; dùng `ErrorType.HTTP` kèm mã 401/403; tách role fetch khỏi `getCurrentProfile` để hủy request bao trọn vòng đời; thêm `fetchCurrentUserRole` độc lập; đóng mọi `errorBody()`).
+  - Cập nhật `agent-review/reports/T04_BACKEND_REPORT.md` (P01: chốt contract đầy đủ với Android Agent).
+- Evidence: Static code analysis, kiểm thử độc lập Serialization null của Gson TypeAdapter với JDK bytecode execution.
+- Result: Code hoàn toàn khớp API contract, không lỗi tham chiếu enum; chưa build APK / chưa test emulator / chưa gọi API Supabase cloud live (tuân thủ chỉ thị).
+- Trạng thái: Đã sửa — hoàn thành P01, P02, P05, P08 và phối hợp P06.
+
 **22/10/2026 — Backend Agent — T04 Profile (Backend / Data Layer)**
 
 - File tạo/sửa: `session/SessionManager.java`, `model/Profile.java`, `model/ProfileUpdateRequest.java`, `model/UserRole.java`, `network/ProfileApi.java`, `repository/ProfileRepository.java`, `agent-review/reports/T04_BACKEND_REPORT.md`.

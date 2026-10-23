@@ -31,6 +31,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.profile.ProfileActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.tickets.MyTicketsActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.tickets.TicketDetailActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".MainActivity" android:exported="false" />
         
     </application>

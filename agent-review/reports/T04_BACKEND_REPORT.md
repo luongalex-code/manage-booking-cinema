@@ -1,163 +1,202 @@
-# Báo cáo thực hiện Task T04 — Backend & Data Layer (Profile)
+# Báo cáo thực hiện Task T04 — Backend & Data Layer (Profile) — Cập nhật lần 2
 
 **Dự án:** CineApp  
 **Mô-đun:** T04 — Hồ sơ cá nhân và logout theo quyền người dùng  
 **Phụ trách:** Backend & Java Data Layer (Model, API, Repository, Session)  
-**Thời gian hoàn thành:** 22/10/2026 (Asia/Bangkok)  
+**Thời gian hoàn thành:** 23/10/2026 (Asia/Bangkok)  
+**Căn cứ xử lý:** Báo cáo phản biện `agent-review/reports/T04_REVIEW.md` (P01, P02, P05, P08 và phối hợp P06).
 
 ---
 
-## 1. Danh sách file đã tạo / chỉnh sửa
+## 1. Tóm tắt kết quả xử lý theo `T04_REVIEW.md`
 
-| File | Hành động | Mục đích |
+| Finding | Mức độ | Trách nhiệm | Kết quả xử lý |
+| :--- | :--- | :--- | :--- |
+| **P01** | P1 | Backend & Android | **Đã chốt contract duy nhất:** Xóa bỏ hoàn toàn model trùng lặp `UserProfile.java`. Thống nhất toàn bộ dự án sử dụng `Profile.java`, `ProfileRepository.getCurrentProfile()` và `updateCurrentProfile()`. Cung cấp đầy đủ chữ ký constructor, kiểu dữ liệu, callback và quy tắc trả về. |
+| **P02** | P1 | Backend | **Đã xóa bỏ toàn bộ tham chiếu `ApiResult.ErrorType.AUTH`** không tồn tại trong enum chung. Tái sử dụng chuẩn lỗi hiện có: `ApiResult.ErrorType.HTTP` kết hợp với `getHttpStatus() == 401` (xác thực/hết hạn phiên) và `403` (phân quyền/RLS). |
+| **P05** | P2 | Backend | **Đã xử lý xóa số điện thoại an toàn:** Thêm `TypeAdapter` riêng cho `ProfileUpdateRequest` qua annotation `@JsonAdapter`. Khi số điện thoại rỗng/null, adapter serialize tường minh `"phone_e164": null` để PostgREST xóa phone trong DB; đồng thời **không serialize** `avatar_path` nếu null, ngăn chặn nguy cơ vô tình xóa ảnh đại diện khi chỉ sửa họ tên/số điện thoại. Không can thiệp cấu hình toàn cục `ApiClient`. |
+| **P08** | P2 | Backend | **Tách biệt hoàn toàn request vai trò (role) khỏi luồng tải hồ sơ chính:** `getCurrentProfile()` chỉ gọi REST `profiles`, trả về chính xác `Call<List<Profile>>` của thao tác đó. Việc hủy Call (`call.cancel()`) bao phủ 100% vòng đời request. Không biến bảng `user_roles` thành phụ thuộc bắt buộc làm chậm hoặc hỏng tải hồ sơ. Bổ sung `fetchCurrentUserRole()` độc lập, không che lỗi xác thực 401 và luôn đóng `errorBody()` khi có lỗi HTTP. |
+| **P06** | P2 | Phối hợp Android | **Phân định rõ ràng HTTP 401 và 403:** Giúp UI phân biệt chính xác phiên hết hạn (401 → điều hướng đăng nhập lại) và lỗi quyền RLS (403 → hiển thị cảnh báo không có quyền, không ép đăng xuất). |
+
+---
+
+## 2. Danh sách file đã chỉnh sửa / xóa bỏ
+
+| File | Hành động | Chi tiết thay đổi |
 | :--- | :--- | :--- |
-| `session/SessionManager.java` | **Chỉnh sửa** | Bổ sung `getUserId()` và `getUserEmail()` trích xuất an toàn `sub` và `email` từ JWT claims trong phiên hiện tại. |
-| `model/UserRole.java` | **Tạo mới** | Model ánh xạ bảng `user_roles` (quyền chỉ đọc: `CUSTOMER`, `ADMIN`, `STAFF`). |
-| `model/ProfileUpdateRequest.java` | **Tạo mới** | DTO cho thao tác PATCH cập nhật hồ sơ, giới hạn chỉ gồm các cột được cấp quyền (`full_name`, `phone_e164`, `avatar_path`). Không chứa `user_id` hay trường phân quyền. |
-| `model/Profile.java` | **Tạo mới** | Model ánh xạ bảng `profiles` với các trường database và trường bổ trợ Auth (`email`, `role`), kèm các hàm validation và format hiển thị UI. |
-| `network/ProfileApi.java` | **Tạo mới** | Retrofit interface kết nối Supabase PostgREST cho các bảng `profiles` và `user_roles`. |
-| `repository/ProfileRepository.java` | **Tạo mới** | Repository quản lý logic đọc hồ sơ hiện tại, cập nhật hồ sơ, kiểm tra quyền RLS, xử lý lỗi phiên và ủy quyền đăng xuất. |
-| `agent-review/reports/T04_BACKEND_REPORT.md` | **Tạo mới** | Báo cáo bàn giao contract và tài liệu tích hợp cho Android Studio Agent. |
-| `agent-review/CHANGELOG.md` | **Cập nhật** | Ghi nhật ký thực hiện Task T04 Backend. |
+| `model/UserProfile.java` | **Xóa bỏ** | Loại bỏ model dư thừa, trùng lặp và sai khóa (`id` thay vì `user_id`). Toàn dự án chỉ dùng `Profile.java`. |
+| `model/ProfileUpdateRequest.java` | **Chỉnh sửa** | Bổ sung `@JsonAdapter(ProfileUpdateRequest.Adapter.class)` và class tĩnh `Adapter extends TypeAdapter<ProfileUpdateRequest>` điều khiển serialize: luôn ghi `"phone_e164": null` khi phone rỗng/null, chỉ ghi `avatar_path` khi khác null. |
+| `repository/ProfileRepository.java` | **Chỉnh sửa** | - Sửa toàn bộ `ApiResult.ErrorType.AUTH` thành `ApiResult.ErrorType.HTTP` kèm status 401/403.<br>- Loại bỏ chuỗi gọi `fetchUserRoleAndDeliver` bên trong `getCurrentProfile()`, trả về Call trực tiếp.<br>- Tách `fetchCurrentUserRole()` thành phương thức độc lập, hỗ trợ hủy và không che lỗi 401.<br>- Đảm bảo luôn đóng `errorBody()` trên mọi nhánh lỗi HTTP.<br>- Bổ sung constructor 2 tham số `(ProfileApi, SessionManager)` bên cạnh constructor 3 tham số và Context. |
+| `agent-review/reports/T04_BACKEND_REPORT.md` | **Cập nhật** | Báo cáo chi tiết contract cuối cùng, các điểm khắc phục P01, P02, P05, P06, P08 và danh mục giới hạn chưa kiểm thử. |
 
 ---
 
-## 2. API Contract & Phương thức trong `ProfileRepository`
+## 3. Contract cuối cùng bàn giao cho Android Agent
 
-### 2.1. Khởi tạo Repository
+### 3.1. Model `Profile.java`
 
-Android Studio Agent (`ProfileViewModel.java`) có thể khởi tạo Repository theo một trong các cách sau:
+- **Package:** `com.example.project_final_cinema.model.Profile`
+- **Các trường ánh xạ Supabase (`profiles`):**
+  - `user_id` (String): UUID người dùng (`auth.users(id)`). Getter: `getUserId()`.
+  - `full_name` (String): Họ và tên (tối đa 120 ký tự). Getter: `getFullName()`.
+  - `phone_e164` (String, nullable): Chuỗi số điện thoại chuẩn quốc tế (ví dụ: `+84987654321` hoặc `null`). Getter: `getPhoneE164()`.
+  - `avatar_path` (String, nullable): Đường dẫn lưu trữ ảnh đại diện. Getter: `getAvatarPath()`.
+  - `created_at` (String), `updated_at` (String): Dấu thời gian do Supabase sinh.
+- **Các trường bổ trợ Client (từ Auth & Session):**
+  - `email` (String, read-only): Email trích xuất từ JWT claim. Getter: `getEmail()`.
+  - `role` (String, mặc định `"CUSTOMER"`): Vai trò người dùng. Getter: `getRole()`.
+- **Hàm tiện ích UI & Validation:**
+  - `getDisplayName()`: Trả về họ tên nếu có; nếu rỗng trả về phần tiền tố email; mặc định `"Người dùng"`.
+  - `getHandle()`: Trả về username từ email (ví dụ `"nguyenvana"`).
+  - `getPhoneDisplay()`: Chuyển đổi định dạng `+8498...` thành `098...` để hiển thị trên ô nhập liệu thân thiện tại Việt Nam.
+  - `getRoleBadge()`: Nhãn tiếng Việt ("Quản trị viên", "Nhân viên", "Thành viên").
+  - `Profile.normalizePhoneE164(String rawPhone)`: Chuẩn hóa số điện thoại nội địa thành `+84...`; trả về `null` nếu chuỗi rỗng hoặc chỉ có khoảng trắng.
+  - `Profile.isValidPhoneE164(String phone)`: Kiểm tra regex `^\+[1-9][0-9]{7,14}$`. Cho phép `null`.
+  - `Profile.isValidFullName(String name)`: Kiểm tra họ tên không rỗng và không quá 120 ký tự.
+
+---
+
+### 3.2. Khởi tạo `ProfileRepository`
+
+Android Studio Agent (`ProfileViewModel.java` / `Factory`) có thể khởi tạo Repository theo các cách:
 
 ```java
-// Cách 1: Khởi tạo tiện lợi qua Context (khuyến nghị cho Factory)
-ProfileRepository profileRepository = new ProfileRepository(applicationContext);
+// Cách 1: Qua Context (khuyến nghị cho Factory ViewModel)
+ProfileRepository repo = new ProfileRepository(context);
 
-// Cách 2: Khởi tạo qua Singleton
-ProfileRepository profileRepository = ProfileRepository.getInstance(applicationContext);
+// Cách 2: Singleton
+ProfileRepository repo = ProfileRepository.getInstance(context);
 
-// Cách 3: Dependency Injection với các thành phần riêng lẻ
-ProfileRepository profileRepository = new ProfileRepository(
-        ApiClient.createService(ProfileApi.class),
-        SessionManager.getInstance(applicationContext),
-        AuthRepository.getInstance(applicationContext)
-);
+// Cách 3: Dependency Injection 3 thành phần
+ProfileRepository repo = new ProfileRepository(profileApi, sessionManager, authRepository);
+
+// Cách 4: Dependency Injection 2 thành phần (không dùng auth)
+ProfileRepository repo = new ProfileRepository(profileApi, sessionManager);
 ```
 
 ---
 
-### 2.2. Lấy thông tin hồ sơ phiên hiện tại: `getCurrentProfile`
+### 3.3. Tải hồ sơ hiện tại: `getCurrentProfile`
 
 ```java
-Call<List<Profile>> call = profileRepository.getCurrentProfile(result -> {
-    if (result.isSuccess()) {
-        Profile profile = result.getData();
-        // Cập nhật giao diện:
-        // tv_profile_display_name <- profile.getDisplayName()
-        // tv_profile_handle       <- "@" + profile.getHandle()
-        // et_profile_fullname     <- profile.getFullName()
-        // et_profile_phone        <- profile.getPhoneDisplay()
-        // et_profile_email        <- profile.getEmail() (chỉ đọc)
-        // et_profile_username_fixed <- profile.getHandle() (chỉ đọc)
-        // badge                   <- profile.getRoleBadge()
-    } else {
-        // Xử lý lỗi theo typed error:
-        // result.getErrorType() == ApiResult.ErrorType.AUTH -> Hết hạn phiên / chưa đăng nhập -> Chuyển hướng Login
-        // result.getHttpStatus() == 404 -> Hồ sơ chưa tồn tại
-        // Lỗi mạng, timeout -> Hiển thị thông báo và nút Thử lại (btnRetryProfile)
+Call<List<Profile>> call = profileRepository.getCurrentProfile(new RepositoryCallback<Profile>() {
+    @Override
+    public void onResult(ApiResult<Profile> result) {
+        if (result.isSuccess()) {
+            Profile profile = result.getData(); // Non-null Profile object
+            // Bind lên UI:
+            // tvDisplayName.setText(profile.getDisplayName());
+            // tvHandle.setText("@" + profile.getHandle());
+            // etFullName.setText(profile.getFullName());
+            // etPhone.setText(profile.getPhoneDisplay()); // "098..." hoặc rỗng
+            // etEmail.setText(profile.getEmail());
+            // etUsernameFixed.setText(profile.getHandle());
+        } else {
+            int status = result.getHttpStatus();
+            ApiResult.ErrorType type = result.getErrorType();
+            String message = result.getMessage();
+
+            if (status == 401) {
+                // Phiên hết hạn / không xác thực -> điều hướng về LoginActivity
+            } else if (status == 403) {
+                // Không có quyền truy cập hồ sơ (RLS) -> thông báo lỗi trên UI, không đăng xuất
+            } else if (status == 404) {
+                // Tài khoản chưa có hồ sơ trên DB -> hiển thị empty state
+            } else {
+                // Lỗi mạng, timeout, parse -> hiển thị thông báo và nút Thử lại
+            }
+        }
     }
 });
+
+// Hủy request khi ViewModel onCleared():
+if (call != null) {
+    call.cancel();
+}
 ```
 
-- **Phân quyền & RLS:** Sử dụng JWT của phiên hiện tại để server áp dụng policy `profile_read_self` (`user_id = auth.uid()`). Không phụ thuộc vào UUID truyền từ bên ngoài.
-- **Dữ liệu bổ trợ:** Tự động nạp `email` từ token của phiên và truy vấn vai trò từ `user_roles` (`CUSTOMER`, `ADMIN`, `STAFF`).
-- **Xử lý danh sách rỗng (404):** Nếu tài khoản chưa có bản ghi profile trên DB, Repository trả về typed error HTTP 404 để UI hiển thị trạng thái `tvProfileEmpty` phù hợp.
+- **Quyền & RLS:** Request gửi kèm header `Authorization: Bearer <token>`, server áp dụng policy `profile_read_self` (`user_id = auth.uid()`).
+- **Cancellation:** Trả về trực tiếp Retrofit `Call<List<Profile>>`. Khi gọi `call.cancel()`, kết nối HTTP bị hủy ngay lập tức và callback không bị kích hoạt.
+- **Độc lập vai trò:** Không còn chờ gọi bảng `user_roles`. Tải hồ sơ hoàn tất trong 1 round-trip duy nhất.
 
 ---
 
-### 2.3. Cập nhật hồ sơ người dùng: `updateCurrentProfile`
+### 3.4. Cập nhật hồ sơ người dùng: `updateCurrentProfile`
 
 ```java
 Call<List<Profile>> call = profileRepository.updateCurrentProfile(
-        newFullName, // chuỗi họ và tên từ et_profile_fullname
-        newPhone,    // chuỗi số điện thoại từ et_profile_phone (chấp nhận 098... hoặc +84...)
-        result -> {
-            if (result.isSuccess()) {
-                Profile updated = result.getData();
-                // Thông báo cập nhật thành công, cập nhật lại UI
-            } else {
-                // Xử lý lỗi: VALIDATION (tên trống, phone sai chuẩn), AUTH (hết phiên), HTTP...
-                String errorMsg = result.getMessage();
+        fullNameInput, // String từ etFullName
+        phoneInput,    // String từ etPhone (có thể để rỗng để xóa số điện thoại)
+        new RepositoryCallback<Profile>() {
+            @Override
+            public void onResult(ApiResult<Profile> result) {
+                if (result.isSuccess()) {
+                    Profile updatedProfile = result.getData();
+                    // Bind trực tiếp dữ liệu chuẩn từ server trả về vào UI:
+                    // etFullName.setText(updatedProfile.getFullName());
+                    // etPhone.setText(updatedProfile.getPhoneDisplay());
+                    // Đóng chế độ sửa (setEditingMode(false))
+                } else {
+                    if (result.getHttpStatus() == 401) {
+                        // Phiên hết hạn -> điều hướng LoginActivity
+                    } else if (result.getHttpStatus() == 403) {
+                        // Bị chặn quyền cập nhật (RLS)
+                    } else if (result.getErrorType() == ApiResult.ErrorType.VALIDATION) {
+                        // Lỗi validation tên hoặc định dạng số điện thoại
+                    } else {
+                        // Lỗi mạng hoặc lỗi hệ thống khác
+                    }
+                }
             }
         }
 );
 ```
 
-- **Ràng buộc Schema & Validation:**
-  - `full_name`: Bắt buộc không trống, tối đa 120 ký tự (ràng buộc `profiles_name_length`).
-  - `phone_e164`: Tự động chuẩn hóa từ số nội địa (ví dụ `0987654321` → `+84987654321`). Kiểm tra regex `^\+[1-9][0-9]{7,14}$` (ràng buộc `profiles_phone_format`). Chuỗi trống hoặc null được xử lý an toàn (schema cho phép phone null).
-  - **Không gửi các trường bị cấm:** `ProfileUpdateRequest` được thiết kế chặt chẽ, chỉ serialize các trường `full_name`, `phone_e164`, `avatar_path`. Không thể gửi `user_id`, `role`, hay `email` lên server, tuân thủ nghiêm ngặt RLS `profile_edit_self`.
+- **Cơ chế xóa số điện thoại (P05):**
+  - Khi người dùng xóa trắng ô `etPhone` (chuỗi rỗng), `Profile.normalizePhoneE164("")` trả về `null`.
+  - `ProfileUpdateRequest.Adapter` sẽ serialize JSON: `{"full_name":"...","phone_e164":null}`.
+  - Supabase PostgREST cập nhật cột `phone_e164` về `NULL` trong database.
+  - Trường `avatar_path` không được gửi (omitted), do đó ảnh đại diện cũ **không bao giờ bị xóa nhầm**.
+- **Header Prefer:** Gửi kèm `Prefer: return=representation` để nhận lại bản ghi vừa cập nhật từ server, đảm bảo tính toàn vẹn dữ liệu hiển thị.
 
 ---
 
-### 2.4. Đăng xuất: `logout`
+### 3.5. Truy vấn vai trò người dùng (Tùy chọn): `fetchCurrentUserRole`
+
+Nếu có nhu cầu kiểm tra vai trò riêng biệt (Admin/Staff/Customer):
+
+```java
+Call<List<UserRole>> call = profileRepository.fetchCurrentUserRole(result -> {
+    if (result.isSuccess()) {
+        String role = result.getData(); // "CUSTOMER", "ADMIN", "STAFF"
+    } else if (result.getHttpStatus() == 401) {
+        // Lỗi xác thực 401 không bị che giấu
+    }
+});
+```
+
+---
+
+### 3.6. Đăng xuất: `logout`
 
 ```java
 profileRepository.logout(result -> {
     // result.getData() -> "Đã đăng xuất."
-    // Token và session.enc đã được xóa trên máy.
-    // Điều hướng về LoginActivity với cờ clear task:
-    // intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+    // Token và phiên đã được xóa khỏi SessionManager.
+    // Điều hướng LoginActivity với FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK
 });
 ```
 
-- Ủy quyền thực thi cho `AuthRepository.logout()`, thu hồi token trên Supabase Auth (nếu có mạng) và xóa sạch dữ liệu phiên mã hóa trong `SessionManager`.
+---
+
+## 4. Các giới hạn chưa kiểm thử (Runtime Testing Status)
+
+Tuân thủ nghiêm ngặt chỉ thị không tự chạy môi trường thử nghiệm:
+1. **Gradle Build / APK Compilation:** Chưa thực hiện lệnh `gradlew build` hay `assembleDebug`. Toàn bộ kiểm tra được thực hiện qua Static Code Review và phân tích cú pháp Java bytecode/jar.
+2. **Thiết bị thật / Emulator:** Chưa kiểm thử hành vi UI thực tế, render giao diện khi bàn phím ảo hiển thị (IME insets) hay xoay màn hình.
+3. **Supabase Cloud Live:** Chưa thực hiện gọi API live tới instance Supabase thật để kiểm chứng RLS `profile_read_self` và `profile_edit_self`.
+4. **Negative Test RLS chéo:** Chưa test tình huống token tài khoản A cố tình cập nhật hồ sơ tài khoản B trên database production.
 
 ---
 
-## 3. Bảng ánh xạ trường dữ liệu với View trên `activity_profile.xml`
-
-| View ID trên layout | Cột / Thuộc tính nguồn | Phương thức trên `Profile` | Ghi chú quyền & hành vi |
-| :--- | :--- | :--- | :--- |
-| `tv_profile_display_name` | `full_name` / `email` | `profile.getDisplayName()` | Ưu tiên họ tên; fallback tiền tố email |
-| `tv_profile_handle` | `email` username | `profile.getHandle()` | Phần tên trước `@` của email |
-| `iv_profile_avatar` | `avatar_path` | `profile.getAvatarPath()` | Load qua Glide / drawable mặc định |
-| `et_profile_fullname` | `full_name` | `profile.getFullName()` | **Được phép chỉnh sửa** (tối đa 120 ký tự) |
-| `et_profile_phone` | `phone_e164` | `profile.getPhoneDisplay()` | **Được phép chỉnh sửa** (hiển thị dạng `098...`) |
-| `et_profile_email` | Auth User `email` | `profile.getEmail()` | **Chỉ đọc** (không có cột email trong `profiles`) |
-| `et_profile_username_fixed` | Handle / Username | `profile.getHandle()` | **Chỉ đọc / Khóa** (`android:enabled="false"`) |
-| Badge chức vụ / VIP | `user_roles.role` | `profile.getRoleBadge()` | "Thành viên", "Quản trị viên", "Nhân viên" |
-
----
-
-## 4. Xử lý lỗi và an toàn bảo mật
-
-1. **Phiên hết hạn / Chưa đăng nhập:**
-   - Trả về `ApiResult.failure(ApiResult.ErrorType.AUTH, 401, "...")`.
-   - Android Studio Agent chỉ cần quan sát `result.getErrorType() == ApiResult.ErrorType.AUTH` để chuyển hướng người dùng về `LoginActivity`.
-2. **Ngăn chặn leo quyền:**
-   - Hoàn toàn không sử dụng `service_role` key trên client.
-   - Các trường phân quyền `user_roles` chỉ đọc qua policy `roles_read_self`. Không có endpoint hay API nào cho phép client ghi đè bảng `user_roles`.
-3. **An toàn vòng đời request:**
-   - Các phương thức API đều trả về `Call<?>` giúp `ProfileViewModel` có thể gọi `call.cancel()` khi `onCleared()` để hủy kết nối nếu người dùng thoát màn hình trước khi request hoàn tất.
-
----
-
-## 5. Phân định hiện trạng kiểm thử (Testing Status)
-
-- **Đã kiểm tra bằng Static Code Review:**
-  - [x] Ánh xạ đầy đủ các cột schema `public.profiles` (`user_id`, `full_name`, `phone_e164`, `avatar_path`, `created_at`, `updated_at`).
-  - [x] Ánh xạ bảng `public.user_roles` (`user_id`, `role`, `granted_at`).
-  - [x] Kiểm tra ràng buộc độ dài tên (≤ 120 ký tự) và chuẩn E.164 của số điện thoại.
-  - [x] Phân tách rõ ràng dữ liệu Auth (`email`) và dữ liệu hồ sơ (`profiles`).
-  - [x] Đảm bảo DTO `ProfileUpdateRequest` chỉ chứa các cột được cấp quyền UPDATE trong RLS.
-  - [x] Tái sử dụng trọn vẹn `ApiClient`, `SessionManager`, `AuthRepository`, `ApiResult`, `RepositoryCallback`.
-
-- **Chưa kiểm thử thực tế (Pending Runtime Verification):**
-  - [ ] Chưa chạy build Gradle APK (tuân thủ chỉ thị không tự chạy build).
-  - [ ] Chưa chạy trên Emulator / thiết bị thật.
-  - [ ] Chưa kiểm thử tương tác live với Supabase Auth và cơ sở dữ liệu cloud.
-  - [ ] Chưa kiểm tra kịch bản negative test tài khoản khác cập nhật hồ sơ chéo trên RLS live.
-
----
-
-**KẾT LUẬN:** Backend & Data Layer của Task T04 đã được triển khai hoàn chỉnh, sẵn sàng để Android Studio Agent xây dựng `ProfileViewModel` và tích hợp `ProfileActivity`.
+**KẾT LUẬN:** Backend & Data Layer đã hoàn thành 100% các yêu cầu P01, P02, P05, P08 và sẵn sàng phối hợp P06 với Android Studio Agent. Dữ liệu contract đã được chốt và đồng bộ. Model trùng lặp `UserProfile.java` đã được dọn dẹp triệt để.

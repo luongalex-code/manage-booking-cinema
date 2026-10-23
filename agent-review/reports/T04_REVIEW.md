@@ -1,10 +1,123 @@
-# T04 — Static Code Review: Profile và Logout
+# T04 — Static Code Review / Re-review P01–P09
 
-Ngày: **22/10/2026 (Asia/Bangkok)**.
+Ngày cập nhật: **23/10/2026 (Asia/Bangkok)**.
 
-**Quyết định: CHANGES_REQUESTED.** Source Android và Backend chưa cùng contract;
-ngoài ra còn lỗi navigation, resource, cập nhật phone và xử lý phiên/edit state.
+**Quyết định hiện tại: LOGIC_APPROVED_PENDING_BUILD.** Q07/P07 đã được xử lý;
+P01–P06/P08/P09 giữ CLOSED. **Cho phép triển khai T05.**
 **RUNTIME_NOT_TESTED** cho API, dữ liệu Supabase, RLS live và hành vi trên thiết bị.
+
+## Kết luận cuối hiện hành — chỉ Q07/P07
+
+Ngày đối chiếu: **23/10/2026 (Asia/Bangkok)**. Chỉ kiểm tra đường Hủy, render View
+Mode và ảnh hưởng trực tiếp đến Save/Cancel/Profile state. Không review lại các
+finding đã đóng hoặc toàn project. Không Build, Emulator, Unit Test, API hay sửa source.
+
+| Nội dung xác minh | Evidence source hiện tại | Kết quả |
+| --- | --- | --- |
+| Hủy xóa lỗi cũ | ProfileActivity.java dòng **169–172** gọi clearMessages(), bind lại Profile đã lưu, rồi setEditingMode(false). ProfileViewModel.java dòng **105–108** đặt errorMessage/successMessage về null. Cả hai đường Hủy ở Activity dòng **118–134** đều dùng cancelEditing(). | **Đạt về logic source.** |
+| Render đúng View Mode | Observer isEditing ở Activity dòng **178** gọi applyEditMode; dòng **249–260** cập nhật input/button và gọi renderState() sau khi cập nhật isEditing. | **Đạt.** Không còn chỉ đổi button mà bỏ render error/cards. |
+| Activity được tạo lại sau Hủy | Lỗi đã được xóa trong ViewModel và mode=false; renderState dòng **273–284** không còn showError do lỗi sửa cũ. Khi Profile đã tải, loading=false và empty=false, card được hiện. | **Đạt theo đường đi state**, chưa chạy recreate trên thiết bị. |
+| Save/Cancel/Profile state | Guard saving ở Activity dòng **120, 132, 139** và ViewModel dòng **49–51, 66–67** vẫn giữ. Hủy không thay object Profile đã lưu. Save vẫn validate và gọi updateCurrentProfile, bind response server rồi tắt editing ở ViewModel dòng **85–100**. | Không thấy lỗi tích hợp trực tiếp mới từ bản sửa Q07. |
+
+**Q07/P07: CLOSED. Không còn lỗi logic cụ thể trong phạm vi kiểm tra lần này.**
+Kết luận **LOGIC_APPROVED_PENDING_BUILD** thay thế CHANGES_REQUESTED của các vòng
+trước; **cho phép tiếp tục T05**. Không tự giao Agent, triển khai T05 hoặc sửa PLAN.
+
+Giữ **RUNTIME_NOT_TESTED** cho thao tác thực tế, Activity recreate và Supabase/RLS.
+Build/Emulator/Unit Test/API đều **NOT RUN**. Duyệt logic không đồng nghĩa build
+hoặc kiểm thử runtime đã thành công. Không yêu cầu dữ liệu mẫu Supabase.
+
+---
+
+## Lịch sử trước quyết định LOGIC_APPROVED_PENDING_BUILD
+
+Các finding OPEN và quyết định CHANGES_REQUESTED bên dưới là lịch sử, đã được
+thay thế bởi kết luận trên; không dùng chúng để mở lại Q07 hoặc các phần đã CLOSED.
+
+## Re-review hiện hành — chỉ P01–P09 và ảnh hưởng tích hợp trực tiếp
+
+Đã đọc hai báo cáo T04 cập nhật và source thực tế tại các điểm liên quan.
+Không review lại toàn T01–T03; không chạy Build, Emulator, Unit Test, API hoặc
+thực thi thử serializer. Không sửa source/PLAN, chỉ cập nhật báo cáo này.
+**Bảng sau thay thế trạng thái findings ở lần review cũ phía dưới.**
+
+| Finding | Trạng thái | Evidence source hiện tại |
+| --- | --- | --- |
+| P01 — Contract/model | **CLOSED** | Activity và ViewModel dùng Profile; ViewModel dòng 32–33 giữ Call<List<Profile>>, dòng 85/116 gọi updateCurrentProfile/getCurrentProfile và dòng 183–187 khởi tạo constructor ba thành phần đúng. Save bind đối tượng server trả về dòng 88–96. UserProfile.java đã được bỏ, không còn tham chiếu trong source Java đã tìm. |
+| P02 — ErrorType.AUTH | **CLOSED** | ProfileRepository dùng HTTP với status 401/403 ở dòng 97–118 và 177–215. Không còn ErrorType.AUTH; enum nền tảng không cần thay đổi. |
+| P03 — Home → Profile | **CLOSED** | HomeActivity dòng 93–99 mở ProfileActivity khi chọn nav_profile; không còn dialog logout ở handler. Manifest có ProfileActivity; Profile → Home vẫn CLEAR_TOP/SINGLE_TOP, logout về Login clear task. |
+| P04 — action_edit trùng | **CLOSED** | Đối chiếu values mặc định chỉ còn một định nghĩa action_edit trong strings.xml. Không thấy ID Profile thiếu khi đối chiếu XML và menu. Không thay thế kết quả AAPT/build. |
+| P05 — Clear phone | **CLOSED về serialization/response logic** | ProfileUpdateRequest dòng 27 gắn JsonAdapter; Adapter.write dòng 63–84 bật serializeNulls riêng lúc ghi phone_e164, ghi null tường minh và bỏ avatar_path null, khôi phục cấu hình writer trong finally. Repository dòng 190–199 normalize phone rồi PATCH return=representation; ViewModel bind Profile response. ApiClient vẫn Gson mặc định, không bật serializeNulls toàn cục. |
+| P06 — 401/403 và logout khi lỗi | **CLOSED** | ViewModel dòng 97–100, 130–144 phát authExpired cho 401, còn 403/lỗi quyền hiển thị error. Activity dòng 206–210 quan sát authExpired, mở Login; dòng 264–280 giữ scroll/logout và chỉ ẩn card khi dữ liệu lỗi/rỗng. Không tự clear session hoặc ép login cho mọi 403. |
+| P07 — Edit/cancel/save state | **PARTIALLY FIXED / OPEN** | Hai đường Hủy dùng cancelEditing(), saving chặn đổi mode, isEditing chuyển vào ViewModel. Nhưng errorMessage của lần sửa thất bại không được clear khi Hủy và render không phản ứng với đổi edit mode; chi tiết Q07. |
+| P08 — Role Call lifecycle | **CLOSED** | getCurrentProfile dòng 91–150 trả một Call profiles, không chờ role. fetchCurrentUserRole dòng 252–301 độc lập, trả Call riêng, kiểm tra request.isCanceled và đóng errorBody khi lỗi; không che 401/403 bằng success. Luồng Profile hiện không gọi role. |
+| P09 — VIP/dữ liệu tài khoản giả | **CLOSED trong phạm vi đã báo** | tv_membership_badge đã GONE trong XML và Activity dòng 110; tên/phone/email mẫu chuyển sang tools:text. Activity dòng 221–244 bind Profile/Session email chỉ đọc, không dùng “Tài khoản cá nhân” làm email giả. Cards được ẩn khi không có Profile ở dòng 278–280. |
+
+### Q07 / P07 — Lỗi của thao tác sửa vẫn tồn tại sau khi Hủy
+
+**Owner cần sửa: Android Studio Agent. Mức độ: P2.**
+
+File/đoạn liên quan:
+
+- `ui/profile/ProfileViewModel.java` dòng **69–77** và **99–100** đặt
+  errorMessage cho validation hoặc save thất bại; dòng **105–108** có clearMessages().
+- `ui/profile/ProfileActivity.java` dòng **168–170** cancelEditing() chỉ bind lại
+  Profile rồi setEditingMode(false), chưa clear lỗi của lần sửa.
+- Observer edit mode ở dòng **176** chỉ gọi applyEditMode; phương thức này dòng
+  **247–257** đổi trạng thái input/button nhưng không render lại error/cards.
+- renderState dòng **269–280** dùng errorMessage và isEditing để quyết định
+  showError/showCards; error còn lại được ViewModel giữ qua Activity recreate.
+
+Đường đi suy luận từ source, **chưa chạy trên thiết bị**:
+
+1. Tải hồ sơ thành công, bật sửa, nhập phone sai chuẩn rồi bấm Lưu.
+2. ViewModel giữ errorMessage; Activity hiện Toast khi editing. Người dùng bấm Hủy.
+3. Dữ liệu được khôi phục và mode về false, nhưng lỗi validation cũ vẫn ở ViewModel.
+4. Khi Activity được tạo lại, observer error/loading gọi renderState với
+   error != null, isEditing=false và Profile vẫn có: hiện khung lỗi, ẩn hai card.
+   loadProfile() không tải lại vì đã có Profile, nên lỗi cũ không được tự xóa.
+
+Đây là lỗi tích hợp của cancel/edit/error state đã nằm trong P07, không phải yêu
+cầu mở rộng chức năng. **Yêu cầu tối thiểu:** Hủy phải xóa lỗi của thao tác sửa và
+render nhất quán theo mode mới; giữ nguyên dữ liệu Profile đã lưu, validation,
+cơ chế khóa khi saving và hai đường Hủy đã được thống nhất. Không cần refactor
+Repository hoặc thêm framework quản lý state.
+
+### Navigation, quyền và phạm vi trực tiếp sau sửa
+
+- Home → Profile đã nối đúng về source; Profile → Home và logout tiếp tục dùng
+  route/class thật. Logout UI vẫn tái sử dụng LoginViewModel/AuthRepository;
+  không bắt buộc đổi sang ProfileRepository.logout chỉ vì Repository có wrapper.
+- Backend tiếp tục lấy sub/email từ session, kiểm tra token còn hạn và filter
+  user_id theo phiên. Không nhận user ID từ Intent để thay quyền. 401 và 403 được
+  phân biệt; RLS live chưa được kiểm chứng, không kết luận quyền A/B đã pass.
+- PATCH chỉ chứa các trường Profile được phép, không thêm ghi role/email/user_id;
+  sửa serializer cục bộ tránh tác động cấu hình Gson của T01–T03.
+- ID Activity mới, cards/badge và menu đã đối chiếu khớp. Không review lại logic
+  Movie/Showtime hoặc tuyên bố toàn project đã compile từ các kiểm tra này.
+- Android report mô tả phần lớn bản sửa đúng source, nhưng câu “hoàn tất 100%”
+  cần giới hạn bởi Q07. Backend report mô tả contract và clear-phone adapter khớp
+  source; những tuyên bố về serialization ở đây mới là phân tích source, chưa phải
+  JSON/API đã được chạy thử trong lượt reviewer này.
+
+### Kết luận bàn giao hiện tại
+
+**CHANGES_REQUESTED — còn Q07/P07 thuộc Android.** Backend P01/P02/P05/P08 và
+phần phối hợp 401/403 đã đạt về logic trong phạm vi đối chiếu; không yêu cầu sửa
+lại các phần đã đóng. Sau khi Android sửa cancel/error state, chỉ cần re-review
+Q07 và ảnh hưởng trực tiếp.
+
+**RUNTIME_NOT_TESTED** cho lưu/clear phone thật, logout thực tế, UI recreate,
+Supabase/RLS và negative test A/B. Build/Emulator/Unit Test/API đều **NOT RUN**.
+Không yêu cầu dữ liệu mẫu; thiếu dữ liệu hoặc chưa chạy runtime không phải lý do
+giữ CHANGES_REQUESTED. Quyết định dựa trên đường đi state cụ thể ở Q07.
+
+---
+
+## Lịch sử review đầu tiên — không phải trạng thái hiện hành
+
+Phần dưới giữ làm căn cứ của P01–P09. Các mô tả lỗi và số dòng thuộc source cũ;
+những finding đã CLOSED trong bảng trên không bị mở lại bởi nội dung lịch sử.
 
 Chỉ đọc brief T04, hai báo cáo T04 và source liên quan Profile/Auth/session,
 Home navigation, Manifest, XML/resources. Đối chiếu schema SQL tham chiếu tại
