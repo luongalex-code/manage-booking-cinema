@@ -58,10 +58,19 @@ public class SeatSelectionActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_seat_selection);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.scroll_seats), (view, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.seatSelectionRoot), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.ime());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            View toolbar = findViewById(R.id.toolbar_seats);
+            if (toolbar != null) {
+                toolbar.setPadding(bars.left, bars.top, bars.right, 0);
+            }
+            View bottomBar = findViewById(R.id.fl_seats_bottom_bar);
+            if (bottomBar != null) {
+                int defaultPaddingHorizontal = (int) (16 * getResources().getDisplayMetrics().density);
+                int defaultPaddingVertical = (int) (8 * getResources().getDisplayMetrics().density);
+                bottomBar.setPadding(bars.left + defaultPaddingHorizontal, defaultPaddingVertical, bars.right + defaultPaddingHorizontal, bars.bottom + defaultPaddingVertical);
+            }
             return insets;
         });
 
@@ -104,14 +113,16 @@ public class SeatSelectionActivity extends AppCompatActivity {
 
         viewModel.getSeatList().observe(this, ignored -> updateSeatGrid());
         viewModel.getMyHoldSeatIds().observe(this, ignored -> updateSeatGrid());
+        viewModel.getOwnHoldError().observe(this, ignored -> updateSummaryAndGrid(viewModel.getSelectedSeats().getValue()));
         viewModel.getSelectedSeats().observe(this, this::updateSummaryAndGrid);
 
-        viewModel.getHoldingState().observe(this, holding -> {
-            boolean isHolding = Boolean.TRUE.equals(holding);
-            if (btnContinue != null) {
-                btnContinue.setEnabled(!isHolding);
-                btnContinue.setText(isHolding ? "ĐANG GIỮ GHẾ..." : getContinueButtonText());
-            }
+        viewModel.getHoldingState().observe(this, ignored -> updateSummaryAndGrid(viewModel.getSelectedSeats().getValue()));
+        viewModel.getHasPendingIntent().observe(this, ignored -> updateSummaryAndGrid(viewModel.getSelectedSeats().getValue()));
+        viewModel.getLoadingState().observe(this, ignored -> updateSeatGrid());
+        viewModel.getRecoveredBookingId().observe(this, bookingId -> {
+            if (bookingId == null) return;
+            viewModel.consumeRecoveredBooking();
+            openBooking(bookingId, viewModel.getBookingShowtimeId());
         });
 
         viewModel.getHoldSuccess().observe(this, this::handleHoldSuccess);
@@ -145,6 +156,7 @@ public class SeatSelectionActivity extends AppCompatActivity {
             }
         }
 
+        updateSummaryAndGrid(viewModel.getSelectedSeats().getValue());
         if (tvShowtimeMeta != null) {
             String start = showtime.getFormattedStartTime();
             String date = showtime.getFormattedDate();
@@ -172,31 +184,35 @@ public class SeatSelectionActivity extends AppCompatActivity {
         }
 
         Showtime st = viewModel.getShowtime().getValue();
-        long unitPrice = 0L;
-        if (st != null && !st.getPrices().isEmpty()) {
-            unitPrice = st.getPrices().get(0).getUnitPriceVnd();
-        }
-
-        if (tvUnitPriceInfo != null) {
-            if (unitPrice > 0) {
-                tvUnitPriceInfo.setText("Đơn giá từ: " + NumberFormat.getInstance(new Locale("vi", "VN")).format(unitPrice) + " đ / vé");
-            } else {
-                tvUnitPriceInfo.setText("Đơn giá tính theo hạng ghế");
+        long total = 0;
+        boolean priced = st != null && selected != null;
+        if (selected != null && st != null) {
+            for (SeatAvailabilityDTO seat : selected) {
+                Long price = null;
+                for (com.example.project_final_cinema.model.ShowtimePrice item : st.getPrices()) {
+                    if (item != null && seat.getSeatCategory().equalsIgnoreCase(item.getSeatCategory())) price = item.getUnitPriceVnd();
+                }
+                if (price == null || price <= 0) priced = false;
+                else total += price;
             }
         }
-
-        long total = count * unitPrice;
-        if (tvTotalPrice != null) {
-            tvTotalPrice.setText(NumberFormat.getInstance(new Locale("vi", "VN")).format(total) + " đ");
+        String ownHoldErr = viewModel.getOwnHoldError().getValue();
+        if (tvUnitPriceInfo != null) {
+            if (ownHoldErr != null && !ownHoldErr.trim().isEmpty()) {
+                tvUnitPriceInfo.setText("Tạm tính theo hạng ghế (" + ownHoldErr + ")");
+            } else {
+                tvUnitPriceInfo.setText("Tạm tính theo hạng ghế; giá chính thức do máy chủ xác nhận");
+            }
         }
-
-        if (btnContinue != null) {
-            btnContinue.setEnabled(count > 0 && !Boolean.TRUE.equals(viewModel.getHoldingState().getValue()));
-            btnContinue.setText(getContinueButtonText());
-        }
+        tvTotalPrice.setText(priced ? NumberFormat.getInstance(new Locale("vi", "VN")).format(total) + " đ" : "Chưa có giá");
+        boolean pending = Boolean.TRUE.equals(viewModel.getHasPendingIntent().getValue());
+        boolean busy = Boolean.TRUE.equals(viewModel.getHoldingState().getValue());
+        btnContinue.setEnabled((pending || count > 0) && !busy);
+        btnContinue.setText(busy ? "ĐANG KHÔI PHỤC / GIỮ GHẾ..." : getContinueButtonText());
     }
 
     private String getContinueButtonText() {
+        if (Boolean.TRUE.equals(viewModel.getHasPendingIntent().getValue())) return "KHÔI PHỤC / XEM ĐƠN ĐANG GIỮ";
         List<SeatAvailabilityDTO> selected = viewModel.getSelectedSeats().getValue();
         int count = selected != null ? selected.size() : 0;
         if (count > 0) {
@@ -212,7 +228,9 @@ public class SeatSelectionActivity extends AppCompatActivity {
         List<SeatAvailabilityDTO> seats = viewModel.getSeatList().getValue();
         if (seats == null || seats.isEmpty()) {
             TextView tvEmpty = new TextView(this);
-            tvEmpty.setText("Đang tải sơ đồ ghế...");
+            tvEmpty.setText(Boolean.TRUE.equals(viewModel.getLoadingState().getValue()) ? "Đang tải sơ đồ ghế..."
+                    : "Chưa có sơ đồ ghế. Chạm để tải lại.");
+            tvEmpty.setOnClickListener(v -> viewModel.retry());
             tvEmpty.setTextColor(ContextCompat.getColor(this, R.color.text_tertiary));
             tvEmpty.setPadding(24, 24, 24, 24);
             seatMatrixContainer.addView(tvEmpty);
@@ -273,7 +291,7 @@ public class SeatSelectionActivity extends AppCompatActivity {
                 String displayState = seat.getDisplayState();
 
                 boolean isSelected = selectedIds.contains(seatId);
-                boolean isMyHold = myHoldIds.contains(seatId);
+                boolean isMyHold = "HELD".equals(displayState) && myHoldIds.contains(seatId);
                 boolean isBookedOrHeldByOther = !isMyHold && ("HELD".equalsIgnoreCase(displayState) || "BOOKED".equalsIgnoreCase(displayState) || "BLOCKED".equalsIgnoreCase(displayState));
 
                 if (isSelected || isMyHold) {
@@ -281,7 +299,7 @@ public class SeatSelectionActivity extends AppCompatActivity {
                     tvSeat.setTextColor(ContextCompat.getColor(this, R.color.white));
                 } else if (isBookedOrHeldByOther) {
                     tvSeat.setBackgroundResource(R.drawable.bg_seat_booked);
-                    tvSeat.setTextColor(ContextCompat.getColor(this, R.color.text_disabled));
+                    tvSeat.setTextColor(ContextCompat.getColor(this, R.color.text_tertiary));
                 } else {
                     tvSeat.setBackgroundResource(R.drawable.bg_seat_available);
                     tvSeat.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
@@ -299,10 +317,20 @@ public class SeatSelectionActivity extends AppCompatActivity {
         if (data == null || data.getBookingId() == null) return;
         viewModel.consumeHoldSuccess();
 
+        openBooking(data.getBookingId(), data.getShowtimeId());
+    }
+
+    private void openBooking(String bookingId, String showtimeId) {
         Intent intent = new Intent(this, BookingConfirmationActivity.class);
-        intent.putExtra(BookingConfirmationActivity.EXTRA_BOOKING_ID, data.getBookingId());
-        intent.putExtra(BookingConfirmationActivity.EXTRA_SHOWTIME_ID, data.getShowtimeId());
+        intent.putExtra(BookingConfirmationActivity.EXTRA_BOOKING_ID, bookingId);
+        intent.putExtra(BookingConfirmationActivity.EXTRA_SHOWTIME_ID, showtimeId);
         startActivity(intent);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (requireLogin()) return;
+        if (viewModel != null) viewModel.loadData();
     }
 
     @Override

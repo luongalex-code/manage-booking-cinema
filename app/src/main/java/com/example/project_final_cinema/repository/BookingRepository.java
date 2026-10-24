@@ -95,7 +95,7 @@ public final class BookingRepository {
         Objects.requireNonNull(callback, "Callback không được null.");
         String token = sessionManager.getAccessToken();
         if (token == null || token.trim().isEmpty()) {
-            callback.onResult(ApiResult.success(Collections.emptyList()));
+            callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401, "Chưa đăng nhập."));
             return null;
         }
 
@@ -109,15 +109,15 @@ public final class BookingRepository {
                 if (request.isCanceled()) return;
                 if (!response.isSuccessful()) {
                     if (response.errorBody() != null) response.errorBody().close();
-                    callback.onResult(ApiResult.success(Collections.emptyList()));
+                    callback.onResult(ApiErrorHandler.fromHttp(response.code()));
                 } else {
-                    callback.onResult(ApiResult.success(response.body() != null ? response.body() : Collections.emptyList()));
+                    callback.onResult(response.body() == null || response.body().contains(null) ? ApiErrorHandler.invalidJson() : ApiResult.success(response.body()));
                 }
             }
 
             @Override
             public void onFailure(Call<List<String>> request, Throwable error) {
-                if (!request.isCanceled()) callback.onResult(ApiResult.success(Collections.emptyList()));
+                if (!request.isCanceled()) callback.onResult(ApiErrorHandler.fromThrowable(error));
             }
         });
         return call;
@@ -132,67 +132,57 @@ public final class BookingRepository {
         }
 
         HoldBookingRequestDTO requestDto = new HoldBookingRequestDTO(showtimeId, seatIds, clientRequestId);
-        Call<HoldBookingResponseDTO> call = bookingApi.holdSeatsAndCreateBooking("Bearer " + token, requestDto);
+        Call<HoldBookingResponseDTO> call = retryCall(bookingApi.holdSeatsAndCreateBooking("Bearer " + token, requestDto));
 
-        enqueueHoldCall(call, callback, 1);
+        enqueueHoldCall(call, callback);
         return call;
     }
 
-    private void enqueueHoldCall(Call<HoldBookingResponseDTO> call, HoldBookingCallback callback, int attempt) {
+    private void enqueueHoldCall(Call<HoldBookingResponseDTO> call, HoldBookingCallback callback) {
         call.enqueue(new Callback<HoldBookingResponseDTO>() {
-            @Override
-            public void onResponse(Call<HoldBookingResponseDTO> request, Response<HoldBookingResponseDTO> response) {
+            @Override public void onResponse(Call<HoldBookingResponseDTO> request, Response<HoldBookingResponseDTO> response) {
                 if (request.isCanceled()) return;
-
                 if (!response.isSuccessful()) {
-                    String errorJson = "";
-                    try {
-                        if (response.errorBody() != null) {
-                            errorJson = response.errorBody().string();
-                        }
-                    } catch (Exception ignored) {}
-
-                    PostgrestErrorEnvelope envelope = parseErrorEnvelope(errorJson);
-                    int status = response.code();
-                    String code = envelope != null && envelope.getCode() != null ? envelope.getCode() : "";
-                    String domainMessage = envelope != null && envelope.getMessage() != null ? envelope.getMessage() : "";
-                    String hint = envelope != null && envelope.getHint() != null ? envelope.getHint() : "Đã có lỗi xảy ra. Vui lòng thử lại.";
-                    List<String> conflictSeatIds = extractConflictSeats(envelope != null ? envelope.getDetails() : null);
-
-                    boolean retryable = "40P01".equalsIgnoreCase(code) || "55P03".equalsIgnoreCase(code);
-
-                    if (retryable && attempt < 3) {
-                        try {
-                            Thread.sleep(attempt == 1 ? 50 : 150);
-                        } catch (InterruptedException ignored) {}
-                        enqueueHoldCall(call.clone(), callback, attempt + 1);
-                        return;
-                    }
-
-                    callback.onError(new HoldBookingError(status, domainMessage, hint, conflictSeatIds, retryable));
+                    callback.onError(readHoldError(response));
+                } else if (response.body() == null || !response.body().isValid()) {
+                    callback.onError(new HoldBookingError(200, "INVALID_RESPONSE", "Phản hồi giữ ghế không hợp lệ. Hãy khôi phục yêu cầu cũ.", null, false));
                 } else {
-                    HoldBookingResponseDTO body = response.body();
-                    if (body == null) {
-                        callback.onError(new HoldBookingError(200, "INVALID_RESPONSE", "Phản hồi từ máy chủ không hợp lệ.", null, false));
-                    } else {
-                        callback.onSuccess(body);
-                    }
+                    callback.onSuccess(response.body());
                 }
             }
-
-            @Override
-            public void onFailure(Call<HoldBookingResponseDTO> request, Throwable error) {
-                if (request.isCanceled()) return;
-                if (attempt < 3) {
-                    try {
-                        Thread.sleep(attempt == 1 ? 50 : 150);
-                    } catch (InterruptedException ignored) {}
-                    enqueueHoldCall(call.clone(), callback, attempt + 1);
-                } else {
-                    callback.onError(new HoldBookingError(0, "NETWORK_ERROR", "Lỗi kết nối mạng. Vui lòng kiểm tra đường truyền và thử lại.", null, true));
-                }
+            @Override public void onFailure(Call<HoldBookingResponseDTO> request, Throwable error) {
+                if (!request.isCanceled()) callback.onError(new HoldBookingError(0,
+                        error instanceof java.io.IOException ? "NETWORK_ERROR" : "INVALID_RESPONSE",
+                        "Chưa xác định được kết quả giữ ghế. Vui lòng thử lại cùng yêu cầu.", null,
+                        error instanceof java.io.IOException));
             }
         });
+    }
+
+    private <T> Call<T> retryCall(Call<T> call) {
+        String userId = sessionManager.getUserId();
+        return new BookingRetryCall<>(call, () -> userId != null && userId.equals(sessionManager.getUserId()));
+    }
+
+    private HoldBookingError readHoldError(Response<?> response) {
+        String json = "";
+        try (okhttp3.ResponseBody body = response.errorBody()) {
+            if (body != null) json = body.string();
+        } catch (java.io.IOException ignored) { }
+        PostgrestErrorEnvelope envelope = parseErrorEnvelope(json);
+        String code = envelope == null ? "" : envelope.getCode();
+        boolean retryable = response.code() == 500 && ("40P01".equals(code) || "55P03".equals(code));
+        String domain = retryable ? code : envelope == null ? "HTTP_ERROR" : envelope.getMessage();
+        String message;
+        if (envelope != null && envelope.getHint() != null && !envelope.getHint().trim().isEmpty()) {
+            message = envelope.getHint();
+        } else if (response.code() == 404) {
+            message = "Chức năng giữ ghế chưa được triển khai trên máy chủ (HTTP 404).";
+        } else {
+            message = ApiErrorHandler.fromHttp(response.code()).getMessage();
+        }
+        return new HoldBookingError(response.code(), domain, message,
+                extractConflictSeats(envelope == null ? null : envelope.getDetails()), retryable);
     }
 
     public Call<BookingHoldStatusDTO> getBookingHoldStatus(String bookingId, RepositoryCallback<BookingHoldStatusDTO> callback) {
@@ -211,7 +201,7 @@ public final class BookingRepository {
                 if (!response.isSuccessful()) {
                     if (response.errorBody() != null) response.errorBody().close();
                     callback.onResult(ApiErrorHandler.fromHttp(response.code()));
-                } else if (response.body() == null) {
+                } else if (response.body() == null || !response.body().isValid() || !bookingId.equalsIgnoreCase(response.body().getBookingId())) {
                     callback.onResult(ApiErrorHandler.invalidJson());
                 } else {
                     callback.onResult(ApiResult.success(response.body()));
@@ -237,7 +227,7 @@ public final class BookingRepository {
         Map<String, String> body = new HashMap<>();
         body.put("p_booking_id", bookingId);
 
-        Call<ReleaseHoldResponseDTO> call = bookingApi.releaseSeatHold("Bearer " + token, body);
+        Call<ReleaseHoldResponseDTO> call = retryCall(bookingApi.releaseSeatHold("Bearer " + token, body));
         call.enqueue(new Callback<ReleaseHoldResponseDTO>() {
             @Override
             public void onResponse(Call<ReleaseHoldResponseDTO> request, Response<ReleaseHoldResponseDTO> response) {

@@ -3,6 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bookingConfirmationRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
@@ -83,7 +84,7 @@
                 android:drawablePadding="4dp"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:paddingVertical="4dp"
-                android:text="@string/countdown_timer"
+                tools:text="@string/countdown_timer"
                 android:textColor="@color/primary" />
         </LinearLayout>
         <!-- Main Booking Details Card -->
@@ -123,7 +124,7 @@
                         android:background="@drawable/bg_tag_age"
                         android:paddingHorizontal="4dp"
                         android:paddingVertical="1dp"
-                        android:text="T18"
+                        android:visibility="gone" tools:text="T18"
                         android:textColor="@color/white"
                         android:textSize="9sp"
                         android:textStyle="bold" />
@@ -150,7 +151,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
-                            android:text="8.4 / 10 • 2D Lồng tiếng"
                             android:textColor="@color/text_secondary" />
                     </LinearLayout>
                     <TextView
@@ -159,14 +159,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Mai"
-                        tools:text="Mai" />
+                        tools:text="Mai"
+                         />
                     <TextView
                         android:id="@+id/tv_confirm_movie_genre"
                         style="@style/TextAppearance.CineApp.BodySm"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Tâm lý, Tình cảm" />
+                        android:layout_height="wrap_content" />
                     <TextView
                         android:id="@+id/tv_confirm_movie_duration"
                         style="@style/TextAppearance.CineApp.LabelSm"
@@ -175,7 +174,6 @@
                         android:layout_marginTop="4dp"
                         android:drawableStart="@drawable/ic_clock"
                         android:drawablePadding="4dp"
-                        android:text="131 phút"
                         android:textColor="@color/text_secondary" />
                 </LinearLayout>
             </LinearLayout>
@@ -205,8 +203,8 @@
                     style="@style/TextAppearance.CineApp.TitleMd"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="15/05/2025"
-                    tools:text="15/05/2025" />
+                    tools:text="15/05/2025"
+                     />
             </LinearLayout>
             <!-- Row 2: Giờ chiếu -->
             <LinearLayout
@@ -228,8 +226,8 @@
                     style="@style/TextAppearance.CineApp.TitleMd"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="09:30"
-                    tools:text="09:30" />
+                    tools:text="09:30"
+                     />
             </LinearLayout>
             <!-- Row 3: Phòng chiếu -->
             <LinearLayout
@@ -251,7 +249,6 @@
                     style="@style/TextAppearance.CineApp.TitleMd"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Phòng 01 (Screen 1)"
                     tools:text="Phòng 01 (Screen 1)" />
             </LinearLayout>
             <!-- Row 4: Mã ghế đã chọn -->
@@ -280,7 +277,7 @@
                         android:background="@drawable/bg_chip_selected"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:text="A4"
+                        tools:text="A4"
                         android:textColor="@color/white"
                         android:textStyle="bold" />
                     <TextView
@@ -290,7 +287,7 @@
                         android:background="@drawable/bg_chip_selected"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:text="A5"
+                        tools:text="A5"
                         android:textColor="@color/white"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -315,7 +312,6 @@
                     style="@style/TextAppearance.CineApp.BodyMd"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="02 vé"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold"
                     tools:text="02 vé" />
@@ -339,8 +335,7 @@
                     android:id="@+id/tv_confirm_unit_price"
                     style="@style/TextAppearance.CineApp.BodyMd"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="90.000 đ / vé" />
+                    android:layout_height="wrap_content" />
             </LinearLayout>
         </LinearLayout>
         <!-- Highlight Total Payment Card -->
@@ -373,7 +368,6 @@
                     style="@style/TextAppearance.CineApp.HeadlineLg"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="180.000 đ"
                     android:textColor="@color/primary"
                     tools:text="180.000 đ" />
             </LinearLayout>
@@ -399,7 +393,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_xs"
                     android:layout_weight="1"
-                    android:text="@string/booking_guarantee_notice"
+                    android:text="Thông tin đơn được xác minh từ máy chủ; chưa có chức năng thanh toán."
                     android:textColor="@color/text_secondary" />
             </LinearLayout>
         </LinearLayout>

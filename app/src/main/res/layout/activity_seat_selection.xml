@@ -3,6 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/seatSelectionRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background">
@@ -113,8 +114,8 @@
                             style="@style/TextAppearance.CineApp.TitleMd"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Mai"
-                            tools:text="Mai" />
+                            tools:text="Mai"
+                             />
                         <TextView
                             android:id="@+id/tv_seat_screen_movie_age"
                             style="@style/TextAppearance.CineApp.LabelSm"
@@ -124,7 +125,7 @@
                             android:background="@drawable/bg_card_elevated"
                             android:paddingHorizontal="4dp"
                             android:paddingVertical="1dp"
-                            android:text="T18"
+                            tools:text="T18"
                             android:textColor="@color/text_secondary"
                             android:textSize="9sp" />
                     </LinearLayout>
@@ -134,7 +135,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="09:30 • 15/05/2025 • Phòng 01"
                         android:textColor="@color/text_secondary" />
                 </LinearLayout>
                 <TextView
@@ -147,7 +147,7 @@
                     android:drawablePadding="2dp"
                     android:paddingHorizontal="6dp"
                     android:paddingVertical="4dp"
-                    android:text="131 ph"
+                    tools:text="131 ph"
                     android:textColor="@color/secondary_light" />
             </LinearLayout>
             <!-- Screen Projection Curve Graphic Indicator -->
@@ -220,9 +220,13 @@
             </LinearLayout>
             <!-- Dynamic Seat Layout Container -->
             <!-- Stable ID for Java / Codex dynamic database seat grid inflation -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fillViewport="true">
             <LinearLayout
                 android:id="@+id/ll_seat_matrix_container"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
                 android:background="@drawable/bg_card"
@@ -230,6 +234,7 @@
                 android:orientation="vertical"
                 android:padding="@dimen/spacing_md"
                 tools:minHeight="240dp" />
+            </HorizontalScrollView>
             <!-- Seat Interaction Hint -->
             <TextView
                 style="@style/TextAppearance.CineApp.LabelSm"
@@ -248,6 +253,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@color/surface"
+        android:clickable="true"
+        android:focusable="true"
         android:elevation="@dimen/elevation_bottom_nav"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/screen_margin_horizontal"
@@ -273,15 +280,13 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="A4, A5 (2 vé)"
                     tools:text="A4, A5 (2 vé)" />
                 <TextView
                     android:id="@+id/tv_unit_price_info"
                     style="@style/TextAppearance.CineApp.BodySm"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Đơn giá: 90.000 đ / vé" />
+                    android:layout_marginTop="2dp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -300,7 +305,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="180.000 đ"
                     android:textColor="@color/primary"
                     tools:text="180.000 đ" />
             </LinearLayout>
@@ -312,7 +316,6 @@
             android:background="@drawable/bg_button_primary"
             android:drawableEnd="@drawable/ic_arrow_right"
             android:paddingHorizontal="@dimen/spacing_lg"
-            android:text="TIẾP TỤC (2 GHẾ)"
             android:textColor="@color/white"
             android:textSize="@dimen/text_label_lg"
             android:textStyle="bold" />

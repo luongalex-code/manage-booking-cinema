@@ -11,6 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -57,6 +58,8 @@ public class BookingConfirmationActivity extends AppCompatActivity {
 
     private CountDownTimer countDownTimer;
     private boolean leavingForLogin;
+    private boolean exitDialogShowing;
+    private boolean expiryDialogShown;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,7 +68,7 @@ public class BookingConfirmationActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_booking_confirmation);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.ll_step_row), (view, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.bookingConfirmationRoot), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.ime());
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
@@ -79,6 +82,9 @@ public class BookingConfirmationActivity extends AppCompatActivity {
                 .get(BookingConfirmationViewModel.class);
 
         observeViewModel();
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { requestLeave(); }
+        });
 
         String bookingId = getIntent().getStringExtra(EXTRA_BOOKING_ID);
         String showtimeId = getIntent().getStringExtra(EXTRA_SHOWTIME_ID);
@@ -106,27 +112,50 @@ public class BookingConfirmationActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        findViewById(R.id.btn_back_confirm).setOnClickListener(v -> releaseHoldAndFinish());
-
-        if (btnReturnSeats != null) {
-            btnReturnSeats.setOnClickListener(v -> releaseHoldAndFinish());
-        }
-
-        if (btnSubmitBooking != null) {
-            btnSubmitBooking.setOnClickListener(v ->
-                    new MaterialAlertDialogBuilder(this)
-                            .setTitle("Xác nhận đặt đơn")
-                            .setMessage("Đơn đặt vé đã khởi tạo ở trạng thái PENDING_PAYMENT thành công trên server.\n\nCổng thanh toán thực tế thuộc backlog giai đoạn sau (T08 chỉ kiểm định tích hợp).")
-                            .setPositiveButton("Đã hiểu", null)
-                            .show());
-        }
+        findViewById(R.id.btn_back_confirm).setOnClickListener(v -> requestLeave());
+        btnReturnSeats.setText("HỦY GIỮ GHẾ");
+        btnReturnSeats.setOnClickListener(v -> confirmCancellation());
+        btnSubmitBooking.setText("TẢI LẠI TRẠNG THÁI");
+        btnSubmitBooking.setOnClickListener(v -> viewModel.retry());
+        renderState();
     }
 
-    private void releaseHoldAndFinish() {
-        if (viewModel != null) {
-            viewModel.releaseHold();
-        } else {
-            finish();
+    private void requestLeave() {
+        if (viewModel == null || viewModel.getHoldStatus().getValue() == null
+                || !"PENDING_PAYMENT".equals(viewModel.getHoldStatus().getValue().getStatus())) {
+            finish(); // Navigation never implies a release.
+            return;
+        }
+        if (exitDialogShowing) return;
+        exitDialogShowing = true;
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Rời thông tin đơn?")
+                .setMessage("Đơn vẫn được giữ theo thời hạn của máy chủ. Bạn có muốn hủy giữ ghế?")
+                .setPositiveButton("Giữ đơn và rời màn hình", (d, w) -> finish())
+                .setNegativeButton("Hủy giữ ghế", (d, w) -> viewModel.releaseHold())
+                .setNeutralButton("Ở lại", null)
+                .setOnDismissListener(d -> exitDialogShowing = false).show();
+    }
+
+    private void confirmCancellation() {
+        new MaterialAlertDialogBuilder(this).setTitle("Hủy giữ ghế?")
+                .setMessage("Chỉ sau khi máy chủ xác nhận, yêu cầu hủy mới hoàn tất.")
+                .setPositiveButton("Hủy giữ ghế", (d, w) -> viewModel.releaseHold())
+                .setNegativeButton("Giữ đơn", null).show();
+    }
+
+    private void renderState() {
+        BookingHoldStatusDTO snapshot = viewModel == null ? null : viewModel.getHoldStatus().getValue();
+        boolean busy = viewModel != null && (Boolean.TRUE.equals(viewModel.getLoadingState().getValue())
+                || Boolean.TRUE.equals(viewModel.getReleasingState().getValue()));
+        boolean valid = snapshot != null;
+        findViewById(R.id.ll_booking_card).setVisibility(valid ? View.VISIBLE : View.GONE);
+        findViewById(R.id.ll_confirm_total_card).setVisibility(valid ? View.VISIBLE : View.GONE);
+        btnReturnSeats.setEnabled(valid && !busy && "PENDING_PAYMENT".equals(snapshot.getStatus()));
+        btnSubmitBooking.setEnabled(viewModel != null && !busy);
+        if (!valid) {
+            if (countDownTimer != null) countDownTimer.cancel();
+            tvTimer.setText(busy ? "Đang tải..." : "Chưa xác minh trạng thái");
         }
     }
 
@@ -134,11 +163,8 @@ public class BookingConfirmationActivity extends AppCompatActivity {
         viewModel.getHoldStatus().observe(this, this::bindHoldStatus);
         viewModel.getShowtime().observe(this, this::bindShowtimeDetails);
 
-        viewModel.getReleasingState().observe(this, releasing -> {
-            boolean isReleasing = Boolean.TRUE.equals(releasing);
-            if (btnReturnSeats != null) btnReturnSeats.setEnabled(!isReleasing);
-            if (btnSubmitBooking != null) btnSubmitBooking.setEnabled(!isReleasing);
-        });
+        viewModel.getLoadingState().observe(this, ignored -> renderState());
+        viewModel.getReleasingState().observe(this, ignored -> renderState());
 
         viewModel.getReleaseSuccess().observe(this, success -> {
             if (Boolean.TRUE.equals(success)) {
@@ -168,7 +194,9 @@ public class BookingConfirmationActivity extends AppCompatActivity {
     }
 
     private void bindHoldStatus(BookingHoldStatusDTO status) {
+        renderState();
         if (status == null) return;
+        ((TextView) findViewById(R.id.tv_confirm_toolbar_title)).setText("Trạng thái đơn: " + status.getStatus());
 
         if (tvConfirmTotalAmount != null) {
             tvConfirmTotalAmount.setText(status.getFormattedTotalPrice());
@@ -202,12 +230,20 @@ public class BookingConfirmationActivity extends AppCompatActivity {
             }
         }
 
-        if (tvConfirmUnitPrice != null && seats != null && !seats.isEmpty() && seats.get(0).getUnitPriceVnd() != null) {
-            long unit = seats.get(0).getUnitPriceVnd();
-            tvConfirmUnitPrice.setText(NumberFormat.getInstance(new Locale("vi", "VN")).format(unit) + " đ / vé");
+        if (tvConfirmUnitPrice != null) {
+            StringBuilder prices = new StringBuilder();
+            for (BookingSeatDTO seat : seats) {
+                if (prices.length() > 0) prices.append("; ");
+                prices.append(seat.getSeatCode()).append(": ")
+                        .append(NumberFormat.getInstance(new Locale("vi", "VN")).format(seat.getUnitPriceVnd())).append(" đ");
+            }
+            tvConfirmUnitPrice.setText(prices.toString());
         }
-
-        startCountdownTimer(status.getRemainingSeconds());
+        if ("PENDING_PAYMENT".equals(status.getStatus())) startCountdownTimer();
+        else {
+            if (countDownTimer != null) countDownTimer.cancel();
+            tvTimer.setText(status.getStatus());
+        }
     }
 
     private void bindShowtimeDetails(Showtime showtime) {
@@ -250,55 +286,31 @@ public class BookingConfirmationActivity extends AppCompatActivity {
         if (tvRatingFormat != null) tvRatingFormat.setVisibility(View.GONE);
     }
 
-    private void startCountdownTimer(int remainingSeconds) {
-        if (countDownTimer != null) {
-            countDownTimer.cancel();
-            countDownTimer = null;
+    private void startCountdownTimer() {
+        if (countDownTimer != null) countDownTimer.cancel();
+        long remaining = viewModel.getRemainingMillis();
+        if (remaining <= 0) {
+            tvTimer.setText("Hết thời gian hiển thị; tải lại trạng thái");
+            return; // A local timer is not proof of server expiry or inventory cleanup.
         }
-
-        if (remainingSeconds <= 0) {
-            showExpiredDialog();
-            return;
-        }
-
-        long totalMs = remainingSeconds * 1000L;
-        long startRealtime = SystemClock.elapsedRealtime();
-
-        countDownTimer = new CountDownTimer(totalMs, 1000L) {
-            @Override
-            public void onTick(long millisUntilFinished) {
-                long elapsedRealtimeMs = SystemClock.elapsedRealtime() - startRealtime;
-                long currentRemainingMs = totalMs - elapsedRealtimeMs;
-
-                if (currentRemainingMs <= 0) {
-                    onFinish();
-                    return;
-                }
-
-                long remainingSec = currentRemainingMs / 1000L;
-                long minutes = remainingSec / 60;
-                long seconds = remainingSec % 60;
-
-                if (tvTimer != null) {
-                    tvTimer.setText(String.format(Locale.ROOT, "%02d:%02d", minutes, seconds));
-                }
+        countDownTimer = new CountDownTimer(remaining, 1000L) {
+            @Override public void onTick(long ignored) {
+                long seconds = viewModel.getRemainingMillis() / 1000L;
+                tvTimer.setText(String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60));
             }
-
-            @Override
-            public void onFinish() {
-                if (tvTimer != null) {
-                    tvTimer.setText("00:00");
-                }
-                showExpiredDialog();
+            @Override public void onFinish() {
+                tvTimer.setText("Đang xác minh lại...");
+                viewModel.retry();
             }
         }.start();
     }
 
     private void showExpiredDialog() {
-        if (isFinishing() || isDestroyed()) return;
+        if (isFinishing() || isDestroyed() || expiryDialogShown) return;
+        expiryDialogShown = true;
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Thời gian giữ ghế đã hết hạn")
-                .setMessage("Thời gian giữ ghế của đơn hàng đã hết hạn. Vui lòng chọn lại ghế.")
+                .setMessage("Máy chủ xác nhận đơn đã hết hiệu lực. Sơ đồ ghế cần được tải lại; điều này không khẳng định ghế đã được dọn dẹp.")
                 .setCancelable(false)
                 .setPositiveButton("Đồng ý", (dialog, which) -> finish())
                 .show();
@@ -307,9 +319,14 @@ public class BookingConfirmationActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (viewModel != null) {
-            viewModel.loadData();
-        }
+        if (requireLogin()) return;
+        if (viewModel != null) viewModel.loadData();
+    }
+
+    @Override
+    protected void onPause() {
+        if (countDownTimer != null) countDownTimer.cancel();
+        super.onPause();
     }
 
     @Override

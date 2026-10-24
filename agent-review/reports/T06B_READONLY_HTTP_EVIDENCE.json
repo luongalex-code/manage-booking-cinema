@@ -1,0 +1,4638 @@
+{
+  "observed_at": "2026-10-24T12:45:14.634798+07:00",
+  "project_ref": "otlhrzwjssuciyvetwwl",
+  "credential_role": "publishable key only; no user JWT",
+  "requests": [
+    {
+      "probe": "openapi",
+      "method": "GET",
+      "path": "/?",
+      "http": 401
+    },
+    {
+      "probe": "seats",
+      "method": "GET",
+      "path": "/seat_availability?select=showtime_id,seat_id,seat_code,seat_category,display_state&limit=200",
+      "http": 200,
+      "row_count": 200
+    },
+    {
+      "probe": "prices",
+      "method": "GET",
+      "path": "/showtime_prices?select=showtime_id,seat_category,unit_price_vnd&limit=100",
+      "http": 200,
+      "row_count": 100
+    },
+    {
+      "probe": "showtimes",
+      "method": "GET",
+      "path": "/showtimes?select=id,starts_at,status,sales_open_at,sales_close_at&limit=50",
+      "http": 200,
+      "row_count": 50
+    },
+    {
+      "probe": "own_hold",
+      "method": "GET",
+      "path": "/rpc/get_my_active_hold_seats?p_showtime_id=00000000-0000-0000-0000-000000000000",
+      "http": 404,
+      "code": "PGRST202",
+      "message": "Could not find the function public.get_my_active_hold_seats(p_showtime_id) in the schema cache",
+      "details": "Searched for the function public.get_my_active_hold_seats with parameter p_showtime_id, but no matches were found in the schema cache.",
+      "hint": null
+    },
+    {
+      "probe": "status",
+      "method": "GET",
+      "path": "/rpc/get_booking_hold_status?p_booking_id=00000000-0000-0000-0000-000000000000",
+      "http": 404,
+      "code": "PGRST202",
+      "message": "Could not find the function public.get_booking_hold_status(p_booking_id) in the schema cache",
+      "details": "Searched for the function public.get_booking_hold_status with parameter p_booking_id, but no matches were found in the schema cache.",
+      "hint": null
+    },
+    {
+      "probe": "hold_signature_get",
+      "method": "GET",
+      "path": "/rpc/hold_seats_and_create_booking?p_showtime_id=00000000-0000-0000-0000-000000000000&p_seat_ids=%7B%7D&p_client_request_id=00000000-0000-0000-0000-000000000000",
+      "http": 404,
+      "code": "PGRST202",
+      "message": "Could not find the function public.hold_seats_and_create_booking(p_client_request_id, p_seat_ids, p_showtime_id) in the schema cache",
+      "details": "Searched for the function public.hold_seats_and_create_booking with parameters p_client_request_id, p_seat_ids, p_showtime_id, but no matches were found in the schema cache.",
+      "hint": null
+    },
+    {
+      "probe": "release_signature_get",
+      "method": "GET",
+      "path": "/rpc/release_seat_hold?p_booking_id=00000000-0000-0000-0000-000000000000",
+      "http": 404,
+      "code": "PGRST202",
+      "message": "Could not find the function public.release_seat_hold(p_booking_id) in the schema cache",
+      "details": "Searched for the function public.release_seat_hold with parameter p_booking_id, but no matches were found in the schema cache.",
+      "hint": null
+    },
+    {
+      "probe": "candidate_showtimes",
+      "method": "GET",
+      "path": "/showtimes?select=id%2Cmovie_id%2Croom_id%2Cstarts_at%2Cstatus%2Csales_open_at%2Csales_close_at%2Cmovies%28id%2Ctitle%2Cpublication_status%29%2Cscreening_rooms%28id%2Cname%2Cis_active%2Ccinemas%28id%2Cname%2Cis_active%29%29%2Cshowtime_prices%28seat_category%2Cunit_price_vnd%29&starts_at=gt.2026-10-24T06%3A14%3A38.279464%2B00%3A00&status=eq.SCHEDULED&order=starts_at.asc&limit=3",
+      "http": 200,
+      "row_count": 3
+    },
+    {
+      "probe": "candidate_seats_61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+      "method": "GET",
+      "path": "/seat_availability?select=showtime_id%2Cseat_id%2Cseat_code%2Cseat_category%2Cdisplay_state%2Chold_expires_at&showtime_id=eq.61385cd5-6c83-87d5-e3cd-863eb6a1a7fa&order=row_label.asc%2Cseat_number.asc&limit=200",
+      "http": 200,
+      "row_count": 80
+    },
+    {
+      "probe": "candidate_seats_3a7da889-eb55-61cf-c493-da43d7137817",
+      "method": "GET",
+      "path": "/seat_availability?select=showtime_id%2Cseat_id%2Cseat_code%2Cseat_category%2Cdisplay_state%2Chold_expires_at&showtime_id=eq.3a7da889-eb55-61cf-c493-da43d7137817&order=row_label.asc%2Cseat_number.asc&limit=200",
+      "http": 200,
+      "row_count": 95
+    },
+    {
+      "probe": "candidate_seats_12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+      "method": "GET",
+      "path": "/seat_availability?select=showtime_id%2Cseat_id%2Cseat_code%2Cseat_category%2Cdisplay_state%2Chold_expires_at&showtime_id=eq.12a38aa2-fab9-85eb-cea7-d6e96a6dda8a&order=row_label.asc%2Cseat_number.asc&limit=200",
+      "http": 200,
+      "row_count": 96
+    }
+  ],
+  "public_catalog_samples": {
+    "seats": [
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "00d781d2-ddef-2ef0-0902-2a11c11d286a",
+        "seat_code": "F2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "01851ee6-4810-34ac-0677-3c9e9fd40a1d",
+        "seat_code": "E12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "03c3d606-8316-6578-e277-42c1ca9f73e2",
+        "seat_code": "D4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "0f0cba28-8b26-1660-a39a-05c1b5823b66",
+        "seat_code": "H8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "0f6b185f-2afc-243f-bce4-180eb758c8b6",
+        "seat_code": "E3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "12100d34-fe40-44cf-5923-f683f3adc532",
+        "seat_code": "B11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "193224dc-b2fa-9122-7b74-cdf4b4ef6806",
+        "seat_code": "B6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "19f6d9dd-1de1-b862-b12b-15e68c1e2d99",
+        "seat_code": "C10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "1deef4e3-2abf-3cc3-976b-257dcbc34fb1",
+        "seat_code": "B5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "2148d693-e77d-3eb0-1010-fe8163f9fec4",
+        "seat_code": "F11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "21504a25-c762-0e75-c5cc-11ab3ce8167e",
+        "seat_code": "E9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "26a8dbfc-b8c2-60a8-9bff-db68f2cb8826",
+        "seat_code": "G11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "28bc5423-3369-b10f-b19e-a88717142034",
+        "seat_code": "G8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "28ea0b29-6dbf-0925-bdcb-b3881d61e935",
+        "seat_code": "F10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "298c19f5-9541-eb30-e479-1798a13555ac",
+        "seat_code": "C6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "2e6d5dce-5740-f652-2d6d-b88a9134940f",
+        "seat_code": "B2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "3014dec4-4af7-7200-732e-01c9a4532f48",
+        "seat_code": "A4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "3149b34a-a2e0-3d7b-6f63-2674183b1ca6",
+        "seat_code": "E11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "3437da7d-e997-5623-b3ec-4866d463fe5d",
+        "seat_code": "F12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "35bfb0a0-186c-92f2-ab5d-d01576c44734",
+        "seat_code": "A1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "361dc6e0-fe8e-53e7-aa9b-d996458c0806",
+        "seat_code": "B8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "39a06fdd-d898-a9b2-84d4-d577182555bb",
+        "seat_code": "A3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "3ac5f133-6d96-e154-a35b-06abafbb8755",
+        "seat_code": "F6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "3d686d58-9eda-68eb-4572-ad40d59804c3",
+        "seat_code": "D8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "3ebd8ed0-1773-c78b-a4f2-b85eca322fd9",
+        "seat_code": "C11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "4234afc6-8d37-ca5c-00a0-6bfa33671afe",
+        "seat_code": "G7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "4aac7a29-9ec3-b47c-3ffe-72cc5ed81025",
+        "seat_code": "H11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "4f2ad182-7e3d-c16d-9a5e-f6eb456bee61",
+        "seat_code": "G9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "501af2ee-2450-4102-765d-498d56e38125",
+        "seat_code": "A6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "55afa0c6-fee8-b7b6-fc38-1c590e563869",
+        "seat_code": "D6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "56b11a73-a4d8-4a28-f0bd-02e9e296d29b",
+        "seat_code": "D12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "5822853d-4cfa-a9a0-e09b-65e21a2c55cf",
+        "seat_code": "C4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "59193b65-6048-cae2-2150-f9cee42aa3f7",
+        "seat_code": "A7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "59290d69-e7df-e0b5-dc1f-20e5b887ba11",
+        "seat_code": "F5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "59bb7a31-a401-ef25-2a5d-b34a72d31887",
+        "seat_code": "G1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "5b3755a2-dc2b-d62b-aae8-3a6b066e9f9d",
+        "seat_code": "G2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "5c142ee8-e495-db15-848d-ad2ea913c751",
+        "seat_code": "A10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "5e2e2f3b-64c5-67e5-ca0b-f5b7269211f0",
+        "seat_code": "H12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "5f0231da-6ac4-ff9f-1f17-07846dacc985",
+        "seat_code": "C2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "60c5d6db-d926-badc-a98b-2d63bbf39f3c",
+        "seat_code": "H7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "65b658fe-e817-80a7-0016-a224bb7d7392",
+        "seat_code": "D2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "669f878c-da56-60f9-16ed-6633210acac1",
+        "seat_code": "D5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "67a87327-e438-dc02-aeb5-4de88fbfeaca",
+        "seat_code": "B1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "6af0cb5b-1f2e-7bb5-2f3b-54408f65e17d",
+        "seat_code": "B7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "7151d9f6-a46c-f8c8-f0aa-86b0b186be71",
+        "seat_code": "H5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "722c1260-e8fd-30c9-1296-403ce5d07673",
+        "seat_code": "D3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "74c83f8c-5f0b-69b7-9fe1-00ebc0d16f0f",
+        "seat_code": "G12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "77bd66ff-ef82-3315-27b7-f283310a2560",
+        "seat_code": "G6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "7ee7c1b9-0fa4-c6a0-6628-764696d0e065",
+        "seat_code": "G4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "82212af5-f5ce-cfa0-fbdb-933a799637cb",
+        "seat_code": "B3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "8268e4b7-ff65-4abd-5500-5d620e8caf92",
+        "seat_code": "G3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "891177c3-7d49-9acd-a054-4baa81064f03",
+        "seat_code": "E1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "8b394760-69de-9cbd-bb45-54eabf15bbf9",
+        "seat_code": "B12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "8b8c0219-6065-3430-c96a-00a69e1897c6",
+        "seat_code": "F7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "8dcd9f5e-ffc2-b7f6-27a1-977559187c5e",
+        "seat_code": "D9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "8de928c1-854f-f57d-6cdd-0d8e6428ad5c",
+        "seat_code": "H3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "8f6fd8a1-8793-6f10-af88-b93b106a9269",
+        "seat_code": "C3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "9494ccea-e5c8-4b7b-a858-aa6904bea47c",
+        "seat_code": "C9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "97a94c0d-a5db-9d64-8923-2f7542e76183",
+        "seat_code": "C5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "9be4243a-e502-a995-f251-6e394f21a8a2",
+        "seat_code": "E8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "9defa32a-234a-2c8c-5ce8-8f9b33c6c62c",
+        "seat_code": "F3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "a1ee977f-34d3-7083-8980-c5254ea93823",
+        "seat_code": "C12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "a55c413b-0bd0-eeaf-1fc0-90ae40e83fdb",
+        "seat_code": "H2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "aa4f7d04-0288-6a97-44fe-9d9d86158a7a",
+        "seat_code": "H4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "ad96fff2-fedc-6dc0-0aca-ed46266fe9e4",
+        "seat_code": "H6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "adbaef13-d455-ce4b-ba49-2b6574c25cca",
+        "seat_code": "B9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "ae4117ce-88af-8dfc-d645-d40aa336e22e",
+        "seat_code": "D11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "af298d0d-b3ee-1d16-a297-0bd2676cef61",
+        "seat_code": "A9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "b027c408-9889-b8f7-f03d-f2399d38a15b",
+        "seat_code": "C8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "b8e78d30-a89e-cb2b-97e0-d61252dabb09",
+        "seat_code": "D10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "bb0ec074-7ddb-e68b-a4e5-2c03c6c160eb",
+        "seat_code": "H9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "be4a13f6-d369-521d-ac9c-d69389977835",
+        "seat_code": "B10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "cac4c244-28d8-8766-32ce-98f879f874fb",
+        "seat_code": "E10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "d447916f-88cf-db68-bbf7-1d30d95a7bf4",
+        "seat_code": "F1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "d6bbc447-6fc7-ea20-6aa7-e83c2dd51617",
+        "seat_code": "A5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "d959efc1-7d7a-8e15-5d17-a773d1c53162",
+        "seat_code": "G10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "db61abe4-60fc-ef9f-098a-02e1dd1dfec2",
+        "seat_code": "E2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "db9676d8-7d7c-442f-edc9-f6135c3dce91",
+        "seat_code": "F9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "ddd32ab0-83e5-dbed-d765-2638ca5eb117",
+        "seat_code": "H1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "df6aebaa-0063-331d-4224-8e267284a586",
+        "seat_code": "A8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "dfaa757a-fa8a-1240-5f31-c0ddd6852c8c",
+        "seat_code": "C1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "e1ab5a37-4771-1d8e-e8a8-83d06089232c",
+        "seat_code": "F8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "e2c7fd8a-8e01-e8aa-4c09-3d932125462a",
+        "seat_code": "C7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "e2efe8db-72af-cf8c-2c95-731428f7aadd",
+        "seat_code": "D7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "e5d4d133-2790-2d74-052a-b7106c802571",
+        "seat_code": "E6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "e6c0b09a-3c19-4cc5-cdaa-87fa59b57d7e",
+        "seat_code": "D1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "ea7327df-2a56-8964-d12e-c0286ab08d0d",
+        "seat_code": "A11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "ee3723e7-bc71-338f-a7d9-fde18b4ae01a",
+        "seat_code": "E5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "ee3df003-3122-77d7-83a4-3b0feb642c37",
+        "seat_code": "A12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "ef203a0b-a751-f8d6-b290-38f1f27a554b",
+        "seat_code": "A2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "efdd35aa-c4c0-83fd-44aa-f37c3d330ad1",
+        "seat_code": "B4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "f0d13472-65c9-6dd0-43da-273fe46328f5",
+        "seat_code": "F4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "f0ea0c52-10b1-1c2b-a87e-ccbc4454e9ed",
+        "seat_code": "H10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "f230d19a-cb43-1744-02c7-941d4f041b90",
+        "seat_code": "E4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "fa48b0bf-7e30-9af5-a24e-e4607ed8b641",
+        "seat_code": "G5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_id": "fc12feb4-b1c3-f27a-ed06-677c2047f3c8",
+        "seat_code": "E7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "00d781d2-ddef-2ef0-0902-2a11c11d286a",
+        "seat_code": "F2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "01851ee6-4810-34ac-0677-3c9e9fd40a1d",
+        "seat_code": "E12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "03c3d606-8316-6578-e277-42c1ca9f73e2",
+        "seat_code": "D4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "0f0cba28-8b26-1660-a39a-05c1b5823b66",
+        "seat_code": "H8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "0f6b185f-2afc-243f-bce4-180eb758c8b6",
+        "seat_code": "E3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "12100d34-fe40-44cf-5923-f683f3adc532",
+        "seat_code": "B11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "193224dc-b2fa-9122-7b74-cdf4b4ef6806",
+        "seat_code": "B6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "19f6d9dd-1de1-b862-b12b-15e68c1e2d99",
+        "seat_code": "C10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "1deef4e3-2abf-3cc3-976b-257dcbc34fb1",
+        "seat_code": "B5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "2148d693-e77d-3eb0-1010-fe8163f9fec4",
+        "seat_code": "F11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "21504a25-c762-0e75-c5cc-11ab3ce8167e",
+        "seat_code": "E9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "26a8dbfc-b8c2-60a8-9bff-db68f2cb8826",
+        "seat_code": "G11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "28bc5423-3369-b10f-b19e-a88717142034",
+        "seat_code": "G8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "28ea0b29-6dbf-0925-bdcb-b3881d61e935",
+        "seat_code": "F10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "298c19f5-9541-eb30-e479-1798a13555ac",
+        "seat_code": "C6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "2e6d5dce-5740-f652-2d6d-b88a9134940f",
+        "seat_code": "B2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "3014dec4-4af7-7200-732e-01c9a4532f48",
+        "seat_code": "A4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "3149b34a-a2e0-3d7b-6f63-2674183b1ca6",
+        "seat_code": "E11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "3437da7d-e997-5623-b3ec-4866d463fe5d",
+        "seat_code": "F12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "35bfb0a0-186c-92f2-ab5d-d01576c44734",
+        "seat_code": "A1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "361dc6e0-fe8e-53e7-aa9b-d996458c0806",
+        "seat_code": "B8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "39a06fdd-d898-a9b2-84d4-d577182555bb",
+        "seat_code": "A3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "3ac5f133-6d96-e154-a35b-06abafbb8755",
+        "seat_code": "F6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "3d686d58-9eda-68eb-4572-ad40d59804c3",
+        "seat_code": "D8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "3ebd8ed0-1773-c78b-a4f2-b85eca322fd9",
+        "seat_code": "C11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "4234afc6-8d37-ca5c-00a0-6bfa33671afe",
+        "seat_code": "G7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "4aac7a29-9ec3-b47c-3ffe-72cc5ed81025",
+        "seat_code": "H11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "4f2ad182-7e3d-c16d-9a5e-f6eb456bee61",
+        "seat_code": "G9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "501af2ee-2450-4102-765d-498d56e38125",
+        "seat_code": "A6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "55afa0c6-fee8-b7b6-fc38-1c590e563869",
+        "seat_code": "D6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "56b11a73-a4d8-4a28-f0bd-02e9e296d29b",
+        "seat_code": "D12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "5822853d-4cfa-a9a0-e09b-65e21a2c55cf",
+        "seat_code": "C4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "59193b65-6048-cae2-2150-f9cee42aa3f7",
+        "seat_code": "A7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "59290d69-e7df-e0b5-dc1f-20e5b887ba11",
+        "seat_code": "F5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "59bb7a31-a401-ef25-2a5d-b34a72d31887",
+        "seat_code": "G1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "5b3755a2-dc2b-d62b-aae8-3a6b066e9f9d",
+        "seat_code": "G2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "5c142ee8-e495-db15-848d-ad2ea913c751",
+        "seat_code": "A10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "5e2e2f3b-64c5-67e5-ca0b-f5b7269211f0",
+        "seat_code": "H12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "5f0231da-6ac4-ff9f-1f17-07846dacc985",
+        "seat_code": "C2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "60c5d6db-d926-badc-a98b-2d63bbf39f3c",
+        "seat_code": "H7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "65b658fe-e817-80a7-0016-a224bb7d7392",
+        "seat_code": "D2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "669f878c-da56-60f9-16ed-6633210acac1",
+        "seat_code": "D5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "67a87327-e438-dc02-aeb5-4de88fbfeaca",
+        "seat_code": "B1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "6af0cb5b-1f2e-7bb5-2f3b-54408f65e17d",
+        "seat_code": "B7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "7151d9f6-a46c-f8c8-f0aa-86b0b186be71",
+        "seat_code": "H5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "722c1260-e8fd-30c9-1296-403ce5d07673",
+        "seat_code": "D3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "74c83f8c-5f0b-69b7-9fe1-00ebc0d16f0f",
+        "seat_code": "G12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "77bd66ff-ef82-3315-27b7-f283310a2560",
+        "seat_code": "G6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "7ee7c1b9-0fa4-c6a0-6628-764696d0e065",
+        "seat_code": "G4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "82212af5-f5ce-cfa0-fbdb-933a799637cb",
+        "seat_code": "B3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "8268e4b7-ff65-4abd-5500-5d620e8caf92",
+        "seat_code": "G3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "891177c3-7d49-9acd-a054-4baa81064f03",
+        "seat_code": "E1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "8b394760-69de-9cbd-bb45-54eabf15bbf9",
+        "seat_code": "B12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "8b8c0219-6065-3430-c96a-00a69e1897c6",
+        "seat_code": "F7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "8dcd9f5e-ffc2-b7f6-27a1-977559187c5e",
+        "seat_code": "D9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "8de928c1-854f-f57d-6cdd-0d8e6428ad5c",
+        "seat_code": "H3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "8f6fd8a1-8793-6f10-af88-b93b106a9269",
+        "seat_code": "C3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "9494ccea-e5c8-4b7b-a858-aa6904bea47c",
+        "seat_code": "C9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "97a94c0d-a5db-9d64-8923-2f7542e76183",
+        "seat_code": "C5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "9be4243a-e502-a995-f251-6e394f21a8a2",
+        "seat_code": "E8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "9defa32a-234a-2c8c-5ce8-8f9b33c6c62c",
+        "seat_code": "F3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "a1ee977f-34d3-7083-8980-c5254ea93823",
+        "seat_code": "C12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "a55c413b-0bd0-eeaf-1fc0-90ae40e83fdb",
+        "seat_code": "H2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "aa4f7d04-0288-6a97-44fe-9d9d86158a7a",
+        "seat_code": "H4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "ad96fff2-fedc-6dc0-0aca-ed46266fe9e4",
+        "seat_code": "H6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "adbaef13-d455-ce4b-ba49-2b6574c25cca",
+        "seat_code": "B9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "ae4117ce-88af-8dfc-d645-d40aa336e22e",
+        "seat_code": "D11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "af298d0d-b3ee-1d16-a297-0bd2676cef61",
+        "seat_code": "A9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "b027c408-9889-b8f7-f03d-f2399d38a15b",
+        "seat_code": "C8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "b8e78d30-a89e-cb2b-97e0-d61252dabb09",
+        "seat_code": "D10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "bb0ec074-7ddb-e68b-a4e5-2c03c6c160eb",
+        "seat_code": "H9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "be4a13f6-d369-521d-ac9c-d69389977835",
+        "seat_code": "B10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "cac4c244-28d8-8766-32ce-98f879f874fb",
+        "seat_code": "E10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "d447916f-88cf-db68-bbf7-1d30d95a7bf4",
+        "seat_code": "F1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "d6bbc447-6fc7-ea20-6aa7-e83c2dd51617",
+        "seat_code": "A5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "d959efc1-7d7a-8e15-5d17-a773d1c53162",
+        "seat_code": "G10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "db61abe4-60fc-ef9f-098a-02e1dd1dfec2",
+        "seat_code": "E2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "db9676d8-7d7c-442f-edc9-f6135c3dce91",
+        "seat_code": "F9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "ddd32ab0-83e5-dbed-d765-2638ca5eb117",
+        "seat_code": "H1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "df6aebaa-0063-331d-4224-8e267284a586",
+        "seat_code": "A8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "dfaa757a-fa8a-1240-5f31-c0ddd6852c8c",
+        "seat_code": "C1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "e1ab5a37-4771-1d8e-e8a8-83d06089232c",
+        "seat_code": "F8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "e2c7fd8a-8e01-e8aa-4c09-3d932125462a",
+        "seat_code": "C7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "e2efe8db-72af-cf8c-2c95-731428f7aadd",
+        "seat_code": "D7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "e5d4d133-2790-2d74-052a-b7106c802571",
+        "seat_code": "E6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "e6c0b09a-3c19-4cc5-cdaa-87fa59b57d7e",
+        "seat_code": "D1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "ea7327df-2a56-8964-d12e-c0286ab08d0d",
+        "seat_code": "A11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "ee3723e7-bc71-338f-a7d9-fde18b4ae01a",
+        "seat_code": "E5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "ee3df003-3122-77d7-83a4-3b0feb642c37",
+        "seat_code": "A12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "ef203a0b-a751-f8d6-b290-38f1f27a554b",
+        "seat_code": "A2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "efdd35aa-c4c0-83fd-44aa-f37c3d330ad1",
+        "seat_code": "B4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "f0d13472-65c9-6dd0-43da-273fe46328f5",
+        "seat_code": "F4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "f0ea0c52-10b1-1c2b-a87e-ccbc4454e9ed",
+        "seat_code": "H10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "f230d19a-cb43-1744-02c7-941d4f041b90",
+        "seat_code": "E4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "fa48b0bf-7e30-9af5-a24e-e4607ed8b641",
+        "seat_code": "G5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_id": "fc12feb4-b1c3-f27a-ed06-677c2047f3c8",
+        "seat_code": "E7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "00d781d2-ddef-2ef0-0902-2a11c11d286a",
+        "seat_code": "F2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "01851ee6-4810-34ac-0677-3c9e9fd40a1d",
+        "seat_code": "E12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "03c3d606-8316-6578-e277-42c1ca9f73e2",
+        "seat_code": "D4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "0f0cba28-8b26-1660-a39a-05c1b5823b66",
+        "seat_code": "H8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "0f6b185f-2afc-243f-bce4-180eb758c8b6",
+        "seat_code": "E3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "12100d34-fe40-44cf-5923-f683f3adc532",
+        "seat_code": "B11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "193224dc-b2fa-9122-7b74-cdf4b4ef6806",
+        "seat_code": "B6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_id": "19f6d9dd-1de1-b862-b12b-15e68c1e2d99",
+        "seat_code": "C10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE"
+      }
+    ],
+    "prices": [
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "fd51a94e-a0b3-87ba-eb78-bb1ed352dc89",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "4d835661-d71a-5974-0cfc-9f0ef1821073",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "91107787-388c-4725-42f1-753ee8122720",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 75000
+      },
+      {
+        "showtime_id": "91107787-388c-4725-42f1-753ee8122720",
+        "seat_category": "VIP",
+        "unit_price_vnd": 110000
+      },
+      {
+        "showtime_id": "5abdf535-71de-b6f1-bba2-1fae561a666f",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "5abdf535-71de-b6f1-bba2-1fae561a666f",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "2e849a2a-9782-a394-22b3-05b33825d8a9",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "2e849a2a-9782-a394-22b3-05b33825d8a9",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "fa1b0121-9a00-a14d-b332-beadf418df12",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "fa1b0121-9a00-a14d-b332-beadf418df12",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "0fcfd8b5-75ed-71a3-88fe-4d53b52b0678",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 75000
+      },
+      {
+        "showtime_id": "0fcfd8b5-75ed-71a3-88fe-4d53b52b0678",
+        "seat_category": "VIP",
+        "unit_price_vnd": 110000
+      },
+      {
+        "showtime_id": "be956a63-ca80-a14c-d4d1-64ddee685b93",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 95000
+      },
+      {
+        "showtime_id": "be956a63-ca80-a14c-d4d1-64ddee685b93",
+        "seat_category": "VIP",
+        "unit_price_vnd": 130000
+      },
+      {
+        "showtime_id": "895543fe-e7cc-e91d-a408-630bc8b83553",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 95000
+      },
+      {
+        "showtime_id": "895543fe-e7cc-e91d-a408-630bc8b83553",
+        "seat_category": "VIP",
+        "unit_price_vnd": 130000
+      },
+      {
+        "showtime_id": "2351ecd2-b095-7ce4-8f4b-25d5bfbed235",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 95000
+      },
+      {
+        "showtime_id": "2351ecd2-b095-7ce4-8f4b-25d5bfbed235",
+        "seat_category": "VIP",
+        "unit_price_vnd": 130000
+      },
+      {
+        "showtime_id": "6fb5737d-b1da-22f7-4508-08b0e8486eb5",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 75000
+      },
+      {
+        "showtime_id": "6fb5737d-b1da-22f7-4508-08b0e8486eb5",
+        "seat_category": "VIP",
+        "unit_price_vnd": 110000
+      },
+      {
+        "showtime_id": "003a32c0-856c-4826-e354-8ae1fe68e3d8",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 95000
+      },
+      {
+        "showtime_id": "003a32c0-856c-4826-e354-8ae1fe68e3d8",
+        "seat_category": "VIP",
+        "unit_price_vnd": 130000
+      },
+      {
+        "showtime_id": "86a277e6-98f8-dc5c-fdc9-2da015dc4e88",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 95000
+      },
+      {
+        "showtime_id": "86a277e6-98f8-dc5c-fdc9-2da015dc4e88",
+        "seat_category": "VIP",
+        "unit_price_vnd": 130000
+      },
+      {
+        "showtime_id": "5fe383d0-6c2e-3e3b-20e8-16dd870566ba",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 95000
+      },
+      {
+        "showtime_id": "5fe383d0-6c2e-3e3b-20e8-16dd870566ba",
+        "seat_category": "VIP",
+        "unit_price_vnd": 130000
+      },
+      {
+        "showtime_id": "0343e227-d7d5-c2ab-9696-6a9e36398138",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 75000
+      },
+      {
+        "showtime_id": "0343e227-d7d5-c2ab-9696-6a9e36398138",
+        "seat_category": "VIP",
+        "unit_price_vnd": 110000
+      },
+      {
+        "showtime_id": "0a780888-b8d9-68b3-4746-506091aa018c",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "0a780888-b8d9-68b3-4746-506091aa018c",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "c0058f32-5e0b-ea0c-ebe1-71c7e7782380",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "c0058f32-5e0b-ea0c-ebe1-71c7e7782380",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "0aa12d62-66a6-e1c2-8dc0-ad914c8becc4",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "0aa12d62-66a6-e1c2-8dc0-ad914c8becc4",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "9239a07d-9626-07f2-9e0f-0322248dcfb6",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 75000
+      },
+      {
+        "showtime_id": "9239a07d-9626-07f2-9e0f-0322248dcfb6",
+        "seat_category": "VIP",
+        "unit_price_vnd": 110000
+      },
+      {
+        "showtime_id": "6f4ec307-0ee6-5edf-2282-f22d995824c5",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "6f4ec307-0ee6-5edf-2282-f22d995824c5",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "d9c2a50c-4242-b1b8-19b9-86c81930bb4a",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "d9c2a50c-4242-b1b8-19b9-86c81930bb4a",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "80e27488-eb04-ee84-1b3f-502735a021a8",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "4ecb1e8c-0fa2-3e76-24db-3919b2c7e375",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "30684649-c741-76fc-1082-956202c99357",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "9993e4da-ad86-3610-14ab-b84061e8b011",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 140000
+      },
+      {
+        "showtime_id": "e7bda7dd-c45f-0ee3-93d2-4d47fd75debe",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "2e2cc6d7-5e9d-81b3-de12-3aaad1f95dda",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "ceec13de-57f2-1bb5-0f14-28e618ad2d74",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "74f20eee-773a-f970-1751-8d795925d8c3",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 140000
+      },
+      {
+        "showtime_id": "c708abe4-68b1-1f91-c15e-927a79ffe1c4",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 160000
+      },
+      {
+        "showtime_id": "78f98ba9-fe06-a964-41eb-bdcf931e9c98",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 160000
+      },
+      {
+        "showtime_id": "d05bcadb-3177-bceb-e03b-645370a6e823",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 160000
+      },
+      {
+        "showtime_id": "aa98f3b8-78bf-57cd-8678-0ce4a5d402cb",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 140000
+      },
+      {
+        "showtime_id": "b2d2b781-537b-42ef-211b-69d4d0b4bdc4",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 160000
+      },
+      {
+        "showtime_id": "27a1062f-8f3e-053e-0c30-3758653e95ff",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 160000
+      },
+      {
+        "showtime_id": "e7598d7c-e815-c034-442e-7873818cb50c",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 160000
+      },
+      {
+        "showtime_id": "510e27c8-b40e-f840-061d-7231913f98ac",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 140000
+      },
+      {
+        "showtime_id": "3e8208c1-852f-ba4f-06ba-9f50036930a7",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "d49ec2b1-c021-28ef-0400-3f2f1cc58594",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "d968fc62-884f-2c01-bbcd-f7e3cb30aeb9",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "4c009535-e19a-3d64-9af3-576ccd1a6749",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 140000
+      },
+      {
+        "showtime_id": "abc47fea-1e69-f6d1-62bf-7eac5986378f",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "3bbcadf4-252b-fd80-1a1e-ab8b4b11ba1d",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 150000
+      },
+      {
+        "showtime_id": "8debc00a-95ac-f277-31bc-9079f3e3f518",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "e8664ebe-5ddb-6d6e-627a-4e7043398005",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "76c26ac3-d9a5-763f-e917-919c4b9c82c0",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "367fbe11-25d8-bd74-1239-41b7e66dc15a",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "62c2988d-99b6-bf3e-b4dc-73812b1172cb",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "1b8b9ebd-e57d-cc47-a731-98017a025fe4",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "613526cc-4df0-c9b0-d129-02716baca7f0",
+        "seat_category": "VIP",
+        "unit_price_vnd": 230000
+      },
+      {
+        "showtime_id": "ed9d766d-3fdc-c115-df1d-3c03476f8764",
+        "seat_category": "VIP",
+        "unit_price_vnd": 230000
+      },
+      {
+        "showtime_id": "d6bbed6b-ec9e-e397-49d6-c4cb5dd46cd1",
+        "seat_category": "VIP",
+        "unit_price_vnd": 230000
+      },
+      {
+        "showtime_id": "52b1f452-fbf3-88cb-e877-2d375a980157",
+        "seat_category": "VIP",
+        "unit_price_vnd": 230000
+      },
+      {
+        "showtime_id": "f58e9ff3-640b-29f5-c13c-5761d30344f3",
+        "seat_category": "VIP",
+        "unit_price_vnd": 230000
+      },
+      {
+        "showtime_id": "4f402197-2066-10ce-9c17-aa5a6f46fb8f",
+        "seat_category": "VIP",
+        "unit_price_vnd": 230000
+      },
+      {
+        "showtime_id": "d2f48591-da4d-f0a8-833c-e432646970cb",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "156e6dbe-70e1-92cf-adda-70d58eeca3d9",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "8996645a-e5f0-0d8c-64bc-f6ba66a8cbf7",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "55875bbb-d256-96f8-3734-50332a3f9f8e",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "ab89149d-33f7-6d5f-8494-8173af856994",
+        "seat_category": "VIP",
+        "unit_price_vnd": 220000
+      },
+      {
+        "showtime_id": "08df6111-3c49-1d28-da41-809504549167",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "08df6111-3c49-1d28-da41-809504549167",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "270e40f5-38cb-c490-6317-4f6129a26c6e",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "270e40f5-38cb-c490-6317-4f6129a26c6e",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "8e75fd88-3772-4def-2226-9a45308912c4",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "8e75fd88-3772-4def-2226-9a45308912c4",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "29d23ddb-49c8-1386-4050-97cfa67d58d0",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 75000
+      },
+      {
+        "showtime_id": "29d23ddb-49c8-1386-4050-97cfa67d58d0",
+        "seat_category": "VIP",
+        "unit_price_vnd": 110000
+      },
+      {
+        "showtime_id": "4ca830d0-6bd3-ced2-046b-640580b6c981",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "4ca830d0-6bd3-ced2-046b-640580b6c981",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "268b543f-4b04-5580-9729-031504480530",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "268b543f-4b04-5580-9729-031504480530",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "ee52da20-240c-3fd0-e69d-53a8b48e8ea4",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 85000
+      },
+      {
+        "showtime_id": "ee52da20-240c-3fd0-e69d-53a8b48e8ea4",
+        "seat_category": "VIP",
+        "unit_price_vnd": 120000
+      },
+      {
+        "showtime_id": "029d2a92-7334-618f-95ad-eabe7f1fdfbc",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 75000
+      },
+      {
+        "showtime_id": "029d2a92-7334-618f-95ad-eabe7f1fdfbc",
+        "seat_category": "VIP",
+        "unit_price_vnd": 110000
+      },
+      {
+        "showtime_id": "e13c9049-db24-3031-31ef-9472540c35ab",
+        "seat_category": "STANDARD",
+        "unit_price_vnd": 95000
+      }
+    ],
+    "showtimes": [
+      {
+        "id": "d9c2a50c-4242-b1b8-19b9-86c81930bb4a",
+        "starts_at": "2026-10-22T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-08T09:30:00+00:00",
+        "sales_close_at": "2026-10-22T09:15:00+00:00"
+      },
+      {
+        "id": "d2a2f2a9-4d9f-95b2-a003-c86c5bdfaa45",
+        "starts_at": "2026-10-22T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-08T09:30:00+00:00",
+        "sales_close_at": "2026-10-22T09:15:00+00:00"
+      },
+      {
+        "id": "6ce58e41-63b6-c924-772a-d9826ed02d3d",
+        "starts_at": "2026-10-22T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-08T12:45:00+00:00",
+        "sales_close_at": "2026-10-22T12:30:00+00:00"
+      },
+      {
+        "id": "0aa12d62-66a6-e1c2-8dc0-ad914c8becc4",
+        "starts_at": "2026-10-23T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T06:15:00+00:00",
+        "sales_close_at": "2026-10-23T06:00:00+00:00"
+      },
+      {
+        "id": "18f3a0b4-efe6-98bd-349f-80ec2a87789a",
+        "starts_at": "2026-10-23T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T06:15:00+00:00",
+        "sales_close_at": "2026-10-23T06:00:00+00:00"
+      },
+      {
+        "id": "89927b81-a78c-c913-d4a3-7566e4584b33",
+        "starts_at": "2026-10-23T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T09:30:00+00:00",
+        "sales_close_at": "2026-10-23T09:15:00+00:00"
+      },
+      {
+        "id": "17620965-e542-def3-8f55-b4d2f89c5015",
+        "starts_at": "2026-10-23T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T12:45:00+00:00",
+        "sales_close_at": "2026-10-23T12:30:00+00:00"
+      },
+      {
+        "id": "0343e227-d7d5-c2ab-9696-6a9e36398138",
+        "starts_at": "2026-10-24T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T03:00:00+00:00",
+        "sales_close_at": "2026-10-24T02:45:00+00:00"
+      },
+      {
+        "id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "starts_at": "2026-10-24T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T06:15:00+00:00",
+        "sales_close_at": "2026-10-24T06:00:00+00:00"
+      },
+      {
+        "id": "4247e285-8f64-30ce-9a26-cdfbdf0e8950",
+        "starts_at": "2026-10-24T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T09:30:00+00:00",
+        "sales_close_at": "2026-10-24T09:15:00+00:00"
+      },
+      {
+        "id": "d38e1878-59bf-c6c3-a987-ca7f864d9009",
+        "starts_at": "2026-10-24T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T12:45:00+00:00",
+        "sales_close_at": "2026-10-24T12:30:00+00:00"
+      },
+      {
+        "id": "f08f1b8c-d609-7082-c1ce-8648158e86d2",
+        "starts_at": "2026-10-25T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T03:00:00+00:00",
+        "sales_close_at": "2026-10-25T02:45:00+00:00"
+      },
+      {
+        "id": "0541b859-307f-93b3-9c81-c95d1310dcbb",
+        "starts_at": "2026-10-25T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T06:15:00+00:00",
+        "sales_close_at": "2026-10-25T06:00:00+00:00"
+      },
+      {
+        "id": "3f9ffa5f-de66-f9c8-15b5-bc6371041619",
+        "starts_at": "2026-10-25T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T09:30:00+00:00",
+        "sales_close_at": "2026-10-25T09:15:00+00:00"
+      },
+      {
+        "id": "72583bed-5038-b920-7300-f47007fbdf89",
+        "starts_at": "2026-10-26T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T03:00:00+00:00",
+        "sales_close_at": "2026-10-26T02:45:00+00:00"
+      },
+      {
+        "id": "ee52da20-240c-3fd0-e69d-53a8b48e8ea4",
+        "starts_at": "2026-10-26T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T06:15:00+00:00",
+        "sales_close_at": "2026-10-26T06:00:00+00:00"
+      },
+      {
+        "id": "5abdf535-71de-b6f1-bba2-1fae561a666f",
+        "starts_at": "2026-10-26T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T12:45:00+00:00",
+        "sales_close_at": "2026-10-26T12:30:00+00:00"
+      },
+      {
+        "id": "86c30ab5-e9b5-f291-9386-208a88e28995",
+        "starts_at": "2026-10-26T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T12:45:00+00:00",
+        "sales_close_at": "2026-10-26T12:30:00+00:00"
+      },
+      {
+        "id": "29d23ddb-49c8-1386-4050-97cfa67d58d0",
+        "starts_at": "2026-10-27T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-13T03:00:00+00:00",
+        "sales_close_at": "2026-10-27T02:45:00+00:00"
+      },
+      {
+        "id": "a45d8e32-1b16-ecc6-8a07-088ed45d319d",
+        "starts_at": "2026-10-27T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-13T09:30:00+00:00",
+        "sales_close_at": "2026-10-27T09:15:00+00:00"
+      },
+      {
+        "id": "712f645d-f9ce-ab17-a371-dab153478b45",
+        "starts_at": "2026-10-27T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-13T09:30:00+00:00",
+        "sales_close_at": "2026-10-27T09:15:00+00:00"
+      },
+      {
+        "id": "93845eb5-6ff2-f678-cc3d-e0981efc7136",
+        "starts_at": "2026-10-27T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-13T12:45:00+00:00",
+        "sales_close_at": "2026-10-27T12:30:00+00:00"
+      },
+      {
+        "id": "0c717716-6d9c-7016-6625-a931fb8944cb",
+        "starts_at": "2026-10-22T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-08T09:30:00+00:00",
+        "sales_close_at": "2026-10-22T09:15:00+00:00"
+      },
+      {
+        "id": "c61aecd6-75ca-9549-d44d-918b2b2e2010",
+        "starts_at": "2026-10-23T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T06:15:00+00:00",
+        "sales_close_at": "2026-10-23T06:00:00+00:00"
+      },
+      {
+        "id": "0a780888-b8d9-68b3-4746-506091aa018c",
+        "starts_at": "2026-10-23T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T12:45:00+00:00",
+        "sales_close_at": "2026-10-23T12:30:00+00:00"
+      },
+      {
+        "id": "2f88a6fb-d0b6-6aaf-2d99-45e23840c094",
+        "starts_at": "2026-10-23T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T12:45:00+00:00",
+        "sales_close_at": "2026-10-23T12:30:00+00:00"
+      },
+      {
+        "id": "7cdf76e5-0265-8e37-0d5d-fef982e4a296",
+        "starts_at": "2026-10-24T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T03:00:00+00:00",
+        "sales_close_at": "2026-10-24T02:45:00+00:00"
+      },
+      {
+        "id": "86a277e6-98f8-dc5c-fdc9-2da015dc4e88",
+        "starts_at": "2026-10-24T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T09:30:00+00:00",
+        "sales_close_at": "2026-10-24T09:15:00+00:00"
+      },
+      {
+        "id": "e71f6bf4-1614-3950-7484-2984b4b7ee4f",
+        "starts_at": "2026-10-24T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T09:30:00+00:00",
+        "sales_close_at": "2026-10-24T09:15:00+00:00"
+      },
+      {
+        "id": "854c81ba-4dc8-e47d-b739-a787a65cb00f",
+        "starts_at": "2026-10-24T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T12:45:00+00:00",
+        "sales_close_at": "2026-10-24T12:30:00+00:00"
+      },
+      {
+        "id": "2351ecd2-b095-7ce4-8f4b-25d5bfbed235",
+        "starts_at": "2026-10-25T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T06:15:00+00:00",
+        "sales_close_at": "2026-10-25T06:00:00+00:00"
+      },
+      {
+        "id": "1ee0fe81-9e47-596a-4c99-7f8abb9a08d2",
+        "starts_at": "2026-10-25T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T06:15:00+00:00",
+        "sales_close_at": "2026-10-25T06:00:00+00:00"
+      },
+      {
+        "id": "362083e3-0a32-2383-d6f6-598e78f0657b",
+        "starts_at": "2026-10-25T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T09:30:00+00:00",
+        "sales_close_at": "2026-10-25T09:15:00+00:00"
+      },
+      {
+        "id": "0fcfd8b5-75ed-71a3-88fe-4d53b52b0678",
+        "starts_at": "2026-10-26T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T03:00:00+00:00",
+        "sales_close_at": "2026-10-26T02:45:00+00:00"
+      },
+      {
+        "id": "fc96c311-3c4c-db50-6ec8-ee489c2084d2",
+        "starts_at": "2026-10-26T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T06:15:00+00:00",
+        "sales_close_at": "2026-10-26T06:00:00+00:00"
+      },
+      {
+        "id": "4ca830d0-6bd3-ced2-046b-640580b6c981",
+        "starts_at": "2026-10-26T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T12:45:00+00:00",
+        "sales_close_at": "2026-10-26T12:30:00+00:00"
+      },
+      {
+        "id": "61de7dfb-e56c-6153-afe0-3ab712dd4d4a",
+        "starts_at": "2026-10-27T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-13T03:00:00+00:00",
+        "sales_close_at": "2026-10-27T02:45:00+00:00"
+      },
+      {
+        "id": "270e40f5-38cb-c490-6317-4f6129a26c6e",
+        "starts_at": "2026-10-27T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-13T09:30:00+00:00",
+        "sales_close_at": "2026-10-27T09:15:00+00:00"
+      },
+      {
+        "id": "ab89149d-33f7-6d5f-8494-8173af856994",
+        "starts_at": "2026-10-22T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-08T09:30:00+00:00",
+        "sales_close_at": "2026-10-22T09:15:00+00:00"
+      },
+      {
+        "id": "a5a31bf9-9f2e-fe69-2451-470538f23337",
+        "starts_at": "2026-10-22T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-08T09:30:00+00:00",
+        "sales_close_at": "2026-10-22T09:15:00+00:00"
+      },
+      {
+        "id": "8996645a-e5f0-0d8c-64bc-f6ba66a8cbf7",
+        "starts_at": "2026-10-23T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T06:15:00+00:00",
+        "sales_close_at": "2026-10-23T06:00:00+00:00"
+      },
+      {
+        "id": "a1baf02f-58ba-88b4-cdf3-3a164769f079",
+        "starts_at": "2026-10-23T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T06:15:00+00:00",
+        "sales_close_at": "2026-10-23T06:00:00+00:00"
+      },
+      {
+        "id": "5054dfc8-590d-c47f-4f87-9e14eefca43a",
+        "starts_at": "2026-10-23T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-09T12:45:00+00:00",
+        "sales_close_at": "2026-10-23T12:30:00+00:00"
+      },
+      {
+        "id": "1782ad26-1f79-8659-8076-3aea0c2f72cd",
+        "starts_at": "2026-10-24T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T03:00:00+00:00",
+        "sales_close_at": "2026-10-24T02:45:00+00:00"
+      },
+      {
+        "id": "1f06fcbb-bd7e-bcaf-e5ba-1cb4c6019231",
+        "starts_at": "2026-10-24T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T09:30:00+00:00",
+        "sales_close_at": "2026-10-24T09:15:00+00:00"
+      },
+      {
+        "id": "96608fb5-c638-ee6f-6d24-b042a45e1c5f",
+        "starts_at": "2026-10-24T12:45:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T12:45:00+00:00",
+        "sales_close_at": "2026-10-24T12:30:00+00:00"
+      },
+      {
+        "id": "3af8b133-debb-9c65-ab0f-d08b658e0429",
+        "starts_at": "2026-10-25T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T06:15:00+00:00",
+        "sales_close_at": "2026-10-25T06:00:00+00:00"
+      },
+      {
+        "id": "9c42dda7-4d14-f604-cf89-b4b4f01fc6d5",
+        "starts_at": "2026-10-25T09:30:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-11T09:30:00+00:00",
+        "sales_close_at": "2026-10-25T09:15:00+00:00"
+      },
+      {
+        "id": "029d2a92-7334-618f-95ad-eabe7f1fdfbc",
+        "starts_at": "2026-10-26T03:00:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T03:00:00+00:00",
+        "sales_close_at": "2026-10-26T02:45:00+00:00"
+      },
+      {
+        "id": "10d4b95c-b822-7b24-c694-2f0217e08fb3",
+        "starts_at": "2026-10-26T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-12T06:15:00+00:00",
+        "sales_close_at": "2026-10-26T06:00:00+00:00"
+      }
+    ],
+    "candidate_showtimes": [
+      {
+        "id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "movie_id": "02494b2a-68a4-5ea0-b9e8-375304d88282",
+        "room_id": "f492e846-c9f0-5a84-93f0-e18fc74388c4",
+        "starts_at": "2026-10-24T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T06:15:00+00:00",
+        "sales_close_at": "2026-10-24T06:00:00+00:00",
+        "movies": {
+          "id": "02494b2a-68a4-5ea0-b9e8-375304d88282",
+          "title": "Cuộc Đua Sinh Tử",
+          "publication_status": "PUBLISHED"
+        },
+        "screening_rooms": {
+          "id": "f492e846-c9f0-5a84-93f0-e18fc74388c4",
+          "name": "Phòng 02 – 3D",
+          "cinemas": {
+            "id": "5b274e3a-c052-5c16-b677-93b4b392ac33",
+            "name": "CineApp Thủ Đức",
+            "is_active": true
+          },
+          "is_active": true
+        },
+        "showtime_prices": [
+          {
+            "seat_category": "STANDARD",
+            "unit_price_vnd": 115000
+          },
+          {
+            "seat_category": "VIP",
+            "unit_price_vnd": 150000
+          }
+        ]
+      },
+      {
+        "id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "movie_id": "296f8ef7-819e-5ca3-99f6-5165e343ba1d",
+        "room_id": "63a3fcbb-752b-54e2-a429-7fcf1f0ac383",
+        "starts_at": "2026-10-24T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T06:15:00+00:00",
+        "sales_close_at": "2026-10-24T06:00:00+00:00",
+        "movies": {
+          "id": "296f8ef7-819e-5ca3-99f6-5165e343ba1d",
+          "title": "Vùng Đất Sương Mù",
+          "publication_status": "PUBLISHED"
+        },
+        "screening_rooms": {
+          "id": "63a3fcbb-752b-54e2-a429-7fcf1f0ac383",
+          "name": "Phòng 01",
+          "cinemas": {
+            "id": "dea0d06e-2188-5efc-b618-ae65ab0b4eca",
+            "name": "CineApp Cầu Giấy",
+            "is_active": true
+          },
+          "is_active": true
+        },
+        "showtime_prices": [
+          {
+            "seat_category": "STANDARD",
+            "unit_price_vnd": 95000
+          },
+          {
+            "seat_category": "VIP",
+            "unit_price_vnd": 130000
+          }
+        ]
+      },
+      {
+        "id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "movie_id": "31d08d41-6de9-51b0-a00c-26661d977841",
+        "room_id": "838da3bb-dff7-5dfa-ade0-e055346c1118",
+        "starts_at": "2026-10-24T06:15:00+00:00",
+        "status": "SCHEDULED",
+        "sales_open_at": "2026-10-10T06:15:00+00:00",
+        "sales_close_at": "2026-10-24T06:00:00+00:00",
+        "movies": {
+          "id": "31d08d41-6de9-51b0-a00c-26661d977841",
+          "title": "Mật Danh Hổ Xám",
+          "publication_status": "PUBLISHED"
+        },
+        "screening_rooms": {
+          "id": "838da3bb-dff7-5dfa-ade0-e055346c1118",
+          "name": "Phòng 01",
+          "cinemas": {
+            "id": "5b274e3a-c052-5c16-b677-93b4b392ac33",
+            "name": "CineApp Thủ Đức",
+            "is_active": true
+          },
+          "is_active": true
+        },
+        "showtime_prices": [
+          {
+            "seat_category": "STANDARD",
+            "unit_price_vnd": 95000
+          },
+          {
+            "seat_category": "VIP",
+            "unit_price_vnd": 130000
+          }
+        ]
+      }
+    ],
+    "candidate_seats_61385cd5-6c83-87d5-e3cd-863eb6a1a7fa": [
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "ebb4f281-4eb5-2dd8-8e62-050554341972",
+        "seat_code": "A1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "0f794d7f-3faa-b889-9c65-b71e47196c0e",
+        "seat_code": "A2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "85a34b70-041d-0e3a-520a-5e338e739c85",
+        "seat_code": "A3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "2ad4c1fc-e81d-5c7f-3585-73119b9afd47",
+        "seat_code": "A4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "a0bb17be-5ecc-9dbb-2b9c-8e79cbb726ad",
+        "seat_code": "A5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "45d59f27-8d61-b4b7-865b-30014abdee69",
+        "seat_code": "A6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "769a6793-2d1e-2961-aa92-42b77ba33830",
+        "seat_code": "A7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "5cb1a307-ce78-ac24-2f56-ee9a4b3c024b",
+        "seat_code": "A8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "aec7057e-5119-3a82-7256-76339657fb3b",
+        "seat_code": "A9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "ae73aeaf-7642-da8a-770e-624e4fc51914",
+        "seat_code": "A10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "de8e2867-4ea3-90dd-219b-ff95620cd74b",
+        "seat_code": "B1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "a6518dd2-0b46-8e87-390a-a913049ab52d",
+        "seat_code": "B2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "fe673277-0b58-33a8-cb91-8c4508c08aa8",
+        "seat_code": "B3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "38ac3cbc-b250-004a-6405-11a0879cd89e",
+        "seat_code": "B4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "f93d5948-0420-d442-8758-8318e8a20b9f",
+        "seat_code": "B5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "fe237feb-4edc-bc0a-eb9f-e959b429a18f",
+        "seat_code": "B6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "2cedaed5-2f0e-42fe-e8ad-effe69a6224d",
+        "seat_code": "B7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "27dee4c3-2b93-c4f6-0839-3588edcb7db4",
+        "seat_code": "B8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "6015d69c-3894-c1c1-f085-40ae32ed0f57",
+        "seat_code": "B9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "1430aebf-9e23-afbb-0cbd-a78697694ae6",
+        "seat_code": "B10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "c53b0803-e967-00dc-e694-32d87ccf7b09",
+        "seat_code": "C1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "37e8192c-fe07-47d3-0228-268d479382ff",
+        "seat_code": "C2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "93444193-fbbc-69a1-0333-8a613bca1c26",
+        "seat_code": "C3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "a9203de4-748e-8629-4251-a20d7d4a1f57",
+        "seat_code": "C4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "7138b9ea-1e4d-b923-34d7-3ded035e83ff",
+        "seat_code": "C5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "596132f7-2bc9-8e4c-16cb-f7bb0338c119",
+        "seat_code": "C6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "457fb35e-e96e-03fe-8b48-058efeb82674",
+        "seat_code": "C7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "de07fdcb-7ac4-0efd-b64c-5fdf430b4366",
+        "seat_code": "C8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "6cbf54ce-0765-cdcc-3984-5d4e315ff426",
+        "seat_code": "C9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "0f9c51ea-a353-574d-246c-202596bf257a",
+        "seat_code": "C10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "f80dd3e7-8593-82b0-5d12-9523591b090b",
+        "seat_code": "D1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "06750a6e-da0f-b52d-433b-75a20394b068",
+        "seat_code": "D2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "d4fcea93-5547-4603-9ff0-d24be7c148f2",
+        "seat_code": "D3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "1718a706-d9c0-88c9-7050-35ce729ad90e",
+        "seat_code": "D4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "db26c865-92e7-08b6-e332-b11d773561f2",
+        "seat_code": "D5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "65675903-741e-f13d-d74e-92bacfff4993",
+        "seat_code": "D6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "3d1fa1eb-944d-d151-1485-a76ed57d7c9e",
+        "seat_code": "D7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "8750f55d-a79a-8489-6ee5-798b9c744393",
+        "seat_code": "D8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "f657ec67-7496-8ba4-a6df-bf7ea1d7c7c4",
+        "seat_code": "D9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "d87229bf-c862-19aa-ea51-babb19db739c",
+        "seat_code": "D10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "fc7045c5-ff3a-c5c4-100f-2f1714315778",
+        "seat_code": "E1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "041c8f7c-90be-d1ff-929a-6db8f51e70fb",
+        "seat_code": "E2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "005acf74-4dec-17e6-2aee-217bd3743f93",
+        "seat_code": "E3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "feba4657-43fc-72fb-0412-6eefb8716e88",
+        "seat_code": "E4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "d9c61e8f-354f-7919-6912-29cadf897513",
+        "seat_code": "E5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "804e3b08-2dae-ea68-1fa7-f7d55e36a7c1",
+        "seat_code": "E6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "13b23c1a-e2bc-84e0-cc23-3a6ffc5a700c",
+        "seat_code": "E7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "6cb1ac9b-d1b8-6ce8-e258-d61c9bdb9956",
+        "seat_code": "E8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "05beb1f1-380b-9746-767f-f32b46e7488c",
+        "seat_code": "E9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "f1d8a4d1-5bc2-47c8-361b-a66e7d8e859a",
+        "seat_code": "E10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "3ffaefaa-2312-32ea-de7d-2fe7a0fd6f42",
+        "seat_code": "F1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "ef1d54ee-6755-51b7-0d63-25af29a56dbf",
+        "seat_code": "F2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "eb617579-25d6-71f4-8e87-8bb38535621c",
+        "seat_code": "F3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "41641c38-322d-0e3f-0059-001905bd94fc",
+        "seat_code": "F4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "c57d712e-863d-c9db-7c8a-5d1d161e3b5f",
+        "seat_code": "F5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "d2608996-919a-d5fb-ae6d-2d295187eaa8",
+        "seat_code": "F6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "db2bb2ad-ec4e-29ed-4235-5a4722b1a841",
+        "seat_code": "F7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "a5ce3bb8-49e7-502b-49af-33d24b05ba78",
+        "seat_code": "F8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "fd125f3f-0d20-7d86-7b34-c9b74230178d",
+        "seat_code": "F9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "8dd650be-11c1-0d63-1fb3-f1b4140aa5fd",
+        "seat_code": "F10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "ba9e18a4-715b-3db1-95b1-c009e43283c3",
+        "seat_code": "G1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "68ae434b-cfb7-3850-230a-e950433ea73d",
+        "seat_code": "G2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "1f37089d-85a1-0e8b-98b7-ecdc5c9292d7",
+        "seat_code": "G3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "3570e90e-07e6-6643-568f-e44c3319019b",
+        "seat_code": "G4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "06d6bd00-a3d5-a4ca-372e-2df5ea45e590",
+        "seat_code": "G5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "f6c5f793-447c-37dc-71bf-33dd121ed780",
+        "seat_code": "G6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "1c9cc584-c70f-c053-b2a3-934655fe42f5",
+        "seat_code": "G7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "b99933c6-882a-ff9c-2296-df676287f1ed",
+        "seat_code": "G8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "d7cec300-be3b-e2b8-0ec8-0c2b50404ec6",
+        "seat_code": "G9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "d64142a3-c49f-5296-d55a-c330ef5ae095",
+        "seat_code": "G10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "01e433d2-b6a7-7a9f-ef8b-feb7eecfb80d",
+        "seat_code": "H1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "48231134-2a57-a44c-e8f3-b9d11dfcd4e5",
+        "seat_code": "H2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "ca6d6f4f-cb6c-2bcc-303f-92d017462991",
+        "seat_code": "H3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "4436d177-4052-be3b-ce81-c6926bcb87db",
+        "seat_code": "H4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "a6b73327-48ea-69a8-441b-aeaf4baf8a25",
+        "seat_code": "H5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "8f5cf7d2-f51f-a66e-4e2b-73a620293fcc",
+        "seat_code": "H6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "1a9c29de-d680-32f6-e405-7482d1a2a673",
+        "seat_code": "H7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "89b68da8-ef83-cb52-2414-149bfda7b89b",
+        "seat_code": "H8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "329a8758-80d3-d468-9d37-ec7fdf0441f6",
+        "seat_code": "H9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "61385cd5-6c83-87d5-e3cd-863eb6a1a7fa",
+        "seat_id": "727d92be-038b-9bcd-1d8c-fcd33c466052",
+        "seat_code": "H10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      }
+    ],
+    "candidate_seats_3a7da889-eb55-61cf-c493-da43d7137817": [
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "dca14800-8602-7e32-b998-3ea3afcc8f45",
+        "seat_code": "A1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "8e9b2f3b-8276-9c18-6d1c-a61d0c485305",
+        "seat_code": "A2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "dad57a8a-5b5e-166c-8a1f-6b1080cde8db",
+        "seat_code": "A3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "34425323-8a36-23a7-09e9-7e8cc5ecee0d",
+        "seat_code": "A4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "52117a0b-f64c-3081-e221-747b58dab817",
+        "seat_code": "A5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "0259912e-124a-f3f3-dba3-043358110bb5",
+        "seat_code": "A6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "970acc08-e855-0e89-35d8-74061585b931",
+        "seat_code": "A7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "23d36397-bd3a-08b4-91dc-34bea11c943b",
+        "seat_code": "A8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "eb225f2e-a5d2-6942-3fca-d5e0ab9c1b79",
+        "seat_code": "A9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "e9b08acb-c85a-ee80-1ebf-28bff71eaa00",
+        "seat_code": "A10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "e3fff609-694e-b6b0-9227-31c8a613a419",
+        "seat_code": "A11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "24274dd4-e86e-128f-51dd-987f28b284fb",
+        "seat_code": "A12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "dd164bc7-d918-7977-a375-a775fa2ce7de",
+        "seat_code": "B1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "d342f84d-0077-2308-080a-cc40cf51709f",
+        "seat_code": "B2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "ca9f3f26-a88b-c894-fe75-25de2763000f",
+        "seat_code": "B3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "77e8229c-75cf-448d-5f47-f1f2d3caff64",
+        "seat_code": "B4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "a98eaab0-3c86-2940-fb8d-7e7fe54f6cfb",
+        "seat_code": "B5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "5b2cc6de-9da4-ec3c-552e-d7cd0aa68808",
+        "seat_code": "B6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "dad68524-de25-e083-bc72-6bcceb505669",
+        "seat_code": "B7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "aca5c64e-e6e0-88fd-03b0-50e19203e3e7",
+        "seat_code": "B8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "f969febd-9c74-b489-097a-666b8611d88e",
+        "seat_code": "B9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "b5d19c9c-8925-cb3c-bcfb-3eb7484cd934",
+        "seat_code": "B10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "63f61dbc-67df-59c1-1475-511bdcfdfc8a",
+        "seat_code": "B11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "8a7333cc-250f-8862-e4c6-1a9920cb71b8",
+        "seat_code": "B12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "a4102fb1-8007-cc43-3fdb-33f230ce19e8",
+        "seat_code": "C1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "7431b288-a2c2-a8f3-a67b-3b85d800974e",
+        "seat_code": "C2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "8213411e-3bde-ac67-853f-1d7251efea53",
+        "seat_code": "C3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "6854b22e-a28c-a364-294e-f1f424e39ac9",
+        "seat_code": "C4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "606ecd30-d69b-28b4-dea3-e2f4c69f1e4f",
+        "seat_code": "C5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "e932cbe1-7ffb-514d-973d-73c639aff38c",
+        "seat_code": "C6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "26a0d6c0-c632-9c1c-9d34-c879f312d6c0",
+        "seat_code": "C7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "4378e4f5-c869-e9c7-506b-d41029c94833",
+        "seat_code": "C8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "894d8651-81e0-bbe8-79dc-664131f53880",
+        "seat_code": "C9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "8338f2fe-2c8f-3c0e-8135-8a9ac2530d05",
+        "seat_code": "C10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "7c5ddac9-4711-7723-d45e-00739adfa469",
+        "seat_code": "C11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "26dc0140-a435-c629-d0cb-9ac71b8483fb",
+        "seat_code": "C12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "1216cdad-6142-dc93-fa7d-114c7814e2da",
+        "seat_code": "D1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "3f81af9e-3f4f-c5b0-fd9a-93d4441aa20d",
+        "seat_code": "D2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "d619ffaf-8898-fffa-8c33-a599ba5111b5",
+        "seat_code": "D3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "c926cf05-e704-7943-e98a-8bb47f60b940",
+        "seat_code": "D4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "91a5568c-0df5-2dc5-e4e4-ddcf8c4089fc",
+        "seat_code": "D5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "941c9da1-6c6a-b189-9e86-911f6a2f4d45",
+        "seat_code": "D6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "491595c6-670f-2aa5-a975-f4574b0d4f45",
+        "seat_code": "D7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "00bcc7f4-8d20-01a2-e80d-c95901176319",
+        "seat_code": "D8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "429b22da-7c16-8edf-f14c-ff75c3343ac9",
+        "seat_code": "D9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "47acf91a-ac69-1a23-5e25-df57b97b7f31",
+        "seat_code": "D10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "c2f41a07-8da6-efd3-50c8-419cf466fd57",
+        "seat_code": "D11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "d6663789-ad23-a0c8-b947-47de8b119445",
+        "seat_code": "D12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "7e49cd37-13cc-b860-c40c-eed729c03b34",
+        "seat_code": "E1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "f21a3ba6-f71d-2e57-d45e-2435880e155e",
+        "seat_code": "E2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "0f4652b6-2a65-ef9b-e892-d405f8d44345",
+        "seat_code": "E3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "4ae52e13-be77-1da1-1408-e555e9349a2e",
+        "seat_code": "E4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "44fb1c3d-ee2a-3b39-796e-07bec06514cb",
+        "seat_code": "E5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "7cf85f80-a05b-1f6a-8570-e0df764d6dda",
+        "seat_code": "E6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "c0d74b21-f664-3f27-bd18-27601929792f",
+        "seat_code": "E7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "e7df6589-7a8c-f05b-cd34-70d809f55eb9",
+        "seat_code": "E8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "85de458f-d838-ee78-7d17-eeb5bc7231d4",
+        "seat_code": "E9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "c465f46f-7853-2574-1342-dbbabc1a2701",
+        "seat_code": "E10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "f5dce440-298c-fdd8-13bf-0873c96731b0",
+        "seat_code": "E11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "fbca40a9-6103-f5d9-6c25-117f6e9adf35",
+        "seat_code": "E12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "6861fd74-3317-c446-dee0-ce79e14c16a5",
+        "seat_code": "F1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "2f49ec90-eea6-a8b6-ee25-9ca8816f269c",
+        "seat_code": "F2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "4bb753a3-d33a-fffa-7dbb-6078ad152849",
+        "seat_code": "F3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "c61dce83-3f1b-1721-b37a-040712a3370f",
+        "seat_code": "F4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "a9cd885a-58cb-5e48-5805-e770c189229b",
+        "seat_code": "F5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "4b48a977-379c-84ec-97c2-93452eb76869",
+        "seat_code": "F6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "90eefc05-f759-be10-8cec-15aa6186deef",
+        "seat_code": "F7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "ce9fe195-f84b-2f99-ad47-71375ecdfa74",
+        "seat_code": "F8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "23b46265-25b9-03ac-161a-dc5833d11f6d",
+        "seat_code": "F9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "a815258a-431e-ba28-e677-a96c5afe2816",
+        "seat_code": "F10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "c952e578-da3b-d867-c89e-e6d9958dee5e",
+        "seat_code": "F11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "6217a3d7-84d6-3e00-5294-0a659a0e5491",
+        "seat_code": "G1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "b41af6bd-0a57-4c0f-6753-28471b25c403",
+        "seat_code": "G2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "d0801f25-3e78-d884-cff9-eeb6e7d84e7c",
+        "seat_code": "G3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "ed367a9c-d249-8288-3e6c-df1e709b4af0",
+        "seat_code": "G4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "633722c8-e16d-a1b2-f2e5-50e23a7225b0",
+        "seat_code": "G5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "d52dc4d8-c7ea-1a21-c284-6ebfc4299932",
+        "seat_code": "G6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "b86e6df3-219a-7f31-1f1b-340403015cfd",
+        "seat_code": "G7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "a871c6ec-08aa-f4c3-af42-eda072ee2532",
+        "seat_code": "G8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "72308612-cfce-4dfc-f36f-793af873e7e8",
+        "seat_code": "G9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "f23713e8-26a3-9cfc-3a57-b11b7256897d",
+        "seat_code": "G10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "9e311e25-586f-b4e1-f20b-aeb0fab73519",
+        "seat_code": "G11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "983282b2-a412-ebc5-5472-b38a5c092019",
+        "seat_code": "G12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "4dcaf3cc-29d9-81b6-601d-24103b57f8a3",
+        "seat_code": "H1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "1863f1c5-706b-b6a6-d8f2-ef322d885aa9",
+        "seat_code": "H2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "ba219e42-d57f-5fc8-82d5-9d15d3308adf",
+        "seat_code": "H3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "8109f6ce-aced-a2b0-c097-0b3c59d0d447",
+        "seat_code": "H4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "1aec56c1-c0a6-2d38-9319-8cd95f5bc768",
+        "seat_code": "H5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "15a8e6aa-f08f-25f3-642a-471d71a4f7a1",
+        "seat_code": "H6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "4ce9613f-cc0a-84f7-5e71-15ba636c1012",
+        "seat_code": "H7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "e6153161-2f1f-bec7-4792-d8b76d2f31c7",
+        "seat_code": "H8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "ff7ab000-bf9a-68e5-5124-1fc0af162be6",
+        "seat_code": "H9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "8eb11f80-2795-3927-b9aa-49e2ef031c9d",
+        "seat_code": "H10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "e2e8fda9-25a3-b75c-c794-c2008aca612f",
+        "seat_code": "H11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "3a7da889-eb55-61cf-c493-da43d7137817",
+        "seat_id": "04f0814a-e690-0ceb-9a93-07b39e3f62f2",
+        "seat_code": "H12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      }
+    ],
+    "candidate_seats_12a38aa2-fab9-85eb-cea7-d6e96a6dda8a": [
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "96369087-b689-9b10-d0b8-2a7e4839768a",
+        "seat_code": "A1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "0be2c02b-edf9-3d35-35f1-b450f124b1ac",
+        "seat_code": "A2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "0c93e8a8-d5de-ad79-c50d-55a2dc0a1686",
+        "seat_code": "A3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "5e6b8f29-b180-0ed6-ffa0-37e220f3546b",
+        "seat_code": "A4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "513c1e45-5858-5b28-a912-ffd9426a9423",
+        "seat_code": "A5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "809475fa-6e90-57a1-f042-9d5fa350fa1f",
+        "seat_code": "A6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "e8ad6a7d-99b6-14f0-1dc9-ab65b9c7cd74",
+        "seat_code": "A7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "c7293913-9684-2a63-3460-dafcacb7e9b8",
+        "seat_code": "A8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "4e9fd734-9e09-aeb3-1eff-897dc537a500",
+        "seat_code": "A9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "ab99afb7-6e31-2fb1-a73f-d8b1f2645a56",
+        "seat_code": "A10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "fdc2d383-1016-3348-2a34-b2afa5335e58",
+        "seat_code": "A11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "a9691a58-c5bf-ded4-4dc9-e164fc7d0427",
+        "seat_code": "A12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "3699bfde-a66c-d111-8abf-b320ec5a0ee7",
+        "seat_code": "B1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "4e1000ce-3e38-db71-2266-9a8d25cd3c65",
+        "seat_code": "B2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "6c6dd103-ea3f-5b0d-f3c8-53b68f12ccbc",
+        "seat_code": "B3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "35e9328a-a078-9550-0fd4-0238f7201a03",
+        "seat_code": "B4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "af7fd0b7-0a58-1064-a590-a1a52c90dd2a",
+        "seat_code": "B5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "af88ded9-c1af-aa3b-8221-1463484eb5b3",
+        "seat_code": "B6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "5c825d53-39cf-cb02-a5ab-4cd6a1fab029",
+        "seat_code": "B7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "5b733a68-d134-95a4-de59-8d73524460df",
+        "seat_code": "B8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "4d946840-2ed9-68db-2352-eda53b995b38",
+        "seat_code": "B9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "e7af0df8-b4fb-63f4-b61d-e3793360d622",
+        "seat_code": "B10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "7d882e8e-529e-3bd2-7082-5c4a7d880f6a",
+        "seat_code": "B11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "987695b2-c950-4199-f134-1bbb9eed1b23",
+        "seat_code": "B12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "3359e311-537a-b70a-f13e-dbe0b83b864d",
+        "seat_code": "C1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "49518bbb-883f-9d1d-2bed-0e10a69922f0",
+        "seat_code": "C2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "785545bd-c455-8bf2-14ed-20d8e10bc7a0",
+        "seat_code": "C3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "9f9738c0-9184-2786-125b-5841d2f59cf1",
+        "seat_code": "C4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "df85538c-35ec-5de6-f929-088143d0d8e1",
+        "seat_code": "C5",
+        "seat_category": "STANDARD",
+        "display_state": "BLOCKED",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "529edc95-1614-db00-05e9-e8048248fe10",
+        "seat_code": "C6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "e3cb7bf5-56f3-41f9-4ca0-8a1626236b98",
+        "seat_code": "C7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "fd4fd878-c1ca-7e03-95a5-448de7d3bac4",
+        "seat_code": "C8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "e362b9a8-1961-0ec0-7e07-d387e2ca1284",
+        "seat_code": "C9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "15f7c13d-295c-47bf-333a-5a7f4465d082",
+        "seat_code": "C10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "efcc6615-f25c-18c5-99e6-5a1ac533e2cb",
+        "seat_code": "C11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "de61c9de-4f8c-0fb2-520a-996016accdb9",
+        "seat_code": "C12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "f82d48c1-4e1c-ea7d-d60d-f212d80979e2",
+        "seat_code": "D1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "3e7ded68-0768-d646-2474-7eb8ac7e616b",
+        "seat_code": "D2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "7582bd06-1eb3-45a8-a014-ae976689155b",
+        "seat_code": "D3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "9af98d08-b947-f4a2-088a-2ecab9fea1d3",
+        "seat_code": "D4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "52ce0481-e13f-9ec4-140f-ac36b755ce19",
+        "seat_code": "D5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "e822b83a-2528-4515-1028-ab4f0fc259a0",
+        "seat_code": "D6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "1ffbe622-4874-9d7c-7acc-5aff5e31b770",
+        "seat_code": "D7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "c7ec909d-4270-3c43-b87a-fa9a2d7c592b",
+        "seat_code": "D8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "2a801f35-2982-08ab-d807-58447414123c",
+        "seat_code": "D9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "43feda48-5fbe-37ae-4f76-47fe7a7edf97",
+        "seat_code": "D10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "ae32e97c-897f-4b2b-c36d-3378d2f48785",
+        "seat_code": "D11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "84a3df31-1aab-9535-ac0d-2be8c1b63b1a",
+        "seat_code": "D12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "31659b15-70bf-a623-211d-a982c4ee9a6c",
+        "seat_code": "E1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "df5c854c-0ae0-ba1d-eed3-eb27ef870d2c",
+        "seat_code": "E2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "73895980-7023-af21-3e5f-9ed97c968aca",
+        "seat_code": "E3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "c9e7c402-6b60-bf04-e449-2937a75d7176",
+        "seat_code": "E4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "6f0e19e4-7a3a-92a1-24f9-2bf509a4af18",
+        "seat_code": "E5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "3604ab19-c033-84b9-1ea0-f278f786edd8",
+        "seat_code": "E6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "60d90d86-bd15-6d6a-437d-49790b4e60c4",
+        "seat_code": "E7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "61a4080a-e807-98a7-a3b9-3eb153d425ad",
+        "seat_code": "E8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "a2c69523-dd44-eacd-50a4-c8bf13258391",
+        "seat_code": "E9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "a3453693-829a-85c0-f975-7ffb9085d38f",
+        "seat_code": "E10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "856bebc6-7f19-8801-c974-c6e5b30cd016",
+        "seat_code": "E11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "1fe44dcf-1ba7-84d1-b4dd-e39ff67a36c3",
+        "seat_code": "E12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "34d3c1a8-8fee-7fbb-637e-3fb4828e8a55",
+        "seat_code": "F1",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "8272413e-c878-cc6b-8ed9-cda23ad555b9",
+        "seat_code": "F2",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "c8088e30-7d33-d6ea-cf78-4c4216beb8a5",
+        "seat_code": "F3",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "e702cb35-9b96-701b-6a29-223dab0ee218",
+        "seat_code": "F4",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "f71c5eb8-309e-01e6-b507-5e7255658276",
+        "seat_code": "F5",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "ef3e50fe-6574-e8c0-7ebc-8a039c648efa",
+        "seat_code": "F6",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "f55a5117-e3e3-88b9-6140-a518aa12014c",
+        "seat_code": "F7",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "ec9d8e62-b829-8503-05a1-246276b73581",
+        "seat_code": "F8",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "6fa49352-078b-a8e4-e47c-a63e7876ebbf",
+        "seat_code": "F9",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "b7126d0c-7a7c-8796-4414-b447c63ef227",
+        "seat_code": "F10",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "bfd82eef-1105-1e5c-1562-5240f0095822",
+        "seat_code": "F11",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "b4a7144a-a22e-433f-a0ba-400ed365dfc0",
+        "seat_code": "F12",
+        "seat_category": "STANDARD",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "5455db17-93dc-df09-f505-670f1c75c8d0",
+        "seat_code": "G1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "e045ede3-8cc1-09bf-da82-38444d4d1f0b",
+        "seat_code": "G2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "d948eafd-d404-1f9f-edcf-dd4911613597",
+        "seat_code": "G3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "d76e5a47-1536-66a6-b327-cc9ce35b6659",
+        "seat_code": "G4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "4d37cdae-79f9-025a-00eb-c7f2b57cefaf",
+        "seat_code": "G5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "5ad76f06-e644-db72-f71c-9b0e04337db4",
+        "seat_code": "G6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "fe3ac685-ca39-c3b7-b92a-5a39721a830a",
+        "seat_code": "G7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "007e5eec-bdb1-5faa-323d-b9986744b07e",
+        "seat_code": "G8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "6dc1623f-317d-694b-da98-194a0ffd1694",
+        "seat_code": "G9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "f7946171-1553-7474-fa88-18c0d7bb5eb3",
+        "seat_code": "G10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "cf220b63-c379-a5fa-b709-22e5932b5044",
+        "seat_code": "G11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "fbdc1e35-7b57-f951-6e61-048db705e48a",
+        "seat_code": "G12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "52b0cb54-ae47-c006-6553-721cda8feef7",
+        "seat_code": "H1",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "d6888c86-7661-d528-85c0-67966c6f4874",
+        "seat_code": "H2",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "df568322-4262-cdde-e35f-218b7f39a349",
+        "seat_code": "H3",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "38585053-3687-48a1-0efb-2b4ff0ff1770",
+        "seat_code": "H4",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "10213ff2-e554-b747-1b5b-76fc73048b09",
+        "seat_code": "H5",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "34c07e38-e4f5-a39e-c171-bcf13f01bb0c",
+        "seat_code": "H6",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "61c3691c-f0b6-6e54-2a3b-819d952fcbf9",
+        "seat_code": "H7",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "ec1b3d50-2143-4f2c-a640-7e53813d6c6d",
+        "seat_code": "H8",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "fd68c9bc-e2c4-9fb0-5da3-13b01d96f099",
+        "seat_code": "H9",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "a2b73eae-5f30-e17d-1191-bd09a992ca32",
+        "seat_code": "H10",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "39bb1ed1-858b-4798-b9aa-9ed3a16fe219",
+        "seat_code": "H11",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      },
+      {
+        "showtime_id": "12a38aa2-fab9-85eb-cea7-d6e96a6dda8a",
+        "seat_id": "b232379a-5153-7ce3-c433-fd7a9781b054",
+        "seat_code": "H12",
+        "seat_category": "VIP",
+        "display_state": "AVAILABLE",
+        "hold_expires_at": null
+      }
+    ]
+  }
+}

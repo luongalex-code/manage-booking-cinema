@@ -15,7 +15,7 @@ public class HoldBookingRequestDTO {
 
     public HoldBookingRequestDTO(String showtimeId, List<String> seatIds, String clientRequestId) {
         this.showtimeId = showtimeId;
-        this.seatIds = seatIds;
+        this.seatIds = java.util.Collections.unmodifiableList(new java.util.ArrayList<>(seatIds));
         this.clientRequestId = clientRequestId;
     }
 

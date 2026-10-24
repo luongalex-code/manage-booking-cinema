@@ -34,7 +34,7 @@ public class SeatAvailabilityDTO {
     public String getSeatCode() { return seatCode != null ? seatCode : ""; }
     public String getRowLabel() { return rowLabel != null ? rowLabel : ""; }
     public Integer getSeatNumber() { return seatNumber; }
-    public String getSeatCategory() { return seatCategory != null ? seatCategory : "STANDARD"; }
-    public String getDisplayState() { return displayState != null ? displayState : "AVAILABLE"; }
+    public String getSeatCategory() { return seatCategory != null ? seatCategory : ""; }
+    public String getDisplayState() { return displayState != null ? displayState : "BLOCKED"; }
     public String getHoldExpiresAt() { return holdExpiresAt; }
 }

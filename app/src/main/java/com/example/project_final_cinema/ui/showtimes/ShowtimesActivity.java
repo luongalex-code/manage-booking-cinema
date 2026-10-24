@@ -24,6 +24,7 @@ import com.example.project_final_cinema.model.Showtime;
 import com.example.project_final_cinema.model.ShowtimeDate;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
+import com.example.project_final_cinema.ui.booking.SeatSelectionActivity;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -132,9 +133,17 @@ public class ShowtimesActivity extends AppCompatActivity {
 
         if (btnContinueToSeats != null) {
             btnContinueToSeats.setEnabled(false);
-            btnContinueToSeats.setText("Chọn ghế (Chưa khả dụng - Task T07)");
-            btnContinueToSeats.setOnClickListener(v ->
-                    Toast.makeText(this, "Tính năng chọn ghế sẽ khả dụng ở Task T07.", Toast.LENGTH_SHORT).show());
+            btnContinueToSeats.setText("CHỌN GHẾ");
+            btnContinueToSeats.setOnClickListener(v -> {
+                Showtime selected = viewModel.getSelectedShowtime().getValue();
+                if (selected != null && selected.getId() != null) {
+                    Intent intent = new Intent(this, SeatSelectionActivity.class);
+                    intent.putExtra(SeatSelectionActivity.EXTRA_SHOWTIME_ID, selected.getId());
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(this, "Vui lòng chọn một suất chiếu khả dụng.", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 
@@ -165,6 +174,10 @@ public class ShowtimesActivity extends AppCompatActivity {
             bindSelectedShowtime(showtime);
             String selectedId = showtime != null ? showtime.getId() : null;
             showtimeSlotAdapter.setSelectedShowtimeId(selectedId);
+            if (btnContinueToSeats != null) {
+                boolean hasSelection = showtime != null && showtime.getId() != null && showtime.isEligibleForSelection(System.currentTimeMillis());
+                btnContinueToSeats.setEnabled(hasSelection);
+            }
         });
 
         viewModel.getLoadingState().observe(this, ignored -> renderState());
