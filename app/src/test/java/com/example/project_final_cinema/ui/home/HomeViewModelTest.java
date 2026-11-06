@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStore;
 import com.example.project_final_cinema.model.Movie;
+import com.example.project_final_cinema.model.MovieCategory;
 import com.example.project_final_cinema.network.MovieApi;
 import com.example.project_final_cinema.repository.MovieRepository;
 import java.io.IOException;
@@ -39,6 +40,8 @@ public class HomeViewModelTest {
         viewModel.loadMovies();
         viewModel.loadMovies();
         assertEquals(1, api.calls.size());
+        assertEquals(MovieCategory.NOW_SHOWING, viewModel.getSelectedCategory().getValue());
+        assertEquals("NOW", api.lastEndpoint);
         assertEquals(Boolean.TRUE, viewModel.getLoadingState().getValue());
         Movie movie = movie("one");
         api.calls.get(0).complete(Collections.singletonList(movie));
@@ -91,6 +94,7 @@ public class HomeViewModelTest {
         assertEquals(1, api.calls.size()); // Waiting for Activity debounce.
         viewModel.loadMovies();
         assertEquals("ilike.*Mai*", api.lastFilter);
+        assertEquals("NOW_SEARCH", api.lastEndpoint);
         first.complete(Collections.singletonList(movie("stale")));
         assertTrue(viewModel.getMovies().getValue().isEmpty());
         api.calls.get(1).complete(Collections.singletonList(movie("Mai")));
@@ -101,6 +105,7 @@ public class HomeViewModelTest {
         viewModel.setSearchQuery("  ");
         viewModel.loadMovies();
         assertNull(api.lastFilter);
+        assertEquals("NOW", api.lastEndpoint);
     }
 
     @Test
@@ -112,6 +117,23 @@ public class HomeViewModelTest {
         viewModel.loadMovies();
         assertEquals(1, api.calls.size());
         assertEquals("ilike.*Mai*", api.lastFilter);
+    }
+
+    @Test
+    public void changingCategoryCancelsOldRequestAndLoadsUpcomingWithCurrentSearch() {
+        viewModel.setSearchQuery("Mai");
+        viewModel.loadMovies();
+        ControlledCall nowSearch = api.calls.get(0);
+        viewModel.setCategory(MovieCategory.UPCOMING);
+        assertTrue(nowSearch.canceled);
+        assertEquals(MovieCategory.UPCOMING, viewModel.getSelectedCategory().getValue());
+        assertEquals(2, api.calls.size());
+        assertEquals("UPCOMING_SEARCH", api.lastEndpoint);
+        assertEquals("ilike.*Mai*", api.lastFilter);
+        nowSearch.complete(Collections.singletonList(movie("stale")));
+        assertTrue(viewModel.getMovies().getValue().isEmpty());
+        api.calls.get(1).complete(Collections.singletonList(movie("future")));
+        assertEquals("future", viewModel.getMovies().getValue().get(0).getTitle());
     }
 
     @Test
@@ -164,13 +186,31 @@ public class HomeViewModelTest {
     private static class FakeMovieApi implements MovieApi {
         final List<ControlledCall> calls = new ArrayList<>();
         String lastFilter;
+        String lastEndpoint;
 
-        @Override public Call<List<Movie>> getPublishedMovies(int limit, int offset, String order) {
+        @Override public Call<List<Movie>> getNowShowingMovies(String releaseDate,
+                String showtimeStatus, String showtimeEnd, int limit, int offset, String order) {
             lastFilter = null;
+            lastEndpoint = "NOW";
             return newCall();
         }
-        @Override public Call<List<Movie>> searchMovies(String filter, int limit, int offset, String order) {
+        @Override public Call<List<Movie>> getUpcomingMovies(String releaseDate,
+                int limit, int offset, String order) {
+            lastFilter = null;
+            lastEndpoint = "UPCOMING";
+            return newCall();
+        }
+        @Override public Call<List<Movie>> searchNowShowingMovies(String filter,
+                String releaseDate, String showtimeStatus, String showtimeEnd,
+                int limit, int offset, String order) {
             lastFilter = filter;
+            lastEndpoint = "NOW_SEARCH";
+            return newCall();
+        }
+        @Override public Call<List<Movie>> searchUpcomingMovies(String filter,
+                String releaseDate, int limit, int offset, String order) {
+            lastFilter = filter;
+            lastEndpoint = "UPCOMING_SEARCH";
             return newCall();
         }
         @Override public Call<List<Movie>> getMovieById(String filter) {

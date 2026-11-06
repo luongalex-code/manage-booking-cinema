@@ -6,6 +6,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.graphics.Typeface;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -15,6 +16,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -22,6 +24,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.project_final_cinema.R;
 import com.example.project_final_cinema.model.Movie;
+import com.example.project_final_cinema.model.MovieCategory;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.auth.LoginViewModel;
@@ -41,6 +44,8 @@ public class HomeActivity extends AppCompatActivity {
     private TextView errorText;
     private TextView emptyText;
     private EditText searchInput;
+    private View nowShowingTab;
+    private View upcomingTab;
     private Runnable pendingSearch;
     private LoginViewModel authViewModel;
     private boolean leavingForLogin;
@@ -66,6 +71,8 @@ public class HomeActivity extends AppCompatActivity {
         errorText = findViewById(R.id.tvMoviesError);
         emptyText = findViewById(R.id.tvMoviesEmpty);
         searchInput = findViewById(R.id.etSearchMovie);
+        nowShowingTab = findViewById(R.id.btn_tab_now_showing);
+        upcomingTab = findViewById(R.id.btn_tab_upcoming);
         MovieAdapter adapter = new MovieAdapter(this::onMovieSelected);
         movieList.setLayoutManager(new LinearLayoutManager(this));
         movieList.setAdapter(adapter);
@@ -73,13 +80,45 @@ public class HomeActivity extends AppCompatActivity {
         viewModel.getLoadingState().observe(this, ignored -> renderState());
         viewModel.getErrorMessage().observe(this, ignored -> renderState());
         viewModel.getEmptyState().observe(this, ignored -> renderState());
+        viewModel.getSelectedCategory().observe(this, category -> {
+            renderCategoryTabs(category);
+            renderState();
+        });
         findViewById(R.id.btnRetryMovies).setOnClickListener(view -> {
             cancelPendingSearch();
             viewModel.refreshMovies();
         });
+        configureCategoryTabs();
         configureSearch();
         configureLogout();
         viewModel.loadMovies();
+    }
+
+    private void configureCategoryTabs() {
+        nowShowingTab.setOnClickListener(view -> {
+            cancelPendingSearch();
+            viewModel.setCategory(MovieCategory.NOW_SHOWING);
+        });
+        upcomingTab.setOnClickListener(view -> {
+            cancelPendingSearch();
+            viewModel.setCategory(MovieCategory.UPCOMING);
+        });
+        renderCategoryTabs(viewModel.getSelectedCategory().getValue());
+    }
+
+    private void renderCategoryTabs(MovieCategory category) {
+        boolean nowShowing = category != MovieCategory.UPCOMING;
+        styleCategoryTab((TextView) nowShowingTab, nowShowing);
+        styleCategoryTab((TextView) upcomingTab, !nowShowing);
+    }
+
+    private void styleCategoryTab(TextView tab, boolean selected) {
+        tab.setSelected(selected);
+        tab.setEnabled(!selected);
+        tab.setBackgroundResource(selected ? R.drawable.bg_chip_selected : android.R.color.transparent);
+        tab.setTextColor(ContextCompat.getColor(this,
+                selected ? R.color.white : R.color.text_secondary));
+        tab.setTypeface(tab.getTypeface(), selected ? Typeface.BOLD : Typeface.NORMAL);
     }
 
     private void configureLogout() {
@@ -164,7 +203,15 @@ public class HomeActivity extends AppCompatActivity {
         errorContainer.setVisibility(!loading && (error != null || empty) ? View.VISIBLE : View.GONE);
         errorText.setVisibility(error != null ? View.VISIBLE : View.GONE);
         errorText.setText(error);
-        emptyText.setText(viewModel.getSearchQuery().isEmpty() ? R.string.movie_empty : R.string.movie_search_empty);
+        MovieCategory category = viewModel.getSelectedCategory().getValue();
+        boolean upcoming = category == MovieCategory.UPCOMING;
+        if (viewModel.getSearchQuery().isEmpty()) {
+            emptyText.setText(upcoming ? R.string.movie_upcoming_empty
+                    : R.string.movie_now_showing_empty);
+        } else {
+            emptyText.setText(upcoming ? R.string.movie_upcoming_search_empty
+                    : R.string.movie_now_showing_search_empty);
+        }
         emptyText.setVisibility(!loading && error == null && empty ? View.VISIBLE : View.GONE);
         movieList.setVisibility(!loading && error == null && !empty ? View.VISIBLE : View.GONE);
     }

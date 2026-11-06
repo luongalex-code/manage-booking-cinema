@@ -3,6 +3,10 @@
     <string name="movie_loading">Đang tải phim</string>
     <string name="movie_empty">Hiện chưa có phim được công bố</string>
     <string name="movie_search_empty">Không tìm thấy phim phù hợp</string>
+    <string name="movie_now_showing_empty">Hiện chưa có phim đang chiếu với suất chiếu khả dụng.</string>
+    <string name="movie_upcoming_empty">Hiện chưa có phim sắp chiếu.</string>
+    <string name="movie_now_showing_search_empty">Không tìm thấy phim đang chiếu phù hợp.</string>
+    <string name="movie_upcoming_search_empty">Không tìm thấy phim sắp chiếu phù hợp.</string>
     <string name="movie_retry">Thử lại</string>
     <string name="movie_published">Đã công bố</string>
     <string name="movie_untitled">Chưa có tên phim</string>
@@ -15,5 +19,4 @@
     <string name="showtimes_not_available">Lịch chiếu chưa khả dụng</string>
     <string name="showtimes_empty">Hiện chưa có lịch chiếu khả dụng cho phim này.</string>
     <string name="profile_empty">Chưa có thông tin tài khoản.</string>
-    <string name="ticket_cancel_not_supported">Hủy vé (Chức năng chưa hỗ trợ - T05 chỉ đọc)</string>
 </resources>

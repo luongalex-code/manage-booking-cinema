@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.project_final_cinema.R;
 import com.example.project_final_cinema.model.Ticket;
+import com.example.project_final_cinema.model.BookingTicketGroup;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,17 +18,17 @@ import java.util.Objects;
 
 public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketViewHolder> {
     public interface OnTicketClickListener {
-        void onTicketClick(Ticket ticket);
+        void onTicketClick(BookingTicketGroup booking);
     }
 
-    private final List<Ticket> ticketList = new ArrayList<>();
+    private final List<BookingTicketGroup> ticketList = new ArrayList<>();
     private final OnTicketClickListener listener;
 
     public TicketAdapter(OnTicketClickListener listener) {
         this.listener = Objects.requireNonNull(listener);
     }
 
-    public void setTickets(List<Ticket> tickets) {
+    public void setTickets(List<BookingTicketGroup> tickets) {
         this.ticketList.clear();
         if (tickets != null) {
             this.ticketList.addAll(tickets);
@@ -81,7 +82,8 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
             });
         }
 
-        void bind(Ticket ticket) {
+        void bind(BookingTicketGroup booking) {
+            Ticket ticket = booking != null ? booking.getRepresentative() : null;
             if (ticket == null) return;
 
             if (status != null) status.setText(ticket.getStatusDisplay());
@@ -92,10 +94,10 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
                 genreDuration.setText(!duration.isEmpty() ? duration : "Chi tiết vé");
             }
 
-            if (totalPrice != null) totalPrice.setText(ticket.getFormattedPrice());
+            if (totalPrice != null) totalPrice.setText(booking.getFormattedTotal());
             if (datetime != null) datetime.setText(ticket.getShowtimeFormattedDateTime());
             if (hall != null) hall.setText(ticket.getCinemaAndRoomName());
-            if (seats != null) seats.setText(ticket.getSeatName());
+            if (seats != null) seats.setText(booking.getSeatCountText());
 
             if (poster != null) {
                 Glide.with(itemView.getContext())
