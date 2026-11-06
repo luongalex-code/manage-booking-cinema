@@ -1,48 +1,54 @@
 package com.example.project_final_cinema.network;
 
-import com.example.project_final_cinema.data.dto.BookingHoldStatusDTO;
-import com.example.project_final_cinema.data.dto.HoldBookingRequestDTO;
-import com.example.project_final_cinema.data.dto.HoldBookingResponseDTO;
-import com.example.project_final_cinema.data.dto.ReleaseHoldResponseDTO;
-import com.example.project_final_cinema.data.dto.SeatAvailabilityDTO;
+import com.example.project_final_cinema.model.BookingHold;
+import com.example.project_final_cinema.model.BookingConfirmationResult;
+import com.example.project_final_cinema.model.Seat;
+import com.google.gson.annotations.SerializedName;
 import java.util.List;
-import java.util.Map;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
-import retrofit2.http.Header;
 import retrofit2.http.POST;
 import retrofit2.http.Query;
 
 public interface BookingApi {
-    @GET("seat_availability")
-    Call<List<SeatAvailabilityDTO>> getSeatAvailability(
-            @Header("Authorization") String authToken,
-            @Query("showtime_id") String showtimeIdFilter,
-            @Query("order") String order
-    );
-
-    @POST("rpc/get_my_active_hold_seats")
-    Call<List<String>> getMyActiveHoldSeats(
-            @Header("Authorization") String authToken,
-            @Body Map<String, String> body
-    );
+    @GET("seat_availability?select=showtime_id,seat_id,seat_code,row_label,seat_number,seat_category,display_state,hold_expires_at")
+    Call<List<Seat>> getSeatAvailability(@Query("showtime_id") String showtimeFilter,
+                                         @Query("order") String order);
 
     @POST("rpc/hold_seats_and_create_booking")
-    Call<HoldBookingResponseDTO> holdSeatsAndCreateBooking(
-            @Header("Authorization") String authToken,
-            @Body HoldBookingRequestDTO request
-    );
-
-    @GET("rpc/get_booking_hold_status")
-    Call<BookingHoldStatusDTO> getBookingHoldStatus(
-            @Header("Authorization") String authToken,
-            @Query("p_booking_id") String bookingId
-    );
+    Call<BookingHold> holdSeats(@Body HoldSeatsRequest request);
 
     @POST("rpc/release_seat_hold")
-    Call<ReleaseHoldResponseDTO> releaseSeatHold(
-            @Header("Authorization") String authToken,
-            @Body Map<String, String> body
-    );
+    Call<ReleaseHoldResponse> releaseHold(@Body ReleaseHoldRequest request);
+
+    @POST("rpc/confirm_booking_without_payment")
+    Call<BookingConfirmationResult> confirmBooking(@Body ConfirmBookingRequest request);
+
+    final class HoldSeatsRequest {
+        @SerializedName("p_showtime_id") final String showtimeId;
+        @SerializedName("p_seat_ids") final List<String> seatIds;
+        @SerializedName("p_client_request_id") final String clientRequestId;
+
+        public HoldSeatsRequest(String showtimeId, List<String> seatIds, String clientRequestId) {
+            this.showtimeId = showtimeId;
+            this.seatIds = seatIds;
+            this.clientRequestId = clientRequestId;
+        }
+    }
+
+    final class ReleaseHoldRequest {
+        @SerializedName("p_booking_id") final String bookingId;
+        public ReleaseHoldRequest(String bookingId) { this.bookingId = bookingId; }
+    }
+
+    final class ConfirmBookingRequest {
+        @SerializedName("p_booking_id") final String bookingId;
+        public ConfirmBookingRequest(String bookingId) { this.bookingId = bookingId; }
+    }
+
+    final class ReleaseHoldResponse {
+        @SerializedName("success") private Boolean success;
+        public boolean isSuccess() { return Boolean.TRUE.equals(success); }
+    }
 }
