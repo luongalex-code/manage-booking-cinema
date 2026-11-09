@@ -20,6 +20,10 @@ import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
 import com.example.project_final_cinema.ui.showtimes.ShowtimesActivity;
 import java.util.Locale;
+import android.net.Uri;
+import androidx.media3.common.MediaItem;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.ui.PlayerView;
 
 public class MovieDetailActivity extends AppCompatActivity {
     public static final String EXTRA_MOVIE_ID = "movie_id";
@@ -33,7 +37,8 @@ public class MovieDetailActivity extends AppCompatActivity {
     private TextView errorText;
     private Button retryButton;
 
-    private ImageView posterBanner;
+    private ImageView backdropBanner;
+    private ImageView detailPoster;
     private TextView tvToolbarTitle;
     private TextView tvDetailTitle;
     private TextView tvBadgeStatus;
@@ -47,6 +52,10 @@ public class MovieDetailActivity extends AppCompatActivity {
     private View showtimesTeaser;
     private Button btnViewShowtimes;
     private boolean leavingForLogin;
+    private PlayerView trailerPlayerView;
+    private View trailerSection;
+    private ExoPlayer exoPlayer;
+    private String currentTrailerUrl;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,6 +85,8 @@ public class MovieDetailActivity extends AppCompatActivity {
         viewModel.loadMovie(movieId);
     }
 
+
+
     private void initViews() {
         scrollDetail = findViewById(R.id.scroll_movie_detail);
         bottomActionBar = findViewById(R.id.fl_bottom_action_bar);
@@ -85,7 +96,8 @@ public class MovieDetailActivity extends AppCompatActivity {
         errorText = findViewById(R.id.tvDetailError);
         retryButton = findViewById(R.id.btnRetryDetail);
 
-        posterBanner = findViewById(R.id.iv_movie_poster_banner);
+        backdropBanner = findViewById(R.id.iv_movie_backdrop_banner);
+        detailPoster = findViewById(R.id.iv_movie_detail_poster);
         tvToolbarTitle = findViewById(R.id.tv_toolbar_movie_title);
         tvDetailTitle = findViewById(R.id.tv_detail_title);
         tvBadgeStatus = findViewById(R.id.tv_badge_status);
@@ -98,6 +110,8 @@ public class MovieDetailActivity extends AppCompatActivity {
         tvDetailSynopsis = findViewById(R.id.tv_detail_synopsis);
         showtimesTeaser = findViewById(R.id.ll_today_showtimes_teaser);
         btnViewShowtimes = findViewById(R.id.btn_view_showtimes);
+        trailerPlayerView = findViewById(R.id.player_view_trailer);
+        trailerSection = findViewById(R.id.layout_trailer_section);
     }
 
     private void setupListeners() {
@@ -197,13 +211,29 @@ public class MovieDetailActivity extends AppCompatActivity {
             showtimesTeaser.setVisibility(View.GONE);
         }
 
+        String backdropPath = movie.getBackdropPath();
+
+        if (backdropPath == null || backdropPath.trim().isEmpty()) {
+            backdropPath = movie.getPosterPath();
+        }
+
+        Glide.with(this)
+                .load(PosterUrlResolver.resolve(backdropPath))
+                .placeholder(R.drawable.movie_poster_placeholder)
+                .error(R.drawable.movie_poster_placeholder)
+                .fallback(R.drawable.movie_poster_placeholder)
+                .centerCrop()
+                .into(backdropBanner);
+
+// Hiển thị poster riêng
         Glide.with(this)
                 .load(PosterUrlResolver.resolve(movie.getPosterPath()))
                 .placeholder(R.drawable.movie_poster_placeholder)
                 .error(R.drawable.movie_poster_placeholder)
                 .fallback(R.drawable.movie_poster_placeholder)
                 .centerCrop()
-                .into(posterBanner);
+                .into(detailPoster);
+        initializeTrailer(movie.getTrailerUrl());
     }
 
     private void renderState() {
@@ -230,7 +260,20 @@ public class MovieDetailActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        requireLogin();
+
+        // Kiểm tra trạng thái đăng nhập
+        if (requireLogin()) {
+            return;
+        }
+
+        // Khởi tạo trailer nếu dữ liệu phim đã có
+        if (viewModel != null) {
+            Movie movie = viewModel.getMovie().getValue();
+
+            if (movie != null) {
+                initializeTrailer(movie.getTrailerUrl());
+            }
+        }
     }
 
     private boolean requireLogin() {
@@ -248,5 +291,55 @@ public class MovieDetailActivity extends AppCompatActivity {
         startActivity(new Intent(this, LoginActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         finish();
+    }
+    private void initializeTrailer(String trailerUrl) {
+
+        // Nếu phim không có trailer
+        if (trailerUrl == null || trailerUrl.trim().isEmpty()) {
+            releasePlayer();
+            trailerSection.setVisibility(View.GONE);
+            return;
+        }
+
+        trailerSection.setVisibility(View.VISIBLE);
+
+        // Tránh khởi tạo lại nếu URL không thay đổi
+        if (exoPlayer != null && trailerUrl.equals(currentTrailerUrl)) {
+            return;
+        }
+
+        releasePlayer();
+
+        currentTrailerUrl = trailerUrl.trim();
+
+        exoPlayer = new ExoPlayer.Builder(this).build();
+
+        trailerPlayerView.setPlayer(exoPlayer);
+
+        MediaItem mediaItem = MediaItem.fromUri(
+                Uri.parse(currentTrailerUrl)
+        );
+
+        exoPlayer.setMediaItem(mediaItem);
+        exoPlayer.prepare();
+
+        // Không tự động phát khi vừa mở màn hình
+        exoPlayer.setPlayWhenReady(false);
+    }
+
+    private void releasePlayer() {
+        if (exoPlayer != null) {
+            trailerPlayerView.setPlayer(null);
+            exoPlayer.release();
+            exoPlayer = null;
+        }
+
+        currentTrailerUrl = null;
+    }
+
+    @Override
+    protected void onStop() {
+        releasePlayer();
+        super.onStop();
     }
 }

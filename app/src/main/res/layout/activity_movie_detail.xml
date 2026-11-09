@@ -87,7 +87,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/detail_banner_height">
                 <ImageView
-                    android:id="@+id/iv_movie_poster_banner"
+                    android:id="@+id/iv_movie_backdrop_banner"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_poster_placeholder"
@@ -220,6 +220,58 @@
                     android:paddingVertical="6dp"
                     android:text="Tiếng Việt"
                     android:textColor="@color/text_primary" />
+            </LinearLayout>
+            <!-- Movie Poster -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_margin_horizontal"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/iv_movie_detail_poster"
+                    android:layout_width="100dp"
+                    android:layout_height="150dp"
+                    android:contentDescription="@string/cd_movie_poster"
+                    android:scaleType="centerCrop"
+                    android:background="@drawable/bg_poster_placeholder" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/spacing_md"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+            <!-- Trailer Section -->
+            <LinearLayout
+                android:id="@+id/layout_trailer_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_margin_horizontal"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_md">
+
+                <TextView
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Trailer phim" />
+
+                <androidx.media3.ui.PlayerView
+                    android:id="@+id/player_view_trailer"
+                    android:layout_width="match_parent"
+                    android:layout_height="210dp"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    app:show_buffering="when_playing"
+                    app:use_controller="true"
+                    app:resize_mode="fit" />
+
             </LinearLayout>
             <!-- Synopsis Card -->
             <LinearLayout

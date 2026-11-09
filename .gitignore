@@ -1,15 +1,33 @@
+
+# Gradle
+.gradle/
+**/build/
+
+# Android Studio
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.idea/
 local.properties
+
+# Android build
+.externalNativeBuild/
+.cxx/
+captures/
+
+# APK / AAB
+*.apk
+*.aab
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Signing files
+*.jks
+*.keystore
+
+# Environment files
+.env
+.env.*
