@@ -13,7 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.project_final_cinema.R;
+import com.example.project_final_cinema.repository.ProfileRepository;
 import com.example.project_final_cinema.session.SessionManager;
+import com.example.project_final_cinema.ui.admin.AdminDashboardActivity;
 import com.example.project_final_cinema.ui.home.HomeActivity;
 
 public class LoginActivity extends AppCompatActivity {
@@ -90,8 +92,13 @@ public class LoginActivity extends AppCompatActivity {
         if (navigating) return;
         navigating = true;
         password.setText("");
-        startActivity(new Intent(this, HomeActivity.class)
+        ProfileRepository.getInstance(this).fetchCurrentUserRole(result -> {
+            if (isFinishing() || isDestroyed()) return;
+            Class<?> destination = result.isSuccess() && "ADMIN".equalsIgnoreCase(result.getData())
+                    ? AdminDashboardActivity.class : HomeActivity.class;
+            startActivity(new Intent(this, destination)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
-        finish();
+            finish();
+        });
     }
 }

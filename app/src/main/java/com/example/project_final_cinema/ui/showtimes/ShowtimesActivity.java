@@ -24,8 +24,8 @@ import com.example.project_final_cinema.model.Showtime;
 import com.example.project_final_cinema.model.ShowtimeDate;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
-import com.example.project_final_cinema.ui.booking.SeatSelectionActivity;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
+import com.example.project_final_cinema.ui.seats.SeatSelectionActivity;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -133,17 +133,8 @@ public class ShowtimesActivity extends AppCompatActivity {
 
         if (btnContinueToSeats != null) {
             btnContinueToSeats.setEnabled(false);
-            btnContinueToSeats.setText("CHỌN GHẾ");
-            btnContinueToSeats.setOnClickListener(v -> {
-                Showtime selected = viewModel.getSelectedShowtime().getValue();
-                if (selected != null && selected.getId() != null) {
-                    Intent intent = new Intent(this, SeatSelectionActivity.class);
-                    intent.putExtra(SeatSelectionActivity.EXTRA_SHOWTIME_ID, selected.getId());
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(this, "Vui lòng chọn một suất chiếu khả dụng.", Toast.LENGTH_SHORT).show();
-                }
-            });
+            btnContinueToSeats.setText(R.string.btn_continue_seat_selection);
+            btnContinueToSeats.setOnClickListener(v -> openSeatSelection());
         }
     }
 
@@ -258,6 +249,38 @@ public class ShowtimesActivity extends AppCompatActivity {
         }
 
         tvSummarySelectedSlot.setText(timeStr + " • " + hallInfo);
+    }
+
+    private void openSeatSelection() {
+        Showtime showtime = viewModel.getSelectedShowtime().getValue();
+        Movie movie = viewModel.getMovie().getValue();
+        if (showtime == null || movie == null) {
+            Toast.makeText(this, "Vui lòng chọn một suất chiếu hợp lệ.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Long standardPrice = showtime.getPriceForCategory("STANDARD");
+        Long vipPrice = showtime.getPriceForCategory("VIP");
+        if (standardPrice == null && vipPrice == null) {
+            Toast.makeText(this, "Suất chiếu chưa được cấu hình giá vé.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (standardPrice == null) standardPrice = vipPrice;
+        if (vipPrice == null) vipPrice = standardPrice;
+        Intent intent = new Intent(this, SeatSelectionActivity.class);
+        intent.putExtra(SeatSelectionActivity.EXTRA_SHOWTIME_ID, showtime.getId());
+        intent.putExtra(SeatSelectionActivity.EXTRA_MOVIE_TITLE, movie.getTitle());
+        intent.putExtra(SeatSelectionActivity.EXTRA_MOVIE_AGE, movie.getAgeRating());
+        intent.putExtra(SeatSelectionActivity.EXTRA_MOVIE_GENRES, movie.getGenreDisplayText());
+        intent.putExtra(SeatSelectionActivity.EXTRA_MOVIE_POSTER, movie.getPosterPath());
+        intent.putExtra(SeatSelectionActivity.EXTRA_MOVIE_DURATION,
+                movie.getDurationMinutes() != null ? movie.getDurationMinutes() : 0);
+        intent.putExtra(SeatSelectionActivity.EXTRA_SHOW_DATE, showtime.getFormattedDate());
+        intent.putExtra(SeatSelectionActivity.EXTRA_SHOW_TIME, showtime.getFormattedStartTime());
+        intent.putExtra(SeatSelectionActivity.EXTRA_ROOM, showtime.getRoomName());
+        intent.putExtra(SeatSelectionActivity.EXTRA_CINEMA, showtime.getCinemaName());
+        intent.putExtra(SeatSelectionActivity.EXTRA_STANDARD_PRICE, standardPrice);
+        intent.putExtra(SeatSelectionActivity.EXTRA_VIP_PRICE, vipPrice);
+        startActivity(intent);
     }
 
     private void renderState() {

@@ -116,6 +116,7 @@
                         android:contentDescription="@string/cd_movie_poster"
                         android:scaleType="centerCrop" />
                     <TextView
+                        android:id="@+id/tv_confirm_movie_age"
                         style="@style/TextAppearance.CineApp.LabelSm"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
