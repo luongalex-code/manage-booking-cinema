@@ -1,12 +1,15 @@
 package com.example.project_final_cinema.repository;
 
 import com.example.project_final_cinema.data.ApiResult;
+import com.example.project_final_cinema.data.MovieOverrideProvider;
 import com.example.project_final_cinema.data.RepositoryCallback;
 import com.example.project_final_cinema.model.Movie;
 import com.example.project_final_cinema.network.ApiErrorHandler;
 import com.example.project_final_cinema.network.MovieApi;
+
 import java.util.List;
 import java.util.Objects;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -26,7 +29,7 @@ public final class MovieRepository {
     }
 
     public Call<List<Movie>> getPublishedMovies(int limit, int offset,
-            RepositoryCallback<List<Movie>> callback) {
+                                                RepositoryCallback<List<Movie>> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
         if (!validPage(limit, offset)) return invalidPage(callback);
         Call<List<Movie>> call = movieApi.getPublishedMovies(limit, offset, DEFAULT_ORDER);
@@ -61,7 +64,7 @@ public final class MovieRepository {
     }
 
     public Call<List<Movie>> searchMovies(String keyword, int limit, int offset,
-            RepositoryCallback<List<Movie>> callback) {
+                                          RepositoryCallback<List<Movie>> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
         if (!validPage(limit, offset)) return invalidPage(callback);
         if (keyword == null || keyword.trim().isEmpty() || keyword.trim().length() > 200) {
@@ -97,7 +100,13 @@ public final class MovieRepository {
                 } else if (response.body() == null || response.body().contains(null)) {
                     callback.onResult(ApiErrorHandler.invalidJson());
                 } else {
-                    callback.onResult(ApiResult.success(response.body()));
+                    List<Movie> movies = response.body();
+
+                    for (Movie movie : movies) {
+                        MovieOverrideProvider.apply(movie);
+                    }
+
+                    callback.onResult(ApiResult.success(movies));
                 }
             }
 
