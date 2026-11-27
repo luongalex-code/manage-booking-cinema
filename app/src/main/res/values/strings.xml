@@ -91,7 +91,7 @@
     <string name="label_ticket_quantity">Số lượng vé</string>
     <string name="label_unit_price">Đơn giá</string>
     <string name="total_amount_label">TỔNG TIỀN THANH TOÁN</string>
-    <string name="booking_guarantee_notice">Vé sẽ được lưu trực tiếp vào tài khoản của bạn sau khi xác nhận. Không phát sinh phụ phí ẩn.</string>
+    <string name="booking_guarantee_notice">Ghế đang được giữ trong thời gian hiển thị. Xác nhận để phát hành vé demo, không thực hiện thanh toán.</string>
     <string name="btn_confirm_booking">XÁC NHẬN ĐẶT VÉ</string>
     <string name="btn_back_to_seats">Quay lại chọn ghế</string>
     <string name="booking_success_title">Đặt vé thành công!</string>

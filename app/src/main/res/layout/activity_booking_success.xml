@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="64dp"
+        android:paddingBottom="@dimen/spacing_xl">
+
+        <ImageView
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:background="@drawable/bg_chip_selected"
+            android:contentDescription="@string/booking_success_title"
+            android:padding="22dp"
+            android:src="@drawable/ic_check_circle"
+            app:tint="@color/white" />
+
+        <TextView
+            style="@style/TextAppearance.CineApp.HeadlineLg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:text="@string/booking_success_title"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tv_success_booking_code"
+            style="@style/TextAppearance.CineApp.TitleMd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:textColor="@color/primary" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_lg">
+
+            <TextView
+                android:id="@+id/tv_success_movie"
+                style="@style/TextAppearance.CineApp.HeadlineSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/tv_success_showtime"
+                style="@style/TextAppearance.CineApp.BodyMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_success_seats"
+                style="@style/TextAppearance.CineApp.TitleMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:textColor="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/tv_success_total"
+                style="@style/TextAppearance.CineApp.HeadlineMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:textColor="@color/secondary_light" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_success_view_tickets"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_primary"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:background="@drawable/bg_button_primary"
+            android:text="@string/btn_view_ticket_detail"
+            android:textColor="@color/white"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_success_home"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_secondary"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:background="@drawable/bg_button_secondary"
+            android:text="@string/nav_home"
+            android:textColor="@color/text_secondary" />
+    </LinearLayout>
+</ScrollView>

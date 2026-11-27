@@ -4,36 +4,58 @@ import com.example.project_final_cinema.data.ApiResult;
 import com.example.project_final_cinema.data.MovieOverrideProvider;
 import com.example.project_final_cinema.data.RepositoryCallback;
 import com.example.project_final_cinema.model.Movie;
+import com.example.project_final_cinema.model.MovieCategory;
 import com.example.project_final_cinema.network.ApiErrorHandler;
 import com.example.project_final_cinema.network.MovieApi;
-
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
-
+import java.util.TimeZone;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public final class MovieRepository {
-    private static final String DEFAULT_ORDER = "release_date.desc.nullslast,id.asc";
+    private static final String NOW_SHOWING_ORDER = "release_date.desc.nullslast,id.asc";
+    private static final String UPCOMING_ORDER = "release_date.asc.nullslast,id.asc";
+    private static final String CINEMA_TIME_ZONE = "Asia/Ho_Chi_Minh";
     private static final int DEFAULT_LIMIT = 20;
     private static final int MAX_LIMIT = 100;
     private final MovieApi movieApi;
+    private final TimeProvider timeProvider;
 
     public MovieRepository(MovieApi movieApi) {
+        this(movieApi, System::currentTimeMillis);
+    }
+
+    MovieRepository(MovieApi movieApi, TimeProvider timeProvider) {
         this.movieApi = Objects.requireNonNull(movieApi, "MovieApi không được null.");
+        this.timeProvider = Objects.requireNonNull(timeProvider, "TimeProvider không được null.");
     }
 
-    public Call<List<Movie>> getPublishedMovies(RepositoryCallback<List<Movie>> callback) {
-        return getPublishedMovies(DEFAULT_LIMIT, 0, callback);
+    public Call<List<Movie>> getMoviesByCategory(MovieCategory category,
+            RepositoryCallback<List<Movie>> callback) {
+        return getMoviesByCategory(category, DEFAULT_LIMIT, 0, callback);
     }
 
-    public Call<List<Movie>> getPublishedMovies(int limit, int offset,
-                                                RepositoryCallback<List<Movie>> callback) {
+    public Call<List<Movie>> getMoviesByCategory(MovieCategory category, int limit, int offset,
+            RepositoryCallback<List<Movie>> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
+        if (category == null) return invalidCategory(callback);
         if (!validPage(limit, offset)) return invalidPage(callback);
-        Call<List<Movie>> call = movieApi.getPublishedMovies(limit, offset, DEFAULT_ORDER);
-        enqueueList(call, callback);
+        QueryClock clock = queryClock();
+        Call<List<Movie>> call;
+        if (category == MovieCategory.NOW_SHOWING) {
+            call = movieApi.getNowShowingMovies("lte." + clock.cinemaDate,
+                    "eq.SCHEDULED", "gt." + clock.utcInstant,
+                    limit, offset, NOW_SHOWING_ORDER);
+        } else {
+            call = movieApi.getUpcomingMovies("gt." + clock.cinemaDate,
+                    limit, offset, UPCOMING_ORDER);
+        }
+        enqueueCategorizedList(call, category, callback);
         return call;
     }
 
@@ -59,13 +81,16 @@ public final class MovieRepository {
         return call;
     }
 
-    public Call<List<Movie>> searchMovies(String keyword, RepositoryCallback<List<Movie>> callback) {
-        return searchMovies(keyword, DEFAULT_LIMIT, 0, callback);
+    public Call<List<Movie>> searchMoviesByCategory(MovieCategory category, String keyword,
+            RepositoryCallback<List<Movie>> callback) {
+        return searchMoviesByCategory(category, keyword, DEFAULT_LIMIT, 0, callback);
     }
 
-    public Call<List<Movie>> searchMovies(String keyword, int limit, int offset,
-                                          RepositoryCallback<List<Movie>> callback) {
+    public Call<List<Movie>> searchMoviesByCategory(MovieCategory category, String keyword,
+            int limit, int offset,
+            RepositoryCallback<List<Movie>> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
+        if (category == null) return invalidCategory(callback);
         if (!validPage(limit, offset)) return invalidPage(callback);
         if (keyword == null || keyword.trim().isEmpty() || keyword.trim().length() > 200) {
             callback.onResult(ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0,
@@ -73,10 +98,29 @@ public final class MovieRepository {
             return null;
         }
         // Retrofit encodes the query value; PostgREST handles the case-insensitive pattern.
-        Call<List<Movie>> call = movieApi.searchMovies("ilike.*" + keyword.trim() + "*",
-                limit, offset, DEFAULT_ORDER);
-        enqueueList(call, callback);
+        String titleFilter = "ilike.*" + keyword.trim() + "*";
+        QueryClock clock = queryClock();
+        Call<List<Movie>> call;
+        if (category == MovieCategory.NOW_SHOWING) {
+            call = movieApi.searchNowShowingMovies(titleFilter, "lte." + clock.cinemaDate,
+                    "eq.SCHEDULED", "gt." + clock.utcInstant,
+                    limit, offset, NOW_SHOWING_ORDER);
+        } else {
+            call = movieApi.searchUpcomingMovies(titleFilter, "gt." + clock.cinemaDate,
+                    limit, offset, UPCOMING_ORDER);
+        }
+        enqueueCategorizedList(call, category, callback);
         return call;
+    }
+
+    private QueryClock queryClock() {
+        Date now = new Date(timeProvider.currentTimeMillis());
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        dateFormat.setTimeZone(TimeZone.getTimeZone(CINEMA_TIME_ZONE));
+        SimpleDateFormat instantFormat = new SimpleDateFormat(
+                "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        instantFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return new QueryClock(dateFormat.format(now), instantFormat.format(now));
     }
 
     private boolean validPage(int limit, int offset) {
@@ -87,6 +131,22 @@ public final class MovieRepository {
         callback.onResult(ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0,
                 "Giới hạn phải từ 1 đến 100 và vị trí bắt đầu không được âm."));
         return null;
+    }
+
+    private Call<List<Movie>> invalidCategory(RepositoryCallback<List<Movie>> callback) {
+        callback.onResult(ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0,
+                "Danh mục phim không hợp lệ."));
+        return null;
+    }
+
+    private void enqueueCategorizedList(Call<List<Movie>> call, MovieCategory category,
+            RepositoryCallback<List<Movie>> callback) {
+        enqueueList(call, result -> {
+            if (result.isSuccess()) {
+                for (Movie movie : result.getData()) movie.setCatalogCategory(category);
+            }
+            callback.onResult(result);
+        });
     }
 
     private void enqueueList(Call<List<Movie>> call, RepositoryCallback<List<Movie>> callback) {
@@ -115,5 +175,19 @@ public final class MovieRepository {
                 if (!request.isCanceled()) callback.onResult(ApiErrorHandler.fromThrowable(error));
             }
         });
+    }
+
+    interface TimeProvider {
+        long currentTimeMillis();
+    }
+
+    private static final class QueryClock {
+        private final String cinemaDate;
+        private final String utcInstant;
+
+        private QueryClock(String cinemaDate, String utcInstant) {
+            this.cinemaDate = cinemaDate;
+            this.utcInstant = utcInstant;
+        }
     }
 }

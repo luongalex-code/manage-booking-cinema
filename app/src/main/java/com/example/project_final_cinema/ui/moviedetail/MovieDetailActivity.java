@@ -175,9 +175,9 @@ public class MovieDetailActivity extends AppCompatActivity {
             tvChipLanguage.setVisibility(View.GONE);
         }
 
-        String country = movie.getCountryCode();
-        if (country != null && !country.trim().isEmpty()) {
-            tvChipGenre.setText(country.trim().toUpperCase(Locale.ROOT));
+        String genres = movie.getGenreDisplayText();
+        if (!genres.isEmpty()) {
+            tvChipGenre.setText(genres);
             tvChipGenre.setVisibility(View.VISIBLE);
         } else {
             tvChipGenre.setVisibility(View.GONE);

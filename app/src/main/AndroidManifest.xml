@@ -26,19 +26,27 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.home.HomeActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminDashboardActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminManagementActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminEditorActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.moviedetail.MovieDetailActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.showtimes.ShowtimesActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.seats.SeatSelectionActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.booking.BookingConfirmationActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.booking.BookingSuccessActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.profile.ProfileActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.tickets.MyTicketsActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.tickets.TicketDetailActivity" android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".ui.booking.SeatSelectionActivity" android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".ui.booking.BookingConfirmationActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".MainActivity" android:exported="false" />
         

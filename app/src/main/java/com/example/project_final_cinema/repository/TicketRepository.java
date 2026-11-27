@@ -8,21 +8,24 @@ import com.example.project_final_cinema.network.ApiClient;
 import com.example.project_final_cinema.network.ApiErrorHandler;
 import com.example.project_final_cinema.network.TicketApi;
 import com.example.project_final_cinema.session.SessionManager;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.util.List;
 import java.util.Objects;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 /**
- * Repository quản lý dữ liệu vé xem phim của người dùng (Task T05 — My Tickets & Ticket Detail).
+ * Repository quản lý dữ liệu vé xem phim của người dùng.
  *
  * <p>Nguyên tắc bảo mật và phân quyền:
  * <ul>
- *   <li>T05 chỉ READ-ONLY: Không thực hiện INSERT/UPDATE trên bảng bookings, tickets, payments hay check-ins.</li>
+ *   <li>Đọc vé qua RLS và chỉ hủy vé thông qua RPC transaction phía server.</li>
  *   <li>RLS phía Supabase (chính sách {@code tickets_read_self}) là ranh giới phân quyền bảo mật duy nhất,
  *       kết hợp kiểm tra phiên đăng nhập hợp lệ (JWT) tại client trước khi gửi request.</li>
- *   <li>Không tạo dữ liệu vé giả, QR code giả hay trạng thái thanh toán giả.</li>
+ *   <li>Không thao tác thanh toán và không tạo QR code giả.</li>
  * </ul>
  */
 public final class TicketRepository {
@@ -201,5 +204,92 @@ public final class TicketRepository {
         });
 
         return call;
+    }
+
+    public Call<List<Ticket>> getTicketsByBooking(String bookingId,
+            RepositoryCallback<List<Ticket>> callback) {
+        Objects.requireNonNull(callback, "Callback không được null.");
+        if (bookingId == null || !bookingId.trim().matches(UUID_REGEX)) {
+            callback.onResult(ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0,
+                    "Mã đơn đặt vé không hợp lệ."));
+            return null;
+        }
+        Call<List<Ticket>> call = ticketApi.getTicketsByBooking("eq." + bookingId.trim());
+        call.enqueue(new Callback<List<Ticket>>() {
+            @Override public void onResponse(Call<List<Ticket>> request, Response<List<Ticket>> response) {
+                if (request.isCanceled()) return;
+                if (!response.isSuccessful()) {
+                    if (response.errorBody() != null) response.errorBody().close();
+                    callback.onResult(ApiErrorHandler.fromHttp(response.code()));
+                } else if (response.body() == null || response.body().contains(null)) {
+                    callback.onResult(ApiErrorHandler.invalidJson());
+                } else if (response.body().isEmpty()) {
+                    callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 404,
+                            "Không tìm thấy đơn vé hoặc bạn không có quyền xem."));
+                } else {
+                    callback.onResult(ApiResult.success(response.body()));
+                }
+            }
+
+            @Override public void onFailure(Call<List<Ticket>> request, Throwable error) {
+                if (!request.isCanceled()) callback.onResult(ApiErrorHandler.fromThrowable(error));
+            }
+        });
+        return call;
+    }
+
+    public Call<TicketApi.CancelBookingResponse> cancelConfirmedBooking(String bookingId,
+            RepositoryCallback<Integer> callback) {
+        Objects.requireNonNull(callback, "Callback không được null.");
+        String token = sessionManager.getAccessToken();
+        String userId = sessionManager.getUserId();
+        if (token == null || token.trim().isEmpty() || userId == null || !userId.matches(UUID_REGEX)) {
+            callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
+                    "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."));
+            return null;
+        }
+        if (bookingId == null || !bookingId.trim().matches(UUID_REGEX)) {
+            callback.onResult(ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0,
+                    "Mã đơn đặt vé không hợp lệ."));
+            return null;
+        }
+        Call<TicketApi.CancelBookingResponse> call = ticketApi.cancelConfirmedBooking(
+                new TicketApi.CancelBookingRequest(bookingId.trim()));
+        call.enqueue(new Callback<TicketApi.CancelBookingResponse>() {
+            @Override public void onResponse(Call<TicketApi.CancelBookingResponse> request,
+                    Response<TicketApi.CancelBookingResponse> response) {
+                if (request.isCanceled()) return;
+                if (!response.isSuccessful()) {
+                    callback.onResult(rpcError(response));
+                } else if (response.body() == null || !response.body().isSuccess()) {
+                    callback.onResult(ApiErrorHandler.invalidJson());
+                } else {
+                    callback.onResult(ApiResult.success(response.body().getReleasedSeatCount()));
+                }
+            }
+
+            @Override public void onFailure(Call<TicketApi.CancelBookingResponse> request, Throwable error) {
+                if (!request.isCanceled()) callback.onResult(ApiErrorHandler.fromThrowable(error));
+            }
+        });
+        return call;
+    }
+
+    private static <T> ApiResult<T> rpcError(Response<?> response) {
+        String message = null;
+        ResponseBody body = response.errorBody();
+        if (body != null) {
+            try {
+                JsonObject json = JsonParser.parseString(body.string()).getAsJsonObject();
+                if (json.has("hint") && !json.get("hint").isJsonNull()) message = json.get("hint").getAsString();
+                else if (json.has("message") && !json.get("message").isJsonNull()) message = json.get("message").getAsString();
+            } catch (Exception ignored) {
+                // Use generic HTTP message below.
+            } finally {
+                body.close();
+            }
+        }
+        if (message == null || message.trim().isEmpty()) return ApiErrorHandler.fromHttp(response.code());
+        return ApiResult.failure(ApiResult.ErrorType.HTTP, response.code(), message);
     }
 }

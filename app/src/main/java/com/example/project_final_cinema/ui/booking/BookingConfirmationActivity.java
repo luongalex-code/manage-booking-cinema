@@ -2,356 +2,158 @@ package com.example.project_final_cinema.ui.booking;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.CountDownTimer;
-import android.os.SystemClock;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.activity.EdgeToEdge;
-import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
 import com.example.project_final_cinema.R;
-import com.example.project_final_cinema.data.dto.BookingHoldStatusDTO;
-import com.example.project_final_cinema.data.dto.BookingSeatDTO;
-import com.example.project_final_cinema.model.Movie;
-import com.example.project_final_cinema.model.Showtime;
-import com.example.project_final_cinema.session.SessionManager;
-import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.example.project_final_cinema.ui.seats.SeatSelectionActivity;
 import java.text.NumberFormat;
-import java.util.List;
+import java.util.ArrayList;
 import java.util.Locale;
 
-public class BookingConfirmationActivity extends AppCompatActivity {
-    public static final String EXTRA_BOOKING_ID = "booking_id";
-    public static final String EXTRA_SHOWTIME_ID = "showtime_id";
+public final class BookingConfirmationActivity extends AppCompatActivity {
+    public static final String EXTRA_BOOKING_ID = "confirm_booking_id";
+    public static final String EXTRA_BOOKING_CODE = "confirm_booking_code";
+    public static final String EXTRA_TOTAL = "confirm_total";
+    public static final String EXTRA_HOLD_SECONDS = "confirm_hold_seconds";
+    public static final String EXTRA_SEAT_CODES = "confirm_seat_codes";
+    public static final String EXTRA_SEAT_CATEGORIES = "confirm_seat_categories";
+    public static final String EXTRA_SEAT_PRICES = "confirm_seat_prices";
 
+    private final NumberFormat money = NumberFormat.getInstance(new Locale("vi", "VN"));
     private BookingConfirmationViewModel viewModel;
+    private Button submitButton;
+    private boolean completing;
 
-    private TextView tvTimer;
-    private ImageView ivPoster;
-    private TextView tvRatingFormat;
-    private TextView tvMovieTitle;
-    private TextView tvMovieGenre;
-    private TextView tvMovieDuration;
-
-    private TextView tvConfirmDate;
-    private TextView tvConfirmTime;
-    private TextView tvConfirmHall;
-    private LinearLayout seatsContainer;
-    private TextView tvConfirmQuantity;
-    private TextView tvConfirmUnitPrice;
-    private TextView tvConfirmTotalAmount;
-
-    private Button btnSubmitBooking;
-    private Button btnReturnSeats;
-
-    private CountDownTimer countDownTimer;
-    private boolean leavingForLogin;
-    private boolean exitDialogShowing;
-    private boolean expiryDialogShown;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (requireLogin()) return;
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_booking_confirmation);
+        submitButton = findViewById(R.id.btn_submit_booking_confirm);
+        bindData();
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.bookingConfirmationRoot), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
-                    | WindowInsetsCompat.Type.ime());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
-        });
-
-        initViews();
-        setupListeners();
-
-        viewModel = new ViewModelProvider(this, new BookingConfirmationViewModel.Factory(getApplicationContext()))
+        viewModel = new ViewModelProvider(this, new BookingConfirmationViewModel.Factory(this))
                 .get(BookingConfirmationViewModel.class);
+        observe();
+        viewModel.start(getIntent().getStringExtra(EXTRA_BOOKING_ID),
+                getIntent().getIntExtra(EXTRA_HOLD_SECONDS, 600));
 
-        observeViewModel();
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override public void handleOnBackPressed() { requestLeave(); }
+        findViewById(R.id.btn_back_confirm).setOnClickListener(v -> cancelAndReturn());
+        findViewById(R.id.btn_return_seats).setOnClickListener(v -> cancelAndReturn());
+        submitButton.setOnClickListener(v -> completeReservation());
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { cancelAndReturn(); }
         });
-
-        String bookingId = getIntent().getStringExtra(EXTRA_BOOKING_ID);
-        String showtimeId = getIntent().getStringExtra(EXTRA_SHOWTIME_ID);
-        viewModel.init(bookingId, showtimeId);
     }
 
-    private void initViews() {
-        tvTimer = findViewById(R.id.tv_countdown_timer);
-        ivPoster = findViewById(R.id.iv_confirm_movie_poster);
-        tvRatingFormat = findViewById(R.id.tv_confirm_rating_format);
-        tvMovieTitle = findViewById(R.id.tv_confirm_movie_title);
-        tvMovieGenre = findViewById(R.id.tv_confirm_movie_genre);
-        tvMovieDuration = findViewById(R.id.tv_confirm_movie_duration);
+    private void bindData() {
+        String title = textExtra(SeatSelectionActivity.EXTRA_MOVIE_TITLE, "Phim chưa có tên");
+        String genres = textExtra(SeatSelectionActivity.EXTRA_MOVIE_GENRES, "Chưa phân loại");
+        String room = textExtra(SeatSelectionActivity.EXTRA_ROOM, "Phòng chiếu");
+        String cinema = textExtra(SeatSelectionActivity.EXTRA_CINEMA, "");
+        int duration = getIntent().getIntExtra(SeatSelectionActivity.EXTRA_MOVIE_DURATION, 0);
+        ((TextView) findViewById(R.id.tv_confirm_movie_title)).setText(title);
+        TextView ageView = findViewById(R.id.tv_confirm_movie_age);
+        String age = textExtra(SeatSelectionActivity.EXTRA_MOVIE_AGE, "");
+        ageView.setText(age);
+        ageView.setVisibility(age.isEmpty() ? View.GONE : View.VISIBLE);
+        ((TextView) findViewById(R.id.tv_confirm_movie_genre)).setText(genres);
+        ((TextView) findViewById(R.id.tv_confirm_movie_duration))
+                .setText(duration > 0 ? duration + " phút" : "Chưa rõ thời lượng");
+        ((TextView) findViewById(R.id.tv_confirm_rating_format))
+                .setText(textExtra(SeatSelectionActivity.EXTRA_MOVIE_AGE, "") + " • 2D");
+        ((TextView) findViewById(R.id.tv_confirm_date))
+                .setText(textExtra(SeatSelectionActivity.EXTRA_SHOW_DATE, ""));
+        ((TextView) findViewById(R.id.tv_confirm_time))
+                .setText(textExtra(SeatSelectionActivity.EXTRA_SHOW_TIME, ""));
+        ((TextView) findViewById(R.id.tv_confirm_hall))
+                .setText(cinema.isEmpty() ? room : room + " • " + cinema);
+        Glide.with(this)
+                .load(PosterUrlResolver.resolve(getIntent().getStringExtra(SeatSelectionActivity.EXTRA_MOVIE_POSTER)))
+                .placeholder(R.drawable.movie_poster_placeholder)
+                .error(R.drawable.movie_poster_placeholder)
+                .into((android.widget.ImageView) findViewById(R.id.iv_confirm_movie_poster));
 
-        tvConfirmDate = findViewById(R.id.tv_confirm_date);
-        tvConfirmTime = findViewById(R.id.tv_confirm_time);
-        tvConfirmHall = findViewById(R.id.tv_confirm_hall);
-        seatsContainer = findViewById(R.id.ll_confirm_seats_container);
-        tvConfirmQuantity = findViewById(R.id.tv_confirm_quantity);
-        tvConfirmUnitPrice = findViewById(R.id.tv_confirm_unit_price);
-        tvConfirmTotalAmount = findViewById(R.id.tv_confirm_total_amount);
-
-        btnSubmitBooking = findViewById(R.id.btn_submit_booking_confirm);
-        btnReturnSeats = findViewById(R.id.btn_return_seats);
-    }
-
-    private void setupListeners() {
-        findViewById(R.id.btn_back_confirm).setOnClickListener(v -> requestLeave());
-        btnReturnSeats.setText("HỦY GIỮ GHẾ");
-        btnReturnSeats.setOnClickListener(v -> confirmCancellation());
-        btnSubmitBooking.setText("TẢI LẠI TRẠNG THÁI");
-        btnSubmitBooking.setOnClickListener(v -> viewModel.retry());
-        renderState();
-    }
-
-    private void requestLeave() {
-        if (viewModel == null || viewModel.getHoldStatus().getValue() == null
-                || !"PENDING_PAYMENT".equals(viewModel.getHoldStatus().getValue().getStatus())) {
-            finish(); // Navigation never implies a release.
-            return;
+        ArrayList<String> codes = getIntent().getStringArrayListExtra(EXTRA_SEAT_CODES);
+        ArrayList<String> categories = getIntent().getStringArrayListExtra(EXTRA_SEAT_CATEGORIES);
+        long[] prices = getIntent().getLongArrayExtra(EXTRA_SEAT_PRICES);
+        if (codes == null) codes = new ArrayList<>();
+        LinearLayout seatsContainer = findViewById(R.id.ll_confirm_seats_container);
+        seatsContainer.removeAllViews();
+        for (int i = 0; i < codes.size(); i++) {
+            String category = categories != null && i < categories.size() ? categories.get(i) : "STANDARD";
+            long price = prices != null && i < prices.length ? prices[i] : 0L;
+            TextView row = new TextView(this);
+            row.setText(codes.get(i) + "  •  " + category + "  •  " + formatMoney(price));
+            row.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
+            row.setTextSize(14);
+            row.setPadding(0, dp(4), 0, dp(4));
+            seatsContainer.addView(row);
         }
-        if (exitDialogShowing) return;
-        exitDialogShowing = true;
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Rời thông tin đơn?")
-                .setMessage("Đơn vẫn được giữ theo thời hạn của máy chủ. Bạn có muốn hủy giữ ghế?")
-                .setPositiveButton("Giữ đơn và rời màn hình", (d, w) -> finish())
-                .setNegativeButton("Hủy giữ ghế", (d, w) -> viewModel.releaseHold())
-                .setNeutralButton("Ở lại", null)
-                .setOnDismissListener(d -> exitDialogShowing = false).show();
+        ((TextView) findViewById(R.id.tv_confirm_quantity)).setText(codes.size() + " vé");
+        long total = getIntent().getLongExtra(EXTRA_TOTAL, 0L);
+        ((TextView) findViewById(R.id.tv_confirm_total_amount)).setText(formatMoney(total));
+        ((TextView) findViewById(R.id.tv_confirm_unit_price)).setText(
+                prices != null && prices.length > 0 ? "Theo từng hạng ghế" : "Chưa có giá");
     }
 
-    private void confirmCancellation() {
-        new MaterialAlertDialogBuilder(this).setTitle("Hủy giữ ghế?")
-                .setMessage("Chỉ sau khi máy chủ xác nhận, yêu cầu hủy mới hoàn tất.")
-                .setPositiveButton("Hủy giữ ghế", (d, w) -> viewModel.releaseHold())
-                .setNegativeButton("Giữ đơn", null).show();
-    }
-
-    private void renderState() {
-        BookingHoldStatusDTO snapshot = viewModel == null ? null : viewModel.getHoldStatus().getValue();
-        boolean busy = viewModel != null && (Boolean.TRUE.equals(viewModel.getLoadingState().getValue())
-                || Boolean.TRUE.equals(viewModel.getReleasingState().getValue()));
-        boolean valid = snapshot != null;
-        findViewById(R.id.ll_booking_card).setVisibility(valid ? View.VISIBLE : View.GONE);
-        findViewById(R.id.ll_confirm_total_card).setVisibility(valid ? View.VISIBLE : View.GONE);
-        btnReturnSeats.setEnabled(valid && !busy && "PENDING_PAYMENT".equals(snapshot.getStatus()));
-        btnSubmitBooking.setEnabled(viewModel != null && !busy);
-        if (!valid) {
-            if (countDownTimer != null) countDownTimer.cancel();
-            tvTimer.setText(busy ? "Đang tải..." : "Chưa xác minh trạng thái");
-        }
-    }
-
-    private void observeViewModel() {
-        viewModel.getHoldStatus().observe(this, this::bindHoldStatus);
-        viewModel.getShowtime().observe(this, this::bindShowtimeDetails);
-
-        viewModel.getLoadingState().observe(this, ignored -> renderState());
-        viewModel.getReleasingState().observe(this, ignored -> renderState());
-
-        viewModel.getReleaseSuccess().observe(this, success -> {
-            if (Boolean.TRUE.equals(success)) {
-                Toast.makeText(this, "Đã giải phóng ghế giữ thành công.", Toast.LENGTH_SHORT).show();
+    private void observe() {
+        TextView countdown = findViewById(R.id.tv_countdown_timer);
+        viewModel.getSecondsRemaining().observe(this, seconds -> {
+            long value = seconds != null ? seconds : 0L;
+            countdown.setText(String.format(Locale.US, "%02d:%02d", value / 60L, value % 60L));
+        });
+        viewModel.getReleasing().observe(this, releasing -> {
+            boolean busy = Boolean.TRUE.equals(releasing);
+            submitButton.setEnabled(!busy);
+            findViewById(R.id.btn_return_seats).setEnabled(!busy);
+        });
+        viewModel.getConfirming().observe(this, confirming -> {
+            boolean busy = Boolean.TRUE.equals(confirming);
+            completing = busy;
+            submitButton.setEnabled(!busy);
+            submitButton.setText(busy ? "ĐANG XÁC NHẬN..." : getString(R.string.btn_confirm_booking));
+            findViewById(R.id.btn_return_seats).setEnabled(!busy);
+        });
+        viewModel.getConfirmationResult().observe(this, result -> {
+            if (result == null || !result.isSuccess()) return;
+            completing = true;
+            Intent intent = new Intent(this, BookingSuccessActivity.class);
+            intent.putExtras(getIntent());
+            intent.putExtra(BookingSuccessActivity.EXTRA_BOOKING_CODE, result.getBookingCode());
+            intent.putExtra(BookingSuccessActivity.EXTRA_TOTAL, result.getTotalVnd());
+            intent.putStringArrayListExtra(BookingSuccessActivity.EXTRA_TICKET_IDS,
+                    new ArrayList<>(result.getTicketIds()));
+            startActivity(intent);
+            finish();
+        });
+        viewModel.getReleased().observe(this, released -> {
+            if (Boolean.TRUE.equals(released)) finish();
+        });
+        viewModel.getExpired().observe(this, expired -> {
+            if (Boolean.TRUE.equals(expired) && !completing) {
+                Toast.makeText(this, "Thời gian giữ ghế đã hết. Vui lòng chọn lại.", Toast.LENGTH_LONG).show();
                 finish();
             }
         });
-
-        viewModel.getBookingExpired().observe(this, expired -> {
-            if (Boolean.TRUE.equals(expired)) {
-                showExpiredDialog();
-            }
-        });
-
-        viewModel.getErrorMessage().observe(this, msg -> {
-            if (msg != null && !msg.trim().isEmpty()) {
-                Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
-            }
-        });
-
-        viewModel.getAuthExpired().observe(this, expired -> {
-            if (Boolean.TRUE.equals(expired)) {
-                Toast.makeText(this, "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.", Toast.LENGTH_LONG).show();
-                openLogin();
-            }
+        viewModel.getError().observe(this, error -> {
+            if (error != null) Toast.makeText(this, error, Toast.LENGTH_LONG).show();
         });
     }
 
-    private void bindHoldStatus(BookingHoldStatusDTO status) {
-        renderState();
-        if (status == null) return;
-        ((TextView) findViewById(R.id.tv_confirm_toolbar_title)).setText("Trạng thái đơn: " + status.getStatus());
+    private void cancelAndReturn() { viewModel.releaseHold(); }
+    private void completeReservation() { viewModel.confirmBooking(); }
 
-        if (tvConfirmTotalAmount != null) {
-            tvConfirmTotalAmount.setText(status.getFormattedTotalPrice());
-        }
-
-        List<BookingSeatDTO> seats = status.getSeats();
-        int count = seats != null ? seats.size() : 0;
-        if (tvConfirmQuantity != null) {
-            tvConfirmQuantity.setText(count + " vé");
-        }
-
-        if (seatsContainer != null) {
-            seatsContainer.removeAllViews();
-            if (seats != null) {
-                for (int i = 0; i < seats.size(); i++) {
-                    BookingSeatDTO s = seats.get(i);
-                    TextView tvSeat = new TextView(this);
-                    tvSeat.setText(s.getSeatCode());
-                    tvSeat.setTextColor(ContextCompat.getColor(this, R.color.white));
-                    tvSeat.setTextSize(12);
-                    tvSeat.setTypeface(null, android.graphics.Typeface.BOLD);
-                    tvSeat.setBackgroundResource(R.drawable.bg_chip_selected);
-                    tvSeat.setPadding(20, 8, 20, 8);
-
-                    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                    if (i > 0) params.setMarginStart(12);
-                    tvSeat.setLayoutParams(params);
-                    seatsContainer.addView(tvSeat);
-                }
-            }
-        }
-
-        if (tvConfirmUnitPrice != null) {
-            StringBuilder prices = new StringBuilder();
-            for (BookingSeatDTO seat : seats) {
-                if (prices.length() > 0) prices.append("; ");
-                prices.append(seat.getSeatCode()).append(": ")
-                        .append(NumberFormat.getInstance(new Locale("vi", "VN")).format(seat.getUnitPriceVnd())).append(" đ");
-            }
-            tvConfirmUnitPrice.setText(prices.toString());
-        }
-        if ("PENDING_PAYMENT".equals(status.getStatus())) startCountdownTimer();
-        else {
-            if (countDownTimer != null) countDownTimer.cancel();
-            tvTimer.setText(status.getStatus());
-        }
+    private String textExtra(String key, String fallback) {
+        String value = getIntent().getStringExtra(key);
+        return value == null || value.trim().isEmpty() ? fallback : value.trim();
     }
-
-    private void bindShowtimeDetails(Showtime showtime) {
-        if (showtime == null) return;
-
-        Movie m = showtime.getMovie();
-        if (m != null) {
-            if (tvMovieTitle != null) tvMovieTitle.setText(m.getTitle());
-            if (tvMovieGenre != null && m.getCountryCode() != null) {
-                tvMovieGenre.setText(m.getCountryCode().toUpperCase(Locale.ROOT));
-            }
-            if (tvMovieDuration != null && m.getDurationMinutes() != null) {
-                tvMovieDuration.setText(m.getDurationMinutes() + " phút");
-            }
-            if (ivPoster != null) {
-                Glide.with(this)
-                        .load(PosterUrlResolver.resolve(m.getPosterPath()))
-                        .placeholder(R.drawable.movie_poster_placeholder)
-                        .error(R.drawable.movie_poster_placeholder)
-                        .fallback(R.drawable.movie_poster_placeholder)
-                        .centerCrop()
-                        .into(ivPoster);
-            }
-        }
-
-        if (tvConfirmDate != null) tvConfirmDate.setText(showtime.getFormattedDate());
-        if (tvConfirmTime != null) tvConfirmTime.setText(showtime.getFormattedStartTime());
-        if (tvConfirmHall != null) {
-            String room = showtime.getRoomName();
-            String cinema = showtime.getCinemaName();
-            if (!cinema.isEmpty() && !room.isEmpty()) {
-                tvConfirmHall.setText(room + " (" + cinema + ")");
-            } else if (!room.isEmpty()) {
-                tvConfirmHall.setText(room);
-            } else {
-                tvConfirmHall.setText("Phòng chiếu");
-            }
-        }
-
-        if (tvRatingFormat != null) tvRatingFormat.setVisibility(View.GONE);
-    }
-
-    private void startCountdownTimer() {
-        if (countDownTimer != null) countDownTimer.cancel();
-        long remaining = viewModel.getRemainingMillis();
-        if (remaining <= 0) {
-            tvTimer.setText("Hết thời gian hiển thị; tải lại trạng thái");
-            return; // A local timer is not proof of server expiry or inventory cleanup.
-        }
-        countDownTimer = new CountDownTimer(remaining, 1000L) {
-            @Override public void onTick(long ignored) {
-                long seconds = viewModel.getRemainingMillis() / 1000L;
-                tvTimer.setText(String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60));
-            }
-            @Override public void onFinish() {
-                tvTimer.setText("Đang xác minh lại...");
-                viewModel.retry();
-            }
-        }.start();
-    }
-
-    private void showExpiredDialog() {
-        if (isFinishing() || isDestroyed() || expiryDialogShown) return;
-        expiryDialogShown = true;
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Thời gian giữ ghế đã hết hạn")
-                .setMessage("Máy chủ xác nhận đơn đã hết hiệu lực. Sơ đồ ghế cần được tải lại; điều này không khẳng định ghế đã được dọn dẹp.")
-                .setCancelable(false)
-                .setPositiveButton("Đồng ý", (dialog, which) -> finish())
-                .show();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (requireLogin()) return;
-        if (viewModel != null) viewModel.loadData();
-    }
-
-    @Override
-    protected void onPause() {
-        if (countDownTimer != null) countDownTimer.cancel();
-        super.onPause();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        if (countDownTimer != null) {
-            countDownTimer.cancel();
-            countDownTimer = null;
-        }
-    }
-
-    private boolean requireLogin() {
-        SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (session.getAccessToken() == null) {
-            openLogin();
-            return true;
-        }
-        return false;
-    }
-
-    private void openLogin() {
-        if (leavingForLogin) return;
-        leavingForLogin = true;
-        startActivity(new Intent(this, LoginActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
-        finish();
-    }
+    private String formatMoney(long value) { return money.format(value) + " đ"; }
+    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
 }

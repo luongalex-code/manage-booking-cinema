@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.project_final_cinema.data.ApiResult;
 import com.example.project_final_cinema.model.Movie;
+import com.example.project_final_cinema.model.MovieCategory;
 import com.example.project_final_cinema.network.ApiClient;
 import com.example.project_final_cinema.network.MovieApi;
 import com.example.project_final_cinema.repository.MovieRepository;
@@ -23,6 +24,8 @@ public class HomeViewModel extends ViewModel {
     private final MutableLiveData<Boolean> loadingState = new MutableLiveData<>(false);
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
     private final MutableLiveData<Boolean> emptyState = new MutableLiveData<>(false);
+    private final MutableLiveData<MovieCategory> selectedCategory =
+            new MutableLiveData<>(MovieCategory.NOW_SHOWING);
     private Call<List<Movie>> activeRequest;
     private String searchQuery = "";
     private boolean hasLoaded;
@@ -38,6 +41,7 @@ public class HomeViewModel extends ViewModel {
     public LiveData<Boolean> getLoadingState() { return loadingState; }
     public LiveData<String> getErrorMessage() { return errorMessage; }
     public LiveData<Boolean> getEmptyState() { return emptyState; }
+    public LiveData<MovieCategory> getSelectedCategory() { return selectedCategory; }
     public String getSearchQuery() { return searchQuery; }
 
     public void loadMovies() {
@@ -46,6 +50,17 @@ public class HomeViewModel extends ViewModel {
 
     public void refreshMovies() {
         if (!cleared) requestMovies();
+    }
+
+    public void setCategory(MovieCategory category) {
+        if (cleared || category == null || category == selectedCategory.getValue()) return;
+        cancelRequest();
+        selectedCategory.setValue(category);
+        hasLoaded = false;
+        movies.setValue(Collections.emptyList());
+        errorMessage.setValue(null);
+        emptyState.setValue(false);
+        requestMovies();
     }
 
     // Cancel immediately while the Activity waits for the user to finish typing.
@@ -69,10 +84,14 @@ public class HomeViewModel extends ViewModel {
         errorMessage.setValue(null);
         emptyState.setValue(false);
         loadingState.setValue(true);
+        MovieCategory category = selectedCategory.getValue();
+        if (category == null) category = MovieCategory.NOW_SHOWING;
         if (searchQuery.isEmpty()) {
-            activeRequest = repository.getPublishedMovies(result -> receiveResult(version, result));
+            activeRequest = repository.getMoviesByCategory(category,
+                    result -> receiveResult(version, result));
         } else {
-            activeRequest = repository.searchMovies(searchQuery, result -> receiveResult(version, result));
+            activeRequest = repository.searchMoviesByCategory(category, searchQuery,
+                    result -> receiveResult(version, result));
         }
     }
 

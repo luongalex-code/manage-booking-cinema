@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.project_final_cinema.R;
 import com.example.project_final_cinema.model.Ticket;
+import com.example.project_final_cinema.model.BookingTicketGroup;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.home.HomeActivity;
@@ -43,6 +44,7 @@ public class MyTicketsActivity extends AppCompatActivity {
     private TicketAdapter ticketAdapter;
     private BottomNavigationView bottomNavigation;
     private boolean leavingForLogin = false;
+    private boolean firstResume = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -146,11 +148,12 @@ public class MyTicketsActivity extends AppCompatActivity {
     }
 
     private void bindTicketsList(List<Ticket> tickets) {
-        int count = tickets != null ? tickets.size() : 0;
+        List<BookingTicketGroup> bookings = BookingTicketGroup.group(tickets);
+        int count = bookings.size();
         if (tvTicketsCountBadge != null) {
-            tvTicketsCountBadge.setText(count + " vé");
+            tvTicketsCountBadge.setText(count + " đơn");
         }
-        ticketAdapter.setTickets(tickets);
+        ticketAdapter.setTickets(bookings);
     }
 
     private void updateFilterChips(MyTicketsViewModel.FilterType filter) {
@@ -172,10 +175,11 @@ public class MyTicketsActivity extends AppCompatActivity {
         }
     }
 
-    private void onTicketSelected(Ticket ticket) {
-        if (ticket == null || ticket.getId() == null || ticket.getId().trim().isEmpty()) return;
+    private void onTicketSelected(BookingTicketGroup booking) {
+        if (booking == null || booking.getBookingId() == null
+                || booking.getBookingId().startsWith("ticket:")) return;
         Intent intent = new Intent(this, TicketDetailActivity.class);
-        intent.putExtra(TicketDetailActivity.EXTRA_TICKET_ID, ticket.getId());
+        intent.putExtra(TicketDetailActivity.EXTRA_BOOKING_ID, booking.getBookingId());
         startActivity(intent);
     }
 
@@ -198,6 +202,16 @@ public class MyTicketsActivity extends AppCompatActivity {
 
         boolean showList = !loading && error == null && !empty;
         rvTicketsList.setVisibility(showList ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (firstResume) {
+            firstResume = false;
+        } else if (viewModel != null) {
+            viewModel.retry();
+        }
     }
 
     @Override

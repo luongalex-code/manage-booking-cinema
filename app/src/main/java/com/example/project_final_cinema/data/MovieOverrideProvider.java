@@ -18,7 +18,7 @@ public final class MovieOverrideProvider {
     private static final String TAG = "MovieOverrideProvider";
     private static final String FILE_NAME = "movie_media.json";
 
-    private static volatile JSONObject overrides = new JSONObject();
+    private static volatile JSONObject overrides = null;
     private static boolean initialized = false;
 
     private MovieOverrideProvider() {
@@ -61,6 +61,10 @@ public final class MovieOverrideProvider {
     public static Movie apply(Movie movie) {
 
         if (movie == null || movie.getId() == null) {
+            return movie;
+        }
+
+        if (!initialized || overrides == null) {
             return movie;
         }
 

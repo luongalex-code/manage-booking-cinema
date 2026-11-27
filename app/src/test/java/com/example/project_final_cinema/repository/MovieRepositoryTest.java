@@ -3,6 +3,7 @@ package com.example.project_final_cinema.repository;
 import com.example.project_final_cinema.data.ApiResult;
 import com.example.project_final_cinema.data.RepositoryCallback;
 import com.example.project_final_cinema.model.Movie;
+import com.example.project_final_cinema.model.MovieCategory;
 import com.example.project_final_cinema.network.ApiErrorHandler;
 import com.example.project_final_cinema.network.MovieApi;
 import java.io.IOException;
@@ -46,17 +47,20 @@ public class MovieRepositoryTest {
         MovieApi api = new Retrofit.Builder().baseUrl("https://test.invalid/rest/v1/")
                 .client(client).callbackExecutor(Runnable::run)
                 .addConverterFactory(GsonConverterFactory.create()).build().create(MovieApi.class);
-        repository = new MovieRepository(api);
+        repository = new MovieRepository(api, () -> 1793923200000L);
     }
 
     @Test
-    public void publishedMoviesMapsJsonAndUsesCorrectFilter() throws Exception {
+    public void nowShowingMapsJsonAndUsesScheduleAndDateFilters() throws Exception {
         json = "[{\"id\":\"" + MOVIE_ID + "\",\"title\":\"Mai\","
                 + "\"original_title\":\"Original\",\"duration_minutes\":131,"
                 + "\"release_date\":\"2026-10-21\",\"publication_status\":\"PUBLISHED\","
-                + "\"poster_path\":null,\"created_at\":\"2026-10-21T01:00:00Z\"}]";
+                + "\"poster_path\":null,\"created_at\":\"2026-10-21T01:00:00Z\","
+                + "\"movie_genres\":[{\"genres\":{\"id\":\"genre-1\","
+                + "\"name\":\"Chính kịch\",\"slug\":\"drama\"}},{\"genres\":{"
+                + "\"id\":\"genre-2\",\"name\":\"Lãng mạn\",\"slug\":\"romance\"}}]}]";
         AwaitResult<List<Movie>> callback = new AwaitResult<>();
-        repository.getPublishedMovies(10, 5, callback);
+        repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, 10, 5, callback);
         ApiResult<List<Movie>> result = callback.await();
         assertTrue(result.isSuccess());
         Movie movie = result.getData().get(0);
@@ -65,7 +69,13 @@ public class MovieRepositoryTest {
         assertEquals(Integer.valueOf(131), movie.getDurationMinutes());
         assertEquals("2026-10-21", movie.getReleaseDate());
         assertNull(movie.getPosterPath());
+        assertEquals("Chính kịch • Lãng mạn", movie.getGenreDisplayText());
+        assertEquals(MovieCategory.NOW_SHOWING, movie.getCatalogCategory());
         assertEquals("eq.PUBLISHED", capturedRequest.url().queryParameter("publication_status"));
+        assertEquals("lte.2026-11-06", capturedRequest.url().queryParameter("release_date"));
+        assertEquals("eq.SCHEDULED", capturedRequest.url().queryParameter("showtimes.status"));
+        assertEquals("gt.2026-11-06T00:00:00.000Z",
+                capturedRequest.url().queryParameter("showtimes.ends_at"));
         assertEquals("10", capturedRequest.url().queryParameter("limit"));
         assertEquals("5", capturedRequest.url().queryParameter("offset"));
         assertEquals("release_date.desc.nullslast,id.asc", capturedRequest.url().queryParameter("order"));
@@ -74,9 +84,23 @@ public class MovieRepositoryTest {
     @Test
     public void emptyListIsSuccess() throws Exception {
         AwaitResult<List<Movie>> callback = new AwaitResult<>();
-        repository.getPublishedMovies(callback);
+        repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, callback);
         assertTrue(callback.await().isSuccess());
         assertTrue(callback.result.getData().isEmpty());
+    }
+
+    @Test
+    public void upcomingUsesFutureReleaseDateAndAscendingOrder() throws Exception {
+        json = "[{\"id\":\"" + MOVIE_ID + "\",\"title\":\"Future\","
+                + "\"release_date\":\"2026-12-01\"}]";
+        AwaitResult<List<Movie>> callback = new AwaitResult<>();
+        repository.getMoviesByCategory(MovieCategory.UPCOMING, callback);
+        Movie movie = callback.await().getData().get(0);
+        assertEquals(MovieCategory.UPCOMING, movie.getCatalogCategory());
+        assertEquals("gt.2026-11-06", capturedRequest.url().queryParameter("release_date"));
+        assertEquals("release_date.asc.nullslast,id.asc",
+                capturedRequest.url().queryParameter("order"));
+        assertNull(capturedRequest.url().queryParameter("showtimes.status"));
     }
 
     @Test
@@ -97,12 +121,14 @@ public class MovieRepositoryTest {
     }
 
     @Test
-    public void searchEncodesKeywordAndRestrictsPublishedMovies() throws Exception {
+    public void searchEncodesKeywordAndRestrictsCategory() throws Exception {
         AwaitResult<List<Movie>> callback = new AwaitResult<>();
-        repository.searchMovies("  Mai & Me,(2026)  ", callback);
+        repository.searchMoviesByCategory(MovieCategory.UPCOMING,
+                "  Mai & Me,(2026)  ", callback);
         assertTrue(callback.await().isSuccess());
         assertEquals("ilike.*Mai & Me,(2026)*", capturedRequest.url().queryParameter("title"));
         assertEquals("eq.PUBLISHED", capturedRequest.url().queryParameter("publication_status"));
+        assertEquals("gt.2026-11-06", capturedRequest.url().queryParameter("release_date"));
     }
 
     @Test
@@ -111,7 +137,7 @@ public class MovieRepositoryTest {
             status = code;
             json = "{\"message\":\"DO_NOT_EXPOSE_SERVER_DETAILS\"}";
             AwaitResult<List<Movie>> callback = new AwaitResult<>();
-            repository.getPublishedMovies(callback);
+            repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, callback);
             ApiResult<List<Movie>> result = callback.await();
             assertFalse(result.isSuccess());
             assertEquals(ApiResult.ErrorType.HTTP, result.getErrorType());
@@ -124,7 +150,7 @@ public class MovieRepositoryTest {
     public void malformedJsonIsParseError() throws Exception {
         json = "{\"unexpected\":true}";
         AwaitResult<List<Movie>> callback = new AwaitResult<>();
-        repository.getPublishedMovies(callback);
+        repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, callback);
         assertEquals(ApiResult.ErrorType.PARSE, callback.await().getErrorType());
     }
 
@@ -132,7 +158,7 @@ public class MovieRepositoryTest {
     public void nullJsonIsParseError() throws Exception {
         json = "null";
         AwaitResult<List<Movie>> callback = new AwaitResult<>();
-        repository.getPublishedMovies(callback);
+        repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, callback);
         assertEquals(ApiResult.ErrorType.PARSE, callback.await().getErrorType());
     }
 
@@ -140,7 +166,7 @@ public class MovieRepositoryTest {
     public void timeoutIsReported() throws Exception {
         networkError = new SocketTimeoutException("sensitive diagnostic");
         AwaitResult<List<Movie>> callback = new AwaitResult<>();
-        repository.getPublishedMovies(callback);
+        repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, callback);
         assertEquals(ApiResult.ErrorType.TIMEOUT, callback.await().getErrorType());
         assertFalse(callback.result.getMessage().contains("sensitive"));
     }
@@ -149,7 +175,7 @@ public class MovieRepositoryTest {
     public void offlineIsReported() throws Exception {
         networkError = new UnknownHostException("private-host");
         AwaitResult<List<Movie>> callback = new AwaitResult<>();
-        repository.getPublishedMovies(callback);
+        repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, callback);
         assertEquals(ApiResult.ErrorType.NETWORK, callback.await().getErrorType());
     }
 
@@ -159,11 +185,14 @@ public class MovieRepositoryTest {
         assertNull(repository.getMovieById("invalid", detail));
         assertEquals(ApiResult.ErrorType.VALIDATION, detail.await().getErrorType());
         AwaitResult<List<Movie>> list = new AwaitResult<>();
-        assertNull(repository.getPublishedMovies(101, 0, list));
+        assertNull(repository.getMoviesByCategory(MovieCategory.NOW_SHOWING, 101, 0, list));
         assertEquals(ApiResult.ErrorType.VALIDATION, list.await().getErrorType());
         AwaitResult<List<Movie>> search = new AwaitResult<>();
-        assertNull(repository.searchMovies("  ", search));
+        assertNull(repository.searchMoviesByCategory(MovieCategory.UPCOMING, "  ", search));
         assertEquals(ApiResult.ErrorType.VALIDATION, search.await().getErrorType());
+        AwaitResult<List<Movie>> category = new AwaitResult<>();
+        assertNull(repository.getMoviesByCategory(null, category));
+        assertEquals(ApiResult.ErrorType.VALIDATION, category.await().getErrorType());
         assertNull(capturedRequest);
     }
 
