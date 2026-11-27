@@ -1,3 +1,4 @@
+
 package com.example.project_final_cinema.network;
 
 import com.example.project_final_cinema.model.Movie;
@@ -14,6 +15,21 @@ public interface MovieApi {
             + "movie_genres(genres(id,name,slug))";
 
     String NOW_SHOWING_COLUMNS = MOVIE_COLUMNS + ",showtimes!inner(id)";
+
+    // Lấy toàn bộ phim đã công bố.
+    @GET("movies?select=" + MOVIE_COLUMNS + "&publication_status=eq.PUBLISHED")
+    Call<List<Movie>> getAllPublishedMovies(
+            @Query("limit") int limit,
+            @Query("offset") int offset,
+            @Query("order") String order);
+
+    // Tìm kiếm toàn bộ phim đã công bố.
+    @GET("movies?select=" + MOVIE_COLUMNS + "&publication_status=eq.PUBLISHED")
+    Call<List<Movie>> searchAllPublishedMovies(
+            @Query("title") String titleFilter,
+            @Query("limit") int limit,
+            @Query("offset") int offset,
+            @Query("order") String order);
 
     @GET("movies?select=" + NOW_SHOWING_COLUMNS + "&publication_status=eq.PUBLISHED")
     Call<List<Movie>> getNowShowingMovies(
@@ -32,7 +48,8 @@ public interface MovieApi {
             @Query("order") String order);
 
     @GET("movies?select=" + MOVIE_COLUMNS + "&publication_status=eq.PUBLISHED&limit=1")
-    Call<List<Movie>> getMovieById(@Query("id") String idFilter);
+    Call<List<Movie>> getMovieById(
+            @Query("id") String idFilter);
 
     @GET("movies?select=" + NOW_SHOWING_COLUMNS + "&publication_status=eq.PUBLISHED")
     Call<List<Movie>> searchNowShowingMovies(
@@ -54,5 +71,7 @@ public interface MovieApi {
 
     // Retained for the existing MainActivity diagnostic; new screens use MovieRepository.
     @GET("movies")
-    Call<ResponseBody> testConnection(@Query("select") String columns, @Query("limit") int limit);
+    Call<ResponseBody> testConnection(
+            @Query("select") String columns,
+            @Query("limit") int limit);
 }

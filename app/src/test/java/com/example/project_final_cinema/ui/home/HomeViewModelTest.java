@@ -32,7 +32,7 @@ public class HomeViewModelTest {
     @Before
     public void setUp() {
         api = new FakeMovieApi();
-        viewModel = new HomeViewModel(new MovieRepository(api));
+        viewModel = new HomeViewModel(new MovieRepository(api, false));
     }
 
     @Test
@@ -183,48 +183,82 @@ public class HomeViewModelTest {
         return movie;
     }
 
+
     private static class FakeMovieApi implements MovieApi {
         final List<ControlledCall> calls = new ArrayList<>();
         String lastFilter;
         String lastEndpoint;
 
-        @Override public Call<List<Movie>> getNowShowingMovies(String releaseDate,
-                String showtimeStatus, String showtimeEnd, int limit, int offset, String order) {
+        @Override
+        public Call<List<Movie>> getAllPublishedMovies(
+                int limit, int offset, String order) {
+            lastFilter = null;
+            lastEndpoint = "ALL";
+            return newCall();
+        }
+
+        @Override
+        public Call<List<Movie>> searchAllPublishedMovies(
+                String filter, int limit, int offset, String order) {
+            lastFilter = filter;
+            lastEndpoint = "ALL_SEARCH";
+            return newCall();
+        }
+
+        @Override
+        public Call<List<Movie>> getNowShowingMovies(
+                String releaseDate, String showtimeStatus,
+                String showtimeEnd, int limit, int offset, String order) {
             lastFilter = null;
             lastEndpoint = "NOW";
             return newCall();
         }
-        @Override public Call<List<Movie>> getUpcomingMovies(String releaseDate,
-                int limit, int offset, String order) {
+
+        @Override
+        public Call<List<Movie>> getUpcomingMovies(
+                String releaseDate, int limit, int offset, String order) {
             lastFilter = null;
             lastEndpoint = "UPCOMING";
             return newCall();
         }
-        @Override public Call<List<Movie>> searchNowShowingMovies(String filter,
-                String releaseDate, String showtimeStatus, String showtimeEnd,
+
+        @Override
+        public Call<List<Movie>> searchNowShowingMovies(
+                String filter, String releaseDate,
+                String showtimeStatus, String showtimeEnd,
                 int limit, int offset, String order) {
             lastFilter = filter;
             lastEndpoint = "NOW_SEARCH";
             return newCall();
         }
-        @Override public Call<List<Movie>> searchUpcomingMovies(String filter,
-                String releaseDate, int limit, int offset, String order) {
+
+        @Override
+        public Call<List<Movie>> searchUpcomingMovies(
+                String filter, String releaseDate,
+                int limit, int offset, String order) {
             lastFilter = filter;
             lastEndpoint = "UPCOMING_SEARCH";
             return newCall();
         }
-        @Override public Call<List<Movie>> getMovieById(String filter) {
+
+        @Override
+        public Call<List<Movie>> getMovieById(String filter) {
             throw new UnsupportedOperationException();
         }
-        @Override public Call<ResponseBody> testConnection(String columns, int limit) {
+
+        @Override
+        public Call<ResponseBody> testConnection(
+                String columns, int limit) {
             throw new UnsupportedOperationException();
         }
+
         ControlledCall newCall() {
             ControlledCall call = new ControlledCall();
             calls.add(call);
             return call;
         }
     }
+
 
     private static class ControlledCall implements Call<List<Movie>> {
         Callback<List<Movie>> callback;

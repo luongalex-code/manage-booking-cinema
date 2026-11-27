@@ -47,7 +47,7 @@ public class MovieRepositoryTest {
         MovieApi api = new Retrofit.Builder().baseUrl("https://test.invalid/rest/v1/")
                 .client(client).callbackExecutor(Runnable::run)
                 .addConverterFactory(GsonConverterFactory.create()).build().create(MovieApi.class);
-        repository = new MovieRepository(api, () -> 1793923200000L);
+        repository = new MovieRepository(api, () -> 1793923200000L, false);
     }
 
     @Test
