@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.project_final_cinema.model.Movie;
+import com.example.project_final_cinema.data.ServerClock;
 import com.example.project_final_cinema.model.Showtime;
 import com.example.project_final_cinema.model.ShowtimeDate;
 import com.example.project_final_cinema.network.ApiClient;
@@ -84,7 +85,7 @@ public class ShowtimesViewModel extends ViewModel {
     }
 
     public void selectShowtime(Showtime showtime) {
-        long now = System.currentTimeMillis();
+        long now = ServerClock.now();
         if (showtime != null && showtime.isEligibleForSelection(now)) {
             List<Showtime> currentList = showtimesForDate.getValue();
             boolean inCurrentList = false;
@@ -108,7 +109,7 @@ public class ShowtimesViewModel extends ViewModel {
 
     public void revalidateSelection() {
         Showtime current = selectedShowtime.getValue();
-        if (current != null && !current.isEligibleForSelection(System.currentTimeMillis())) {
+        if (current != null && !current.isEligibleForSelection(ServerClock.now())) {
             selectedShowtime.setValue(null);
         } else if (current != null) {
             List<Showtime> currentList = showtimesForDate.getValue();
@@ -235,7 +236,7 @@ public class ShowtimesViewModel extends ViewModel {
         if (currentSelected == null) return;
 
         boolean stillValid = false;
-        long now = System.currentTimeMillis();
+        long now = ServerClock.now();
         for (Showtime st : newShowtimes) {
             if (st.getId() != null && st.getId().equalsIgnoreCase(currentSelected.getId())
                     && st.isEligibleForSelection(now)) {

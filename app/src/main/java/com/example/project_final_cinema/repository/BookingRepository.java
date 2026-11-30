@@ -11,6 +11,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 import okhttp3.ResponseBody;
@@ -134,7 +135,7 @@ public final class BookingRepository {
             callback.onResult(validation("Dữ liệu thanh toán không hợp lệ."));
             return null;
         }
-        String cleanProvider = provider != null ? provider.trim().toUpperCase() : "";
+        String cleanProvider = provider != null ? provider.trim().toUpperCase(Locale.ROOT) : "";
         if (!cleanProvider.equals("VNPAY") && !cleanProvider.equals("MOMO")
                 && !cleanProvider.equals("ZALOPAY")) {
             callback.onResult(validation("Vui lòng chọn phương thức thanh toán hợp lệ."));

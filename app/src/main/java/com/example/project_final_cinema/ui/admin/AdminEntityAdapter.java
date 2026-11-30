@@ -66,7 +66,7 @@ final class AdminEntityAdapter extends RecyclerView.Adapter<AdminEntityAdapter.H
     private static boolean isCancellable(String s){return "CONFIRMED".equals(s)||"PENDING_PAYMENT".equals(s)||"PAYMENT_REVIEW".equals(s);}
     static String s(JsonObject o,String k){JsonElement e=o.get(k);return e==null||e.isJsonNull()?"—":e.getAsString();}
     private static String raw(JsonObject o,String k){JsonElement e=o.get(k);return e==null||e.isJsonNull()?"":e.getAsString();}
-    static boolean matchesHierarchy(String entity,JsonObject item,String cinema,String room){String cinemaValue="seats".equals(entity)?raw(item,"cinema_name"):raw(item,"cinema_id");return(cinema==null||cinema.isEmpty()||cinema.equals(cinemaValue))&&(room==null||room.isEmpty()||room.equals(raw(item,"room_id")));}
+    static boolean matchesHierarchy(String entity,JsonObject item,String cinema,String room){String cinemaValue=raw(item,"cinema_id");return(cinema==null||cinema.isEmpty()||cinema.equals(cinemaValue))&&(room==null||room.isEmpty()||room.equals(raw(item,"room_id")));}
     static long n(JsonObject o,String k){try{JsonElement e=o.get(k);return e==null||e.isJsonNull()?0:e.getAsLong();}catch(Exception x){return 0;}}
     static boolean b(JsonObject o,String k){try{JsonElement e=o.get(k);return e!=null&&!e.isJsonNull()&&e.getAsBoolean();}catch(Exception x){return false;}}
     private static String duration(JsonObject o){long d=n(o,"duration_minutes");return d>0?d+" phút":"Chưa có thời lượng";}

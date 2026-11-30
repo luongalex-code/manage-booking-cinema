@@ -1,0 +1,4063 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.3.3" type="baseline" client="gradle" dependencies="false" name="AGP (9.3.3)" variant="all" version="9.3.3">
+
+    <issue
+        id="ManifestOrder"
+        message="`&lt;uses-permission>` tag appears after `&lt;application>` tag"
+        errorLine1="&lt;uses-permission android:name=&quot;android.permission.INTERNET&quot; />"
+        errorLine2=" ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="58"
+            column="2"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of com.android.application than 9.3.3 is available: 9.5.3"
+        errorLine1="agp = &quot;9.3.3&quot;"
+        errorLine2="      ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="2"
+            column="7"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-viewmodel than 2.10.0 is available: 2.11.1"
+        errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-viewmodel:2.10.0&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="82"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-livedata than 2.10.0 is available: 2.11.1"
+        errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-livedata:2.10.0&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="83"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="LockedOrientationActivity"
+        message="Expecting `android:screenOrientation=&quot;unspecified&quot;` or `&quot;fullSensor&quot;` for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices"
+        errorLine1="            android:screenOrientation=&quot;portrait&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="39"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.github.bumptech.glide:glide than 5.0.9 is available: 5.0.10"
+        errorLine1="    implementation(&quot;com.github.bumptech.glide:glide:5.0.9&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="85"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios."
+        errorLine1="            android:screenOrientation=&quot;portrait&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="39"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="83"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                        android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="176"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_calendar&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="199"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="222"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_movie&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="245"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_seat&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="267"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_ticket&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="308"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_info&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="332"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                        android:drawableStart=&quot;@drawable/ic_check_circle&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="115"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_movie&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="193"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="206"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                        android:drawableStart=&quot;@drawable/ic_movie&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="295"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                        android:drawableStart=&quot;@drawable/ic_lock&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="230"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                    android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_seat_selection.xml"
+            line="146"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                android:drawableStart=&quot;@drawable/ic_info&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_seat_selection.xml"
+            line="244"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                        android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="178"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                android:drawableStart=&quot;@drawable/ic_check_circle&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="295"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                android:drawableStart=&quot;@drawable/ic_check_circle&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="77"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                        android:drawableStart=&quot;@drawable/ic_movie&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="124"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                            android:drawableStart=&quot;@drawable/ic_calendar&quot;"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="257"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                            android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="288"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                android:drawableStart=&quot;@drawable/ic_clock&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_movie.xml"
+            line="64"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="            android:drawableStart=&quot;@drawable/ic_seat&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_showtime_slot.xml"
+            line="89"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`"
+        errorLine1="                android:drawableStart=&quot;@drawable/ic_check_circle&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="67"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;suất&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;available_showtimes_count&quot;>Hiện có %1$d suất chiếu khả dụng hôm nay&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="61"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged();"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="43"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged();"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/DateAdapter.java"
+            line="35"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged();"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/DateAdapter.java"
+            line="40"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="                        notifyDataSetChanged();"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/DateAdapter.java"
+            line="81"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged();"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimeSlotAdapter.java"
+            line="36"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged();"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimeSlotAdapter.java"
+            line="41"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="                        notifyDataSetChanged();"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimeSlotAdapter.java"
+            line="92"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged();"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/tickets/TicketAdapter.java"
+            line="36"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="                    &lt;LinearLayout"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="139"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="            &lt;LinearLayout"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="380"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="                    &lt;LinearLayout"
+        errorLine2="                     ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="102"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="            &lt;LinearLayout"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_register.xml"
+            line="302"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="    &lt;LinearLayout"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_showtime_slot.xml"
+            line="78"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="            &lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;12dp&quot; android:orientation=&quot;horizontal&quot;>"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="33"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="            &lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;10dp&quot; android:orientation=&quot;horizontal&quot;>"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="37"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="            &lt;LinearLayout"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="103"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="            &lt;LinearLayout"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="362"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="        &lt;LinearLayout"
+        errorLine2="         ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_seat_selection.xml"
+            line="265"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="            &lt;LinearLayout"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="84"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="                &lt;LinearLayout"
+        errorLine2="                 ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="239"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="    &lt;LinearLayout"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="17"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="DisableBaselineAlignment"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance"
+        errorLine1="    &lt;LinearLayout"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="129"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="            android:layout_weight=&quot;1&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_movie.xml"
+            line="93"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="                android:layout_weight=&quot;1&quot; />"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="98"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:id=&quot;@+id/adminEditorRoot&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot; android:background=&quot;@color/background&quot;>"
+        errorLine2="                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_editor.xml"
+            line="2"
+            column="270"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:id=&quot;@+id/adminManagementRoot&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot; android:background=&quot;@color/background&quot;>"
+        errorLine2="                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_management.xml"
+            line="3"
+            column="116"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_ticket_scanner.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_success.xml"
+            line="6"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_home.xml"
+            line="8"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_login.xml"
+            line="8"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_my_tickets.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_register.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_seat_selection.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.CineApp`)"
+        errorLine1="    android:background=&quot;@color/background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.bg_badge_gray` appears to be unused"
+        errorLine1="&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/bg_badge_gray.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.bg_badge_green` appears to be unused"
+        errorLine1="&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/bg_badge_green.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.bg_badge_red` appears to be unused"
+        errorLine1="&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/bg_badge_red.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.bg_bottom_navigation` appears to be unused"
+        errorLine1="&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/bg_bottom_navigation.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.bg_btn_pill_primary` appears to be unused"
+        errorLine1="&lt;ripple xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:color=&quot;#33FFFFFF&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/bg_btn_pill_primary.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.bg_btn_primary` appears to be unused"
+        errorLine1="&lt;ripple xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:color=&quot;#33FFFFFF&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/bg_btn_primary.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.bg_input_field` appears to be unused"
+        errorLine1="&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:shape=&quot;rectangle&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/bg_input_field.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.chip_text_selector` appears to be unused"
+        errorLine1="&lt;selector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/color/chip_text_selector.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.primary_container_alpha20` appears to be unused"
+        errorLine1="    &lt;color name=&quot;primary_container_alpha20&quot;>#33FF544C&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="8"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.on_primary_container` appears to be unused"
+        errorLine1="    &lt;color name=&quot;on_primary_container&quot;>#5C0005&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="10"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.secondary_container` appears to be unused"
+        errorLine1="    &lt;color name=&quot;secondary_container&quot;>#30A550&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="15"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.on_secondary_container` appears to be unused"
+        errorLine1="    &lt;color name=&quot;on_secondary_container&quot;>#003210&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="18"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.tag_t18` appears to be unused"
+        errorLine1="    &lt;color name=&quot;tag_t18&quot;>#E53935&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="21"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.on_background` appears to be unused"
+        errorLine1="    &lt;color name=&quot;on_background&quot;>#E1E1EF&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="24"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.surface_dim` appears to be unused"
+        errorLine1="    &lt;color name=&quot;surface_dim&quot;>#0C0E17&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="26"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.surface_bright` appears to be unused"
+        errorLine1="    &lt;color name=&quot;surface_bright&quot;>#373943&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="27"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.card_background` appears to be unused"
+        errorLine1="    &lt;color name=&quot;card_background&quot;>#1D1F29&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="33"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.card_background_elevated` appears to be unused"
+        errorLine1="    &lt;color name=&quot;card_background_elevated&quot;>#282933&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="34"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.bottom_nav_background` appears to be unused"
+        errorLine1="    &lt;color name=&quot;bottom_nav_background&quot;>#11131CE6&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="36"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.on_surface_variant` appears to be unused"
+        errorLine1="    &lt;color name=&quot;on_surface_variant&quot;>#B7BBC9&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="43"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.outline_variant` appears to be unused"
+        errorLine1="    &lt;color name=&quot;outline_variant&quot;>#5B403D&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="46"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.scrim` appears to be unused"
+        errorLine1="    &lt;color name=&quot;scrim&quot;>#99000000&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="48"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.error_container` appears to be unused"
+        errorLine1="    &lt;color name=&quot;error_container&quot;>#93000A&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="51"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.on_error` appears to be unused"
+        errorLine1="    &lt;color name=&quot;on_error&quot;>#FFFFFF&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="53"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.on_error_container` appears to be unused"
+        errorLine1="    &lt;color name=&quot;on_error_container&quot;>#FFDAD6&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="54"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.seat_booked_icon` appears to be unused"
+        errorLine1="    &lt;color name=&quot;seat_booked_icon&quot;>#646777&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="60"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.black` appears to be unused"
+        errorLine1="    &lt;color name=&quot;black&quot;>#000000&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="66"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.purple_200` appears to be unused"
+        errorLine1="    &lt;color name=&quot;purple_200&quot;>#FFBB86FC&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="67"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.purple_500` appears to be unused"
+        errorLine1="    &lt;color name=&quot;purple_500&quot;>#FF6200EE&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="68"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.purple_700` appears to be unused"
+        errorLine1="    &lt;color name=&quot;purple_700&quot;>#FF3700B3&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="69"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.teal_200` appears to be unused"
+        errorLine1="    &lt;color name=&quot;teal_200&quot;>#FF03DAC5&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="70"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.teal_700` appears to be unused"
+        errorLine1="    &lt;color name=&quot;teal_700&quot;>#FF018786&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="71"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.bg_background` appears to be unused"
+        errorLine1="    &lt;color name=&quot;bg_background&quot;>#11131C&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="72"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.bg_surface` appears to be unused"
+        errorLine1="    &lt;color name=&quot;bg_surface&quot;>#191B24&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="73"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.bg_surface_high` appears to be unused"
+        errorLine1="    &lt;color name=&quot;bg_surface_high&quot;>#282933&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="75"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.bg_surface_highest` appears to be unused"
+        errorLine1="    &lt;color name=&quot;bg_surface_highest&quot;>#32343E&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="76"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.bg_surface_lowest` appears to be unused"
+        errorLine1="    &lt;color name=&quot;bg_surface_lowest&quot;>#0C0E17&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="77"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.status_green` appears to be unused"
+        errorLine1="    &lt;color name=&quot;status_green&quot;>#30A550&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="78"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.status_green_bg` appears to be unused"
+        errorLine1="    &lt;color name=&quot;status_green_bg&quot;>#2030A550&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="79"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.status_red_bg` appears to be unused"
+        errorLine1="    &lt;color name=&quot;status_red_bg&quot;>#25FF544C&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="80"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.text_hint` appears to be unused"
+        errorLine1="    &lt;color name=&quot;text_hint&quot;>#5B403D&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="82"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.border_outline` appears to be unused"
+        errorLine1="    &lt;color name=&quot;border_outline&quot;>#5B403D&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="84"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.border_subtle` appears to be unused"
+        errorLine1="    &lt;color name=&quot;border_subtle&quot;>#282933&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="85"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.seat_available_stroke` appears to be unused"
+        errorLine1="    &lt;color name=&quot;seat_available_stroke&quot;>#32343E&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="86"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.seat_booked_stroke` appears to be unused"
+        errorLine1="    &lt;color name=&quot;seat_booked_stroke&quot;>#32343E&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="87"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.gold_star` appears to be unused"
+        errorLine1="    &lt;color name=&quot;gold_star&quot;>#FFC107&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="88"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.screen_margin_vertical` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;screen_margin_vertical&quot;>16dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="5"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.gutter_mobile` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;gutter_mobile&quot;>12dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="6"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.gutter_desktop` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;gutter_desktop&quot;>16dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="7"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.spacing_xxs` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;spacing_xxs&quot;>2dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="9"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.spacing_xxl` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;spacing_xxl&quot;>48dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="15"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.radius_xl` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;radius_xl&quot;>24dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="21"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.btn_height_sm` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;btn_height_sm&quot;>36dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="26"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.seat_size` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;seat_size&quot;>36dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="43"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.seat_spacing` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;seat_spacing&quot;>6dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="44"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.elevation_none` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;elevation_none&quot;>0dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="47"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.elevation_modal` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;elevation_modal&quot;>8dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="50"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.stroke_focus` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;stroke_focus&quot;>2dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="54"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.divider_height` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;divider_height&quot;>1dp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="55"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.text_headline_lg_mobile` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;text_headline_lg_mobile&quot;>26sp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="58"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.dimen.text_body_lg` appears to be unused"
+        errorLine1="    &lt;dimen name=&quot;text_body_lg&quot;>16sp&lt;/dimen>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/dimens.xml"
+            line="62"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_home_filled` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:height=&quot;24dp&quot; android:viewportWidth=&quot;24&quot; android:viewportHeight=&quot;24&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_home_filled.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_location` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:height=&quot;24dp&quot; android:viewportWidth=&quot;24&quot; android:viewportHeight=&quot;24&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_location.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_play` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:height=&quot;24dp&quot; android:viewportWidth=&quot;24&quot; android:viewportHeight=&quot;24&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_play.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_ticket_filled` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:height=&quot;24dp&quot; android:viewportWidth=&quot;24&quot; android:viewportHeight=&quot;24&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_ticket_filled.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_user_filled` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:width=&quot;24dp&quot; android:height=&quot;24dp&quot; android:viewportWidth=&quot;24&quot; android:viewportHeight=&quot;24&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_user_filled.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.movie_search_empty` appears to be unused"
+        errorLine1="    &lt;string name=&quot;movie_search_empty&quot;>Không tìm thấy phim phù hợp&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/movie_frontend_strings.xml"
+            line="5"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.movie_detail_pending` appears to be unused"
+        errorLine1="    &lt;string name=&quot;movie_detail_pending&quot;>Đã chọn %1$s. Màn hình chi tiết phim chưa được triển khai.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/movie_frontend_strings.xml"
+            line="17"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.showtimes_not_available` appears to be unused"
+        errorLine1="    &lt;string name=&quot;showtimes_not_available&quot;>Lịch chiếu chưa khả dụng&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/movie_frontend_strings.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_subtitle` appears to be unused"
+        errorLine1="    &lt;string name=&quot;app_subtitle&quot;>Đặt vé xem phim thông minh&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="5"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.title_login` appears to be unused"
+        errorLine1="    &lt;string name=&quot;title_login&quot;>Đăng nhập&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="15"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.hint_username` appears to be unused"
+        errorLine1="    &lt;string name=&quot;hint_username&quot;>Nhập tên đăng nhập hoặc mã số&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="21"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.badge_auth_mechanism` appears to be unused"
+        errorLine1="    &lt;string name=&quot;badge_auth_mechanism&quot;>Cơ chế xác thực đồ án&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="28"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.badge_auth_desc` appears to be unused"
+        errorLine1="    &lt;string name=&quot;badge_auth_desc&quot;>Hệ thống tự động phân quyền sau đăng nhập: Khách hàng (KH) hoặc Quản trị viên (Admin).&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="29"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.info_instant_account` appears to be unused"
+        errorLine1="    &lt;string name=&quot;info_instant_account&quot;>Không yêu cầu xác thực OTP/SMS rườm rà. Tạo ngay dùng liền!&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="42"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.badge_academic_project` appears to be unused"
+        errorLine1="    &lt;string name=&quot;badge_academic_project&quot;>Đồ án môn học • Công nghệ Phần mềm&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.available_showtimes_count` appears to be unused"
+        errorLine1="    &lt;string name=&quot;available_showtimes_count&quot;>Hiện có %1$d suất chiếu khả dụng hôm nay&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="61"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.remaining_seats_format` appears to be unused"
+        errorLine1="    &lt;string name=&quot;remaining_seats_format&quot;>Còn %1$d ghế&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="72"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.selected_seats_label` appears to be unused"
+        errorLine1="    &lt;string name=&quot;selected_seats_label&quot;>Ghế chọn:&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="79"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.ticket_unit_price` appears to be unused"
+        errorLine1="    &lt;string name=&quot;ticket_unit_price&quot;>Đơn giá: %1$s / vé&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="80"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.tickets_count_format` appears to be unused"
+        errorLine1="    &lt;string name=&quot;tickets_count_format&quot;>%1$d vé&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="105"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.ticket_status_completed` appears to be unused"
+        errorLine1="    &lt;string name=&quot;ticket_status_completed&quot;>Đã hoàn thành&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="111"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.seat_type_adjacent` appears to be unused"
+        errorLine1="    &lt;string name=&quot;seat_type_adjacent&quot;>Ghế tiêu chuẩn liền kề&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="121"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.ticket_cancellation_policy_label` appears to be unused"
+        errorLine1="    &lt;string name=&quot;ticket_cancellation_policy_label&quot;>Quy định hủy vé:&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="123"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.dialog_cancel_title` appears to be unused"
+        errorLine1="    &lt;string name=&quot;dialog_cancel_title&quot;>Xác nhận hủy vé&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="127"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.dialog_cancel_message` appears to be unused"
+        errorLine1="    &lt;string name=&quot;dialog_cancel_message&quot;>Bạn có chắc chắn muốn hủy vé đã đặt này không? Hành động này không thể hoàn tác.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="128"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.btn_no` appears to be unused"
+        errorLine1="    &lt;string name=&quot;btn_no&quot;>Không&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="129"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.btn_confirm_cancel` appears to be unused"
+        errorLine1="    &lt;string name=&quot;btn_confirm_cancel&quot;>Xác nhận hủy&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="130"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.dialog_logout_title` appears to be unused"
+        errorLine1="    &lt;string name=&quot;dialog_logout_title&quot;>Đăng xuất&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="142"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.dialog_logout_subtitle` appears to be unused"
+        errorLine1="    &lt;string name=&quot;dialog_logout_subtitle&quot;>Xác nhận thoát phiên làm việc&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="143"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.dialog_logout_message` appears to be unused"
+        errorLine1="    &lt;string name=&quot;dialog_logout_message&quot;>Bạn có muốn đăng xuất khỏi ứng dụng không?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="144"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.cd_screen_indicator` appears to be unused"
+        errorLine1="    &lt;string name=&quot;cd_screen_indicator&quot;>Màn hình chiếu&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="152"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.login_welcome` appears to be unused"
+        errorLine1="    &lt;string name=&quot;login_welcome&quot;>Chào mừng bạn trở lại! Đăng nhập để tiếp tục khám phá và đặt vé phim.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="154"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.login_validation_notice` appears to be unused"
+        errorLine1="    &lt;string name=&quot;login_validation_notice&quot;>Vui lòng nhập đầy đủ thông tin đăng nhập.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="155"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.badge_membership` appears to be unused"
+        errorLine1="    &lt;string name=&quot;badge_membership&quot;>CinePass Membership&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="156"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.register_heading` appears to be unused"
+        errorLine1="    &lt;string name=&quot;register_heading&quot;>Đăng ký tài khoản&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="157"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.register_subheading` appears to be unused"
+        errorLine1="    &lt;string name=&quot;register_subheading&quot;>Điền thông tin để tạo tài khoản đặt vé xem phim tiện lợi và tích lũy ưu đãi bắp nước.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="158"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.validation_title` appears to be unused"
+        errorLine1="    &lt;string name=&quot;validation_title&quot;>Thông báo xác thực&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="159"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.validation_pwd_match` appears to be unused"
+        errorLine1="    &lt;string name=&quot;validation_pwd_match&quot;>Mật khẩu xác nhận phải trùng khớp với mật khẩu đã nhập.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="160"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.register_quick_notice` appears to be unused"
+        errorLine1="    &lt;string name=&quot;register_quick_notice&quot;>Không yêu cầu xác thực OTP/SMS rườm rà. Tạo ngay dùng liền!&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="161"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.prompt_has_account` appears to be unused"
+        errorLine1="    &lt;string name=&quot;prompt_has_account&quot;>Đã có tài khoản?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="162"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.greeting_hello` appears to be unused"
+        errorLine1="    &lt;string name=&quot;greeting_hello&quot;>Xin chào,&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="163"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.badge_now_showing` appears to be unused"
+        errorLine1="    &lt;string name=&quot;badge_now_showing&quot;>Đang chiếu&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="166"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.format_2d_sub` appears to be unused"
+        errorLine1="    &lt;string name=&quot;format_2d_sub&quot;>2D Phụ Đề&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="167"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.badge_tet_movie` appears to be unused"
+        errorLine1="    &lt;string name=&quot;badge_tet_movie&quot;>PHIM TẾT&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="168"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.release_nationwide` appears to be unused"
+        errorLine1="    &lt;string name=&quot;release_nationwide&quot;>Khởi chiếu toàn quốc&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="169"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.showtimes_today` appears to be unused"
+        errorLine1="    &lt;string name=&quot;showtimes_today&quot;>Lịch chiếu hôm nay&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="170"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.showtimes_today_desc` appears to be unused"
+        errorLine1="    &lt;string name=&quot;showtimes_today_desc&quot;>Hiện có 4 suất chiếu khả dụng hôm nay&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="171"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.feature_dolby_atmos` appears to be unused"
+        errorLine1="    &lt;string name=&quot;feature_dolby_atmos&quot;>Dolby Atmos&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="172"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.feature_leather_seats` appears to be unused"
+        errorLine1="    &lt;string name=&quot;feature_leather_seats&quot;>Ghế Da Cao Cấp&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="173"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.feature_leather_desc` appears to be unused"
+        errorLine1="    &lt;string name=&quot;feature_leather_desc&quot;>Trải nghiệm êm ái&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="174"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.section_select_date` appears to be unused"
+        errorLine1="    &lt;string name=&quot;section_select_date&quot;>Chọn ngày chiếu&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="175"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.month_year_format` appears to be unused"
+        errorLine1="    &lt;string name=&quot;month_year_format&quot;>THÁNG 05/2025&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="176"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.section_showtimes_list` appears to be unused"
+        errorLine1="    &lt;string name=&quot;section_showtimes_list&quot;>Danh sách suất chiếu&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="177"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.selected_date_label` appears to be unused"
+        errorLine1="    &lt;string name=&quot;selected_date_label&quot;>Thứ Tư, 15/05&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="178"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.valid_showtime_notice` appears to be unused"
+        errorLine1="    &lt;string name=&quot;valid_showtime_notice&quot;>Suất chiếu hợp lệ&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="179"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.seat_instruction` appears to be unused"
+        errorLine1="    &lt;string name=&quot;seat_instruction&quot;>Chạm vào ghế trống để chọn hoặc bỏ chọn&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="180"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.unit_price_info` appears to be unused"
+        errorLine1="    &lt;string name=&quot;unit_price_info&quot;>Đơn giá: 90.000 đ / vé&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="181"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_total_payment` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_total_payment&quot;>Tổng thanh toán&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="182"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.step_3_verify` appears to be unused"
+        errorLine1="    &lt;string name=&quot;step_3_verify&quot;>Kiểm tra thông tin vé&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="183"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.timer_countdown` appears to be unused"
+        errorLine1="    &lt;string name=&quot;timer_countdown&quot;>04:59&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="184"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_show_date` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_show_date&quot;>Ngày chiếu&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="185"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_show_time` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_show_time&quot;>Giờ chiếu&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="186"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_seat_codes` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_seat_codes&quot;>Mã ghế đã chọn&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="187"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_total_checkout` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_total_checkout&quot;>TỔNG TIỀN THANH TOÁN&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="188"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.checkout_assurance` appears to be unused"
+        errorLine1="    &lt;string name=&quot;checkout_assurance&quot;>Vé sẽ được lưu trực tiếp vào tài khoản của bạn sau khi xác nhận. Không phát sinh phụ phí ẩn.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="189"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.header_my_tickets` appears to be unused"
+        errorLine1="    &lt;string name=&quot;header_my_tickets&quot;>Vé của tôi&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="190"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.ticket_count_format` appears to be unused"
+        errorLine1="    &lt;string name=&quot;ticket_count_format&quot;>%d vé&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="191"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.cancellation_policy_banner` appears to be unused"
+        errorLine1="    &lt;string name=&quot;cancellation_policy_banner&quot;>Có thể hủy vé trước giờ chiếu theo quy định của hệ thống rạp. Vui lòng kiểm tra kỹ chi tiết trước suất chiếu.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="192"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.status_booked_success` appears to be unused"
+        errorLine1="    &lt;string name=&quot;status_booked_success&quot;>Đã đặt thành công&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="193"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.status_completed` appears to be unused"
+        errorLine1="    &lt;string name=&quot;status_completed&quot;>Đã hoàn thành&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="194"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.ticket_status_title` appears to be unused"
+        errorLine1="    &lt;string name=&quot;ticket_status_title&quot;>Trạng thái vé&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="195"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.badge_status_booked` appears to be unused"
+        errorLine1="    &lt;string name=&quot;badge_status_booked&quot;>Đã đặt&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="196"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.ticket_standard_pass` appears to be unused"
+        errorLine1="    &lt;string name=&quot;ticket_standard_pass&quot;>Vé Rạp Tiêu Chuẩn&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="197"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.ticket_code_label` appears to be unused"
+        errorLine1="    &lt;string name=&quot;ticket_code_label&quot;>MÃ: #CNP-89214&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="198"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.cinema_hall_location_title` appears to be unused"
+        errorLine1="    &lt;string name=&quot;cinema_hall_location_title&quot;>CỤM RẠP &amp;amp; PHÒNG CHIẾU&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="199"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.cinema_hall_name` appears to be unused"
+        errorLine1="    &lt;string name=&quot;cinema_hall_name&quot;>CineApp - Phòng 01&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="200"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.cinema_hall_address` appears to be unused"
+        errorLine1="    &lt;string name=&quot;cinema_hall_address&quot;>Tầng 4, TTTM CinePlaza, Quận 1, TP. HCM&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="201"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.seat_position_title` appears to be unused"
+        errorLine1="    &lt;string name=&quot;seat_position_title&quot;>VỊ TRÍ GHẾ (2 VÉ)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="202"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.seat_position_sub` appears to be unused"
+        errorLine1="    &lt;string name=&quot;seat_position_sub&quot;>Ghế tiêu chuẩn liền kề&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="203"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.total_ticket_amount` appears to be unused"
+        errorLine1="    &lt;string name=&quot;total_ticket_amount&quot;>TỔNG TIỀN ĐẶT VÉ&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="204"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.refund_rules_title` appears to be unused"
+        errorLine1="    &lt;string name=&quot;refund_rules_title&quot;>Quy định hủy vé:&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="205"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.refund_rules_desc` appears to be unused"
+        errorLine1="    &lt;string name=&quot;refund_rules_desc&quot;>Vé có thể hủy trước giờ chiếu ít nhất 60 phút.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="206"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.cancel_ticket_sub` appears to be unused"
+        errorLine1="    &lt;string name=&quot;cancel_ticket_sub&quot;>Nhấn để xác nhận hủy phiên đặt chỗ này&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="207"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.title_profile` appears to be unused"
+        errorLine1="    &lt;string name=&quot;title_profile&quot;>Tài Khoản&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="208"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.vip_membership` appears to be unused"
+        errorLine1="    &lt;string name=&quot;vip_membership&quot;>Thành viên VIP&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="209"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.personal_info_section` appears to be unused"
+        errorLine1="    &lt;string name=&quot;personal_info_section&quot;>Thông tin cá nhân&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="210"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_edit` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_edit&quot;>Chỉnh sửa&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="211"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_fixed` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_fixed&quot;>Cố định&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="212"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.label_phone_number` appears to be unused"
+        errorLine1="    &lt;string name=&quot;label_phone_number&quot;>Số điện thoại&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="213"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_version` appears to be unused"
+        errorLine1="    &lt;string name=&quot;app_version&quot;>Phiên bản ứng dụng v2.4.0 (Build 184)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="214"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.nav_tickets` appears to be unused"
+        errorLine1="    &lt;string name=&quot;nav_tickets&quot;>Vé của tôi&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="216"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.nav_profile` appears to be unused"
+        errorLine1="    &lt;string name=&quot;nav_profile&quot;>Tài khoản&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="217"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.TextAppearance_CineApp_LabelLg` appears to be unused"
+        errorLine1="    &lt;style name=&quot;TextAppearance.CineApp.LabelLg&quot; parent=&quot;TextAppearance.MaterialComponents.Button&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="81"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.Widget_CineApp_Button_PillPrimary` appears to be unused"
+        errorLine1="    &lt;style name=&quot;Widget.CineApp.Button.PillPrimary&quot; parent=&quot;Widget.MaterialComponents.Button&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="100"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.Widget_CineApp_Button_Secondary` appears to be unused"
+        errorLine1="    &lt;style name=&quot;Widget.CineApp.Button.Secondary&quot; parent=&quot;Widget.MaterialComponents.Button.OutlinedButton&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="109"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.Widget_CineApp_Card` appears to be unused"
+        errorLine1="    &lt;style name=&quot;Widget.CineApp.Card&quot; parent=&quot;Widget.MaterialComponents.CardView&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="118"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.Theme_project_final_cinema` appears to be unused"
+        errorLine1="    &lt;style name=&quot;Theme.project_final_cinema&quot; parent=&quot;Theme.Material3.Dark.NoActionBar&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="6"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.Theme_Project_final_cinema` appears to be unused"
+        errorLine1="    &lt;style name=&quot;Theme.Project_final_cinema&quot; parent=&quot;Theme.project_final_cinema&quot; />"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="19"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.Widget_CineApp_TextInputLayout` appears to be unused"
+        errorLine1="    &lt;style name=&quot;Widget.CineApp.TextInputLayout&quot; parent=&quot;Widget.Material3.TextInputLayout.OutlinedBox&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="26"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.Base_Theme_Project_final_cinema` appears to be unused"
+        errorLine1="    &lt;style name=&quot;Base.Theme.Project_final_cinema&quot; parent=&quot;Theme.Material3.DayNight.NoActionBar&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="41"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="TypographyEllipsis"
+        message="Replace &quot;...&quot; with ellipsis character (…, &amp;#8230;) ?"
+        errorLine1="    &lt;string name=&quot;search_movie_hint&quot;>Tìm kiếm phim theo tên...&lt;/string>"
+        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="49"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="TextFields"
+        message="This text field does not specify an `inputType`"
+        errorLine1="        &lt;EditText android:id=&quot;@+id/et_admin_search&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_marginStart=&quot;10dp&quot; android:layout_weight=&quot;1&quot; android:background=&quot;@null&quot; android:hint=&quot;Tìm kiếm&quot; android:singleLine=&quot;true&quot; android:textColor=&quot;@color/text_primary&quot; android:textColorHint=&quot;@color/text_tertiary&quot; />"
+        errorLine2="         ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_management.xml"
+            line="13"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="                        android:textSize=&quot;9sp&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="130"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="                            android:textSize=&quot;9sp&quot; />"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_seat_selection.xml"
+            line="130"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="                        android:textSize=&quot;9sp&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="115"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `9sp`"
+        errorLine1="                android:textSize=&quot;9sp&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="49"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="        &lt;EditText android:id=&quot;@+id/et_admin_search&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_marginStart=&quot;10dp&quot; android:layout_weight=&quot;1&quot; android:background=&quot;@null&quot; android:hint=&quot;Tìm kiếm&quot; android:singleLine=&quot;true&quot; android:textColor=&quot;@color/text_primary&quot; android:textColorHint=&quot;@color/text_tertiary&quot; />"
+        errorLine2="         ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_management.xml"
+            line="13"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="                &lt;EditText"
+        errorLine2="                 ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_home.xml"
+            line="156"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="195"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="243"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="277"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="310"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="                &lt;EditText"
+        errorLine2="                 ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_register.xml"
+            line="192"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="Autofill"
+        message="Missing `autofillHints` attribute"
+        errorLine1="                &lt;EditText"
+        errorLine2="                 ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_register.xml"
+            line="237"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-viewmodel:2.10.0&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="82"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-livedata:2.10.0&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="83"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;androidx.recyclerview:recyclerview:1.4.0&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="84"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;com.github.bumptech.glide:glide:5.0.9&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="85"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="implementation(&quot;com.squareup.retrofit2:retrofit:3.0.0&quot;)"
+        errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="86"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="implementation(&quot;com.squareup.retrofit2:converter-gson:3.0.0&quot;)"
+        errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="87"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;androidx.media3:media3-exoplayer:1.11.1&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="88"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;androidx.media3:media3-ui:1.11.1&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="89"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;com.google.zxing:core:3.5.4&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="90"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    implementation(&quot;com.journeyapps:zxing-android-embedded:4.3.0&quot;)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="91"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseTomlInstead"
+        message="Use version catalog instead"
+        errorLine1="    testImplementation(&quot;androidx.arch.core:core-testing:2.2.0&quot;)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="93"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="LabelFor"
+        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="195"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="LabelFor"
+        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="243"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="LabelFor"
+        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="277"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="LabelFor"
+        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
+        errorLine1="                    &lt;EditText"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_profile.xml"
+            line="310"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                (hasValue(item, &quot;id&quot;) ? &quot;Cập nhật &quot; : &quot;Thêm &quot;) + entityLabel(entity));"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEditorActivity.java"
+            line="72"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;movies&quot;: title.setText(s(o,&quot;title&quot;)); subtitle.setText(duration(o)+&quot; • Khởi chiếu &quot;+s(o,&quot;release_date&quot;)); meta.setText(s(o,&quot;age_rating&quot;)+&quot; • &quot;+s(o,&quot;language_code&quot;)+&quot; • &quot;+s(o,&quot;country_code&quot;)); status.setText(s(o,&quot;publication_status&quot;)); action.setText(&quot;LƯU TRỮ&quot;); break;"
+        errorLine2="                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="56"
+            column="78"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;movies&quot;: title.setText(s(o,&quot;title&quot;)); subtitle.setText(duration(o)+&quot; • Khởi chiếu &quot;+s(o,&quot;release_date&quot;)); meta.setText(s(o,&quot;age_rating&quot;)+&quot; • &quot;+s(o,&quot;language_code&quot;)+&quot; • &quot;+s(o,&quot;country_code&quot;)); status.setText(s(o,&quot;publication_status&quot;)); action.setText(&quot;LƯU TRỮ&quot;); break;"
+        errorLine2="                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="56"
+            column="142"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;movies&quot;: title.setText(s(o,&quot;title&quot;)); subtitle.setText(duration(o)+&quot; • Khởi chiếu &quot;+s(o,&quot;release_date&quot;)); meta.setText(s(o,&quot;age_rating&quot;)+&quot; • &quot;+s(o,&quot;language_code&quot;)+&quot; • &quot;+s(o,&quot;country_code&quot;)); status.setText(s(o,&quot;publication_status&quot;)); action.setText(&quot;LƯU TRỮ&quot;); break;"
+        errorLine2="                                                                                         ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="56"
+            column="90"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;movies&quot;: title.setText(s(o,&quot;title&quot;)); subtitle.setText(duration(o)+&quot; • Khởi chiếu &quot;+s(o,&quot;release_date&quot;)); meta.setText(s(o,&quot;age_rating&quot;)+&quot; • &quot;+s(o,&quot;language_code&quot;)+&quot; • &quot;+s(o,&quot;country_code&quot;)); status.setText(s(o,&quot;publication_status&quot;)); action.setText(&quot;LƯU TRỮ&quot;); break;"
+        errorLine2="                                                                                                                                                                                                                                                                                ~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="56"
+            column="273"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;cinemas&quot;: title.setText(s(o,&quot;name&quot;)); subtitle.setText(s(o,&quot;address_line&quot;)+&quot; • &quot;+s(o,&quot;city&quot;)); meta.setText(s(o,&quot;time_zone&quot;)); status.setText(b(o,&quot;is_active&quot;)?&quot;Đang hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="57"
+            column="78"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;cinemas&quot;: title.setText(s(o,&quot;name&quot;)); subtitle.setText(s(o,&quot;address_line&quot;)+&quot; • &quot;+s(o,&quot;city&quot;)); meta.setText(s(o,&quot;time_zone&quot;)); status.setText(b(o,&quot;is_active&quot;)?&quot;Đang hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                                                                                                                                                                                ~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="57"
+            column="225"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;rooms&quot;: title.setText(s(o,&quot;name&quot;)); subtitle.setText(s(o,&quot;cinema_name&quot;)+&quot; • &quot;+s(o,&quot;screen_type&quot;)); meta.setText(n(o,&quot;seat_count&quot;)+&quot; ghế&quot;); status.setText(b(o,&quot;is_active&quot;)?&quot;Đang hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="58"
+            column="76"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;rooms&quot;: title.setText(s(o,&quot;name&quot;)); subtitle.setText(s(o,&quot;cinema_name&quot;)+&quot; • &quot;+s(o,&quot;screen_type&quot;)); meta.setText(n(o,&quot;seat_count&quot;)+&quot; ghế&quot;); status.setText(b(o,&quot;is_active&quot;)?&quot;Đang hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="58"
+            column="135"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;rooms&quot;: title.setText(s(o,&quot;name&quot;)); subtitle.setText(s(o,&quot;cinema_name&quot;)+&quot; • &quot;+s(o,&quot;screen_type&quot;)); meta.setText(n(o,&quot;seat_count&quot;)+&quot; ghế&quot;); status.setText(b(o,&quot;is_active&quot;)?&quot;Đang hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                                                                                                        ~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="58"
+            column="153"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;rooms&quot;: title.setText(s(o,&quot;name&quot;)); subtitle.setText(s(o,&quot;cinema_name&quot;)+&quot; • &quot;+s(o,&quot;screen_type&quot;)); meta.setText(n(o,&quot;seat_count&quot;)+&quot; ghế&quot;); status.setText(b(o,&quot;is_active&quot;)?&quot;Đang hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                                                                                                                                                                                            ~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="58"
+            column="237"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;seats&quot;: title.setText(&quot;Ghế &quot;+s(o,&quot;seat_code&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(s(o,&quot;seat_category&quot;)+(b(o,&quot;is_accessible&quot;)?&quot; • Hỗ trợ tiếp cận&quot;:&quot;&quot;)); status.setText(b(o,&quot;is_active&quot;)?&quot;Hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="59"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;seats&quot;: title.setText(&quot;Ghế &quot;+s(o,&quot;seat_code&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(s(o,&quot;seat_category&quot;)+(b(o,&quot;is_accessible&quot;)?&quot; • Hỗ trợ tiếp cận&quot;:&quot;&quot;)); status.setText(b(o,&quot;is_active&quot;)?&quot;Hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="59"
+            column="88"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;seats&quot;: title.setText(&quot;Ghế &quot;+s(o,&quot;seat_code&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(s(o,&quot;seat_category&quot;)+(b(o,&quot;is_accessible&quot;)?&quot; • Hỗ trợ tiếp cận&quot;:&quot;&quot;)); status.setText(b(o,&quot;is_active&quot;)?&quot;Hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="59"
+            column="145"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;seats&quot;: title.setText(&quot;Ghế &quot;+s(o,&quot;seat_code&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(s(o,&quot;seat_category&quot;)+(b(o,&quot;is_accessible&quot;)?&quot; • Hỗ trợ tiếp cận&quot;:&quot;&quot;)); status.setText(b(o,&quot;is_active&quot;)?&quot;Hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                            ~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="59"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;seats&quot;: title.setText(&quot;Ghế &quot;+s(o,&quot;seat_code&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(s(o,&quot;seat_category&quot;)+(b(o,&quot;is_accessible&quot;)?&quot; • Hỗ trợ tiếp cận&quot;:&quot;&quot;)); status.setText(b(o,&quot;is_active&quot;)?&quot;Hoạt động&quot;:&quot;Đã tắt&quot;); action.setText(&quot;VÔ HIỆU&quot;); break;"
+        errorLine2="                                                                                                                                                                                                                                                                                            ~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="59"
+            column="285"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;showtimes&quot;: title.setText(s(o,&quot;movie_title&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(formatDate(s(o,&quot;starts_at&quot;))+&quot; • Từ &quot;+money(n(o,&quot;standard_price&quot;))); status.setText(s(o,&quot;status&quot;)); action.setText(&quot;HỦY SUẤT&quot;); break;"
+        errorLine2="                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="60"
+            column="87"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                case &quot;showtimes&quot;: title.setText(s(o,&quot;movie_title&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(formatDate(s(o,&quot;starts_at&quot;))+&quot; • Từ &quot;+money(n(o,&quot;standard_price&quot;))); status.setText(s(o,&quot;status&quot;)); action.setText(&quot;HỦY SUẤT&quot;); break;"
+        errorLine2="                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="60"
+            column="144"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                case &quot;showtimes&quot;: title.setText(s(o,&quot;movie_title&quot;)); subtitle.setText(s(o,&quot;room_name&quot;)+&quot; • &quot;+s(o,&quot;cinema_name&quot;)); meta.setText(formatDate(s(o,&quot;starts_at&quot;))+&quot; • Từ &quot;+money(n(o,&quot;standard_price&quot;))); status.setText(s(o,&quot;status&quot;)); action.setText(&quot;HỦY SUẤT&quot;); break;"
+        errorLine2="                                                                                                                                                                                                                                                                  ~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="60"
+            column="259"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                default: title.setText(s(o,&quot;booking_code&quot;)); subtitle.setText(s(o,&quot;customer_name&quot;)+&quot; • &quot;+s(o,&quot;movie_title&quot;)); meta.setText(formatDate(s(o,&quot;starts_at&quot;))+&quot; • Ghế &quot;+s(o,&quot;seats&quot;)+&quot; • &quot;+money(n(o,&quot;total_vnd&quot;))); status.setText(s(o,&quot;status&quot;)); action.setText(&quot;HỦY ĐƠN&quot;); break;"
+        errorLine2="                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="61"
+            column="79"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                default: title.setText(s(o,&quot;booking_code&quot;)); subtitle.setText(s(o,&quot;customer_name&quot;)+&quot; • &quot;+s(o,&quot;movie_title&quot;)); meta.setText(formatDate(s(o,&quot;starts_at&quot;))+&quot; • Ghế &quot;+s(o,&quot;seats&quot;)+&quot; • &quot;+money(n(o,&quot;total_vnd&quot;))); status.setText(s(o,&quot;status&quot;)); action.setText(&quot;HỦY ĐƠN&quot;); break;"
+        errorLine2="                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="61"
+            column="140"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                default: title.setText(s(o,&quot;booking_code&quot;)); subtitle.setText(s(o,&quot;customer_name&quot;)+&quot; • &quot;+s(o,&quot;movie_title&quot;)); meta.setText(formatDate(s(o,&quot;starts_at&quot;))+&quot; • Ghế &quot;+s(o,&quot;seats&quot;)+&quot; • &quot;+money(n(o,&quot;total_vnd&quot;))); status.setText(s(o,&quot;status&quot;)); action.setText(&quot;HỦY ĐƠN&quot;); break;"
+        errorLine2="                                                                                                                                                                        ~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/admin/AdminEntityAdapter.java"
+            line="61"
+            column="169"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                .setText(textExtra(SeatSelectionActivity.EXTRA_MOVIE_AGE, &quot;&quot;) + &quot; • 2D&quot;);"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/booking/BookingConfirmationActivity.java"
+            line="87"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                .setText(textExtra(SeatSelectionActivity.EXTRA_MOVIE_AGE, &quot;&quot;) + &quot; • 2D&quot;);"
+        errorLine2="                                                                                ~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/booking/BookingConfirmationActivity.java"
+            line="87"
+            column="81"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="        ((TextView) findViewById(R.id.tv_confirm_quantity)).setText(codes.size() + &quot; vé&quot;);"
+        errorLine2="                                                                    ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/booking/BookingConfirmationActivity.java"
+            line="117"
+            column="69"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                textExtra(SeatSelectionActivity.EXTRA_SHOW_TIME) + &quot; • &quot;"
+        errorLine2="                ^">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/booking/BookingSuccessActivity.java"
+            line="34"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                NumberFormat.getInstance(new Locale(&quot;vi&quot;, &quot;VN&quot;)).format(total) + &quot; đ&quot;);"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/booking/BookingSuccessActivity.java"
+            line="40"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                provider + &quot; DEMO • &quot; + reference);"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/booking/BookingSuccessActivity.java"
+            line="44"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                provider + &quot; DEMO • &quot; + reference);"
+        errorLine2="                           ~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/booking/BookingSuccessActivity.java"
+            line="44"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="            tvTicketsCountBadge.setText(count + &quot; đơn&quot;);"
+        errorLine2="                                        ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/tickets/MyTicketsActivity.java"
+            line="154"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                .setText(time + &quot; • &quot; + date + &quot; • &quot; + room);"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/seats/SeatSelectionActivity.java"
+            line="104"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="            if (busy) continueButton.setText(&quot;ĐANG GIỮ GHẾ...&quot;);"
+        errorLine2="                                             ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/seats/SeatSelectionActivity.java"
+            line="129"
+            column="46"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                slotFormatDesc.setText(&quot;Giá từ: &quot; + priceStr);"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimeSlotAdapter.java"
+            line="126"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                slotFormatDesc.setText(&quot;Giá từ: &quot; + priceStr);"
+        errorLine2="                                       ~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimeSlotAdapter.java"
+            line="126"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                remainingSeats.setText(&quot;Suất khả dụng&quot;);"
+        errorLine2="                                       ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimeSlotAdapter.java"
+            line="132"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                remainingSeats.setText(&quot;Đã qua / Ngừng bán&quot;);"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimeSlotAdapter.java"
+            line="136"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                tvMonthYearHeader.setText(&quot;THÁNG &quot; + dateModel.getMonthYear());"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimesActivity.java"
+            line="152"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                tvMonthYearHeader.setText(&quot;THÁNG &quot; + dateModel.getMonthYear());"
+        errorLine2="                                          ~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimesActivity.java"
+            line="152"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="            tvSummarySelectedSlot.setText(&quot;Vui lòng chọn suất chiếu&quot;);"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimesActivity.java"
+            line="232"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="        tvSummarySelectedSlot.setText(timeStr + &quot; • &quot; + hallInfo);"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/showtimes/ShowtimesActivity.java"
+            line="252"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="            tvTotalPrice.setText(NumberFormat.getInstance(new Locale(&quot;vi&quot;, &quot;VN&quot;)).format(total) + &quot; đ&quot;);"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/tickets/TicketDetailActivity.java"
+            line="293"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="                &quot;Thao tác này sẽ hủy toàn bộ &quot; + count"
+        errorLine2="                ^">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/tickets/TicketDetailActivity.java"
+            line="357"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                &quot;Thao tác này sẽ hủy toàn bộ &quot; + count"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/tickets/TicketDetailActivity.java"
+            line="357"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                        + &quot; ghế, vô hiệu vé và trả ghế về sơ đồ. Nếu đơn đã thanh toán demo, &quot;"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/tickets/TicketDetailActivity.java"
+            line="358"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="                        + &quot;hệ thống sẽ hoàn toàn bộ số tiền. Hành động không thể hoàn tác.&quot;);"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/example/project_final_cinema/ui/tickets/TicketDetailActivity.java"
+            line="359"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Quản trị hệ thống&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Quản trị hệ thống&quot; />"
+        errorLine2="                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="20"
+            column="146"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;CineApp Admin&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.LabelSm&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;CineApp Admin&quot; android:textColor=&quot;@color/text_secondary&quot; />"
+        errorLine2="                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="21"
+            column="146"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tổng quan hôm nay&quot;, should use `@string` resource"
+        errorLine1="            &lt;TextView style=&quot;@style/TextAppearance.CineApp.HeadlineSm&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Tổng quan hôm nay&quot; />"
+        errorLine2="                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="32"
+            column="145"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Vận hành rạp&quot;, should use `@string` resource"
+        errorLine1="            &lt;TextView style=&quot;@style/TextAppearance.CineApp.HeadlineSm&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;24dp&quot; android:text=&quot;Vận hành rạp&quot; />"
+        errorLine2="                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="42"
+            column="177"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Soát vé bằng QR&quot;, should use `@string` resource"
+        errorLine1="                    &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Soát vé bằng QR&quot; />"
+        errorLine2="                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="46"
+            column="150"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Quét và xác nhận khách vào rạp&quot;, should use `@string` resource"
+        errorLine1="                    &lt;TextView style=&quot;@style/TextAppearance.CineApp.BodySm&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Quét và xác nhận khách vào rạp&quot; android:textColor=&quot;@color/text_secondary&quot; />"
+        errorLine2="                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="47"
+            column="149"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Quản lý phim&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;12dp&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Quản lý phim&quot; />"
+        errorLine2="                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="53"
+            column="197"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Cụm rạp&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;12dp&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Cụm rạp&quot; />"
+        errorLine2="                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="58"
+            column="197"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Phòng chiếu&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;12dp&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Phòng chiếu&quot; />"
+        errorLine2="                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="63"
+            column="197"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Danh sách ghế&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;12dp&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Danh sách ghế&quot; />"
+        errorLine2="                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="68"
+            column="197"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Lịch chiếu và giá vé&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;12dp&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Lịch chiếu và giá vé&quot; />"
+        errorLine2="                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="73"
+            column="197"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Booking toàn hệ thống&quot;, should use `@string` resource"
+        errorLine1="                &lt;TextView style=&quot;@style/TextAppearance.CineApp.TitleMd&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginStart=&quot;12dp&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Booking toàn hệ thống&quot; />"
+        errorLine2="                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_dashboard.xml"
+            line="78"
+            column="197"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;LƯU THAY ĐỔI&quot;, should use `@string` resource"
+        errorLine1="    &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btn_admin_editor_save&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;56dp&quot; android:layout_margin=&quot;16dp&quot; android:text=&quot;LƯU THAY ĐỔI&quot; android:textStyle=&quot;bold&quot; app:cornerRadius=&quot;12dp&quot; app:layout_constraintBottom_toBottomOf=&quot;parent&quot; app:layout_constraintStart_toStartOf=&quot;parent&quot; app:layout_constraintEnd_toEndOf=&quot;parent&quot; />"
+        errorLine2="                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_editor.xml"
+            line="12"
+            column="181"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tìm kiếm&quot;, should use `@string` resource"
+        errorLine1="        &lt;EditText android:id=&quot;@+id/et_admin_search&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;match_parent&quot; android:layout_marginStart=&quot;10dp&quot; android:layout_weight=&quot;1&quot; android:background=&quot;@null&quot; android:hint=&quot;Tìm kiếm&quot; android:singleLine=&quot;true&quot; android:textColor=&quot;@color/text_primary&quot; android:textColorHint=&quot;@color/text_tertiary&quot; />"
+        errorLine2="                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_management.xml"
+            line="13"
+            column="204"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Chưa có dữ liệu phù hợp&quot;, should use `@string` resource"
+        errorLine1="    &lt;TextView android:id=&quot;@+id/tv_admin_empty&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:gravity=&quot;center&quot; android:padding=&quot;32dp&quot; android:text=&quot;Chưa có dữ liệu phù hợp&quot; android:textColor=&quot;@color/text_secondary&quot; android:visibility=&quot;gone&quot; app:layout_constraintTop_toBottomOf=&quot;@id/admin_hierarchy_filters&quot; app:layout_constraintStart_toStartOf=&quot;parent&quot; app:layout_constraintEnd_toEndOf=&quot;parent&quot; />"
+        errorLine2="                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_management.xml"
+            line="44"
+            column="160"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;+  THÊM MỚI&quot;, should use `@string` resource"
+        errorLine1="    &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btn_admin_add&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;56dp&quot; android:layout_margin=&quot;20dp&quot; android:text=&quot;+  THÊM MỚI&quot; android:textStyle=&quot;bold&quot; app:cornerRadius=&quot;28dp&quot; app:layout_constraintBottom_toBottomOf=&quot;parent&quot; app:layout_constraintEnd_toEndOf=&quot;parent&quot; />"
+        errorLine2="                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_admin_management.xml"
+            line="45"
+            column="182"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;3&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;3&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_booking_confirmation.xml"
+            line="66"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;T18&quot;, should use `@string` resource"
+        errorLine1="                            android:text=&quot;T18&quot;"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="156"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Khởi chiếu toàn quốc&quot;, should use `@string` resource"
+        errorLine1="                            android:text=&quot;Khởi chiếu toàn quốc&quot;"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="165"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Mai&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;Mai&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="176"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tâm lý, Tình cảm&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;Tâm lý, Tình cảm&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="197"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;131 phút&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;131 phút&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="210"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tiếng Việt&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;Tiếng Việt&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="221"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Bộ phim xoay quanh cuộc đời của Mai, một người phụ nữ làm nghề massage trị liệu luôn khao khát hạnh phúc và tình yêu đích thực. Mối tình đầy trắc trở giữa Mai và Dương - chàng trai trẻ lãng tử đem đến nhiều bài học sâu sắc về cuộc sống, sự hy sinh và định kiến xã hội.&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;Bộ phim xoay quanh cuộc đời của Mai, một người phụ nữ làm nghề massage trị liệu luôn khao khát hạnh phúc và tình yêu đích thực. Mối tình đầy trắc trở giữa Mai và Dương - chàng trai trẻ lãng tử đem đến nhiều bài học sâu sắc về cuộc sống, sự hy sinh và định kiến xã hội.&quot; />"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="312"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Hiện có 4 suất chiếu khả dụng hôm nay&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;Hiện có 4 suất chiếu khả dụng hôm nay&quot; />"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_movie_detail.xml"
+            line="352"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;2 vé&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;2 vé&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_my_tickets.xml"
+            line="103"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;T18&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;T18&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="113"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;8.6&quot;, should use `@string` resource"
+        errorLine1="                            android:text=&quot;8.6&quot;"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="152"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Mai&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;Mai&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="163"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tâm lý, Tình cảm&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;Tâm lý, Tình cảm&quot; />"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="171"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;131 phút&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;131 phút&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="180"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;THÁNG 05/2025&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;THÁNG 05/2025&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="209"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Thứ Tư, 15/05&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;Thứ Tư, 15/05&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="247"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;09:30 • Phòng 01 (Cinema Hall 1)&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;09:30 • Phòng 01 (Cinema Hall 1)&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_showtimes.xml"
+            line="289"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;MÃ: #CNP-89214&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;MÃ: #CNP-89214&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="142"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Mai&quot;, should use `@string` resource"
+        errorLine1="                            android:text=&quot;Mai&quot;"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="162"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;131 phút • T18 (Dành cho khán giả từ 18 tuổi)&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;131 phút • T18 (Dành cho khán giả từ 18 tuổi)&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="183"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;CineApp - Phòng 01&quot;, should use `@string` resource"
+        errorLine1="                            android:text=&quot;CineApp - Phòng 01&quot;"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="227"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;180.000 đ&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;180.000 đ&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_ticket_detail.xml"
+            line="382"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;ĐÓNG&quot;, should use `@string` resource"
+        errorLine1="        &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn_admin_dialog_cancel&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;48dp&quot; android:layout_weight=&quot;1&quot; android:background=&quot;@drawable/bg_button_secondary&quot; android:text=&quot;ĐÓNG&quot; android:textColor=&quot;@color/text_primary&quot; android:textStyle=&quot;bold&quot; />"
+        errorLine2="                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_admin_confirm.xml"
+            line="7"
+            column="227"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;XÁC NHẬN&quot;, should use `@string` resource"
+        errorLine1="        &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn_admin_dialog_confirm&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;48dp&quot; android:layout_marginStart=&quot;10dp&quot; android:layout_weight=&quot;1&quot; android:background=&quot;@drawable/bg_button_danger&quot; android:text=&quot;XÁC NHẬN&quot; android:textColor=&quot;@color/error&quot; android:textStyle=&quot;bold&quot; />"
+        errorLine2="                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_admin_confirm.xml"
+            line="8"
+            column="259"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Hủy đơn vé?&quot;, should use `@string` resource"
+        errorLine1="        android:text=&quot;Hủy đơn vé?&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_cancel_booking.xml"
+            line="31"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;GIỮ VÉ&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;GIỮ VÉ&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_cancel_booking.xml"
+            line="56"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;XÁC NHẬN HỦY&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;XÁC NHẬN HỦY&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/dialog_cancel_booking.xml"
+            line="67"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;CHI TIẾT&quot;, should use `@string` resource"
+        errorLine1="        &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn_admin_item_edit&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;42dp&quot; android:background=&quot;@drawable/bg_button_secondary&quot; android:text=&quot;CHI TIẾT&quot; android:textColor=&quot;@color/text_primary&quot; />"
+        errorLine2="                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_admin_entity.xml"
+            line="11"
+            column="206"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;VÔ HIỆU&quot;, should use `@string` resource"
+        errorLine1="        &lt;androidx.appcompat.widget.AppCompatButton android:id=&quot;@+id/btn_admin_item_action&quot; android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;42dp&quot; android:layout_marginStart=&quot;8dp&quot; android:background=&quot;@drawable/bg_button_danger&quot; android:text=&quot;VÔ HIỆU&quot; android:textColor=&quot;@color/error&quot; />"
+        errorLine2="                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_admin_entity.xml"
+            line="12"
+            column="238"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;THỨ TƯ&quot;, should use `@string` resource"
+        errorLine1="        android:text=&quot;THỨ TƯ&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_date_card.xml"
+            line="20"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;15&quot;, should use `@string` resource"
+        errorLine1="        android:text=&quot;15&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_date_card.xml"
+            line="29"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;05/2025&quot;, should use `@string` resource"
+        errorLine1="        android:text=&quot;05/2025&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_date_card.xml"
+            line="37"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;09:30&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;09:30&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_showtime_slot.xml"
+            line="34"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;15/05/2025&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;15/05/2025&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_showtime_slot.xml"
+            line="42"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Phòng 01 (Cinema Hall 1)&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;Phòng 01 (Cinema Hall 1)&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_showtime_slot.xml"
+            line="65"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tiêu chuẩn 2D Lồng tiếng&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;Tiêu chuẩn 2D Lồng tiếng&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_showtime_slot.xml"
+            line="73"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Còn 32 ghế&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;Còn 32 ghế&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_showtime_slot.xml"
+            line="93"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Mai&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Mai&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="82"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tâm lý, Tình cảm • 131 phút&quot;, should use `@string` resource"
+        errorLine1="                android:text=&quot;Tâm lý, Tình cảm • 131 phút&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="92"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Tổng tiền: &quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;Tổng tiền: &quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="108"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;180.000 đ&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;180.000 đ&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="115"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;09:30 - 15/05/2025&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;09:30 - 15/05/2025&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="156"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;•&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;•&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="164"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Phòng 01&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;Phòng 01&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="171"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;Ghế: &quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;Ghế: &quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="192"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;A4, A5 (2 vé)&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;A4, A5 (2 vé)&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_ticket_card.xml"
+            line="199"
+            column="21"/>
+    </issue>
+
+</issues>

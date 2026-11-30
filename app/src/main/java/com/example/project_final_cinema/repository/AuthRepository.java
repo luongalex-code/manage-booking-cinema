@@ -13,6 +13,7 @@ import com.example.project_final_cinema.network.AuthApi;
 import com.example.project_final_cinema.session.SessionManager;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import retrofit2.Response;
@@ -195,7 +196,7 @@ public final class AuthRepository {
                     code = body.get("error").getAsString();
                 }
                 if ("invalid_grant".equals(code) && body.has("error_description")) {
-                    String desc = body.get("error_description").getAsString().toLowerCase();
+                    String desc = body.get("error_description").getAsString().toLowerCase(Locale.ROOT);
                     if (desc.contains("email not confirmed")) {
                         code = "email_not_confirmed";
                     }

@@ -2,6 +2,7 @@ package com.example.project_final_cinema.repository;
 
 import com.example.project_final_cinema.data.ApiResult;
 import com.example.project_final_cinema.data.RepositoryCallback;
+import com.example.project_final_cinema.data.ServerClock;
 import com.example.project_final_cinema.model.Showtime;
 import com.example.project_final_cinema.model.ShowtimeDate;
 import com.example.project_final_cinema.network.ApiErrorHandler;
@@ -368,6 +369,7 @@ public final class ShowtimeRepository {
             @Override
             public void onResponse(Call<List<T>> request, Response<List<T>> response) {
                 if (request.isCanceled()) return;
+                ServerClock.update(response.headers().get("Date"));
                 if (!response.isSuccessful()) {
                     if (response.errorBody() != null) response.errorBody().close();
                     callback.onResult(ApiErrorHandler.fromHttp(response.code()));
@@ -397,6 +399,7 @@ public final class ShowtimeRepository {
             @Override
             public void onResponse(Call<List<Showtime>> request, Response<List<Showtime>> response) {
                 if (request.isCanceled()) return;
+                ServerClock.update(response.headers().get("Date"));
                 if (!response.isSuccessful()) {
                     if (response.errorBody() != null) response.errorBody().close();
                     callback.onResult(ApiErrorHandler.fromHttp(response.code()));

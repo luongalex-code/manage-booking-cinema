@@ -1,6 +1,7 @@
 package com.example.project_final_cinema.model;
 
 import com.google.gson.annotations.SerializedName;
+import java.util.Locale;
 
 /**
  * Model ánh xạ bảng {@code public.profiles} trong Supabase.
@@ -127,7 +128,7 @@ public class Profile {
      * Nhãn hiển thị vai trò người dùng (phục vụ badge VIP / Thành viên).
      */
     public String getRoleBadge() {
-        String r = getRole().toUpperCase();
+        String r = getRole().toUpperCase(Locale.ROOT);
         switch (r) {
             case "ADMIN": return "Quản trị viên";
             case "STAFF": return "Nhân viên";

@@ -16,6 +16,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 import java.util.UUID;
+import java.nio.charset.StandardCharsets;
 import retrofit2.Call;
 
 public final class BookingConfirmationViewModel extends ViewModel {
@@ -32,7 +33,6 @@ public final class BookingConfirmationViewModel extends ViewModel {
     private Call<?> releaseCall;
     private Call<?> confirmCall;
     private String bookingId;
-    private final String paymentRequestId = UUID.randomUUID().toString();
 
     BookingConfirmationViewModel(BookingRepository repository) { this.repository = repository; }
 
@@ -130,7 +130,7 @@ public final class BookingConfirmationViewModel extends ViewModel {
                 || confirmationResult.getValue() != null) return;
         confirming.setValue(true);
         error.setValue(null);
-        confirmCall = repository.confirmDemoPayment(bookingId, provider, paymentRequestId, result -> {
+        confirmCall = repository.confirmDemoPayment(bookingId, provider, paymentRequestId(bookingId), result -> {
             confirming.setValue(false);
             if (result.isSuccess()) {
                 if (timer != null) timer.cancel();
@@ -139,6 +139,11 @@ public final class BookingConfirmationViewModel extends ViewModel {
                 error.setValue(result.getMessage());
             }
         });
+    }
+
+    static String paymentRequestId(String bookingId) {
+        return UUID.nameUUIDFromBytes(("demo-payment:" + bookingId)
+                .getBytes(StandardCharsets.UTF_8)).toString();
     }
 
     @Override protected void onCleared() {

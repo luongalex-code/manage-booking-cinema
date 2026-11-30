@@ -14,10 +14,16 @@ public final class AdminHierarchyFilterTest {
     }
 
     @Test public void seatIsFilteredByCinemaThenRoom() {
-        JsonObject seat = item("cinema_name", "CineApp Cầu Giấy", "room_id", "room-a");
-        assertTrue(AdminEntityAdapter.matchesHierarchy("seats", seat, "CineApp Cầu Giấy", "room-a"));
-        assertFalse(AdminEntityAdapter.matchesHierarchy("seats", seat, "CineApp Cầu Giấy", "room-b"));
-        assertFalse(AdminEntityAdapter.matchesHierarchy("seats", seat, "CineApp Thủ Đức", "room-a"));
+        JsonObject seat = item("cinema_id", "cinema-a", "room_id", "room-a");
+        assertTrue(AdminEntityAdapter.matchesHierarchy("seats", seat, "cinema-a", "room-a"));
+        assertFalse(AdminEntityAdapter.matchesHierarchy("seats", seat, "cinema-a", "room-b"));
+        assertFalse(AdminEntityAdapter.matchesHierarchy("seats", seat, "cinema-b", "room-a"));
+    }
+
+    @Test public void bulkSeatRangeIsLimitedToFiftySeats() {
+        assertTrue(AdminEditorActivity.validSeatRange(1, 50));
+        assertFalse(AdminEditorActivity.validSeatRange(1, 51));
+        assertFalse(AdminEditorActivity.validSeatRange(5, 4));
     }
 
     private static JsonObject item(String key1,String value1,String key2,String value2) {

@@ -261,7 +261,19 @@
                     style="@style/TextAppearance.CineApp.TitleMd"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Trailer phim" />
+                    android:text="@string/movie_trailer_title" />
+
+                <TextView
+                    android:id="@+id/tv_trailer_unavailable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:gravity="center"
+                    android:paddingVertical="24dp"
+                    android:text="@string/movie_trailer_unavailable"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
 
                 <androidx.media3.ui.PlayerView
                     android:id="@+id/player_view_trailer"

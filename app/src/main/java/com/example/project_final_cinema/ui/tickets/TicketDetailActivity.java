@@ -22,6 +22,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
 import com.example.project_final_cinema.R;
+import com.example.project_final_cinema.data.ServerClock;
 import com.example.project_final_cinema.model.Cinema;
 import com.example.project_final_cinema.model.ScreeningRoom;
 import com.example.project_final_cinema.model.Showtime;
@@ -294,7 +295,7 @@ public class TicketDetailActivity extends AppCompatActivity {
     }
 
     private boolean canCancel(Ticket ticket) {
-        return ticket != null && ticket.canCancel(System.currentTimeMillis());
+        return ticket != null && ticket.canCancel(ServerClock.now());
     }
 
     private void bindTicketQr(Ticket ticket) {

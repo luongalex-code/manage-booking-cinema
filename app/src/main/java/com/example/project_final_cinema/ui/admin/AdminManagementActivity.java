@@ -17,7 +17,11 @@ import android.widget.AdapterView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -39,7 +43,7 @@ public final class AdminManagementActivity extends AppCompatActivity {
     private Spinner cinemaFilter, roomFilter;
     private List<JsonObject> currentItems=Collections.emptyList();
     private boolean bindingFilters;
-    @Override protected void onCreate(Bundle s){super.onCreate(s);setContentView(R.layout.activity_admin_management);entity=getIntent().getStringExtra(EXTRA_ENTITY);if(!TITLES.containsKey(entity)){finish();return;}((TextView)findViewById(R.id.tv_admin_management_title)).setText(TITLES.get(entity));adapter=new AdminEntityAdapter(entity,new AdminEntityAdapter.Listener(){public void onOpen(JsonObject item){openItem(item);}public void onAction(JsonObject item){confirmAction(item);}});RecyclerView rv=findViewById(R.id.rv_admin_entities);rv.setLayoutManager(new LinearLayoutManager(this));rv.setAdapter(adapter);setupHierarchyFilters();viewModel=new ViewModelProvider(this,new AdminViewModel.Factory(this)).get(AdminViewModel.class);observe();findViewById(R.id.btn_admin_back).setOnClickListener(v->finish());findViewById(R.id.btn_admin_refresh).setOnClickListener(v->viewModel.load(entity));findViewById(R.id.btn_admin_add).setVisibility("bookings".equals(entity)?View.GONE:View.VISIBLE);findViewById(R.id.btn_admin_add).setOnClickListener(v->openEditor(null));((EditText)findViewById(R.id.et_admin_search)).addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence x,int a,int b,int c){}public void onTextChanged(CharSequence x,int a,int b,int c){adapter.filter(x.toString());updateEmpty();}public void afterTextChanged(Editable e){}});}
+    @Override protected void onCreate(Bundle s){super.onCreate(s);EdgeToEdge.enable(this);setContentView(R.layout.activity_admin_management);ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.adminManagementRoot),(view,insets)->{Insets bars=insets.getInsets(WindowInsetsCompat.Type.systemBars());view.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;});entity=getIntent().getStringExtra(EXTRA_ENTITY);if(!TITLES.containsKey(entity)){finish();return;}((TextView)findViewById(R.id.tv_admin_management_title)).setText(TITLES.get(entity));adapter=new AdminEntityAdapter(entity,new AdminEntityAdapter.Listener(){public void onOpen(JsonObject item){openItem(item);}public void onAction(JsonObject item){confirmAction(item);}});RecyclerView rv=findViewById(R.id.rv_admin_entities);rv.setLayoutManager(new LinearLayoutManager(this));rv.setAdapter(adapter);setupHierarchyFilters();viewModel=new ViewModelProvider(this,new AdminViewModel.Factory(this)).get(AdminViewModel.class);observe();findViewById(R.id.btn_admin_back).setOnClickListener(v->finish());findViewById(R.id.btn_admin_refresh).setOnClickListener(v->viewModel.load(entity));findViewById(R.id.btn_admin_add).setVisibility("bookings".equals(entity)?View.GONE:View.VISIBLE);findViewById(R.id.btn_admin_add).setOnClickListener(v->openEditor(null));((EditText)findViewById(R.id.et_admin_search)).addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence x,int a,int b,int c){}public void onTextChanged(CharSequence x,int a,int b,int c){adapter.filter(x.toString());updateEmpty();}public void afterTextChanged(Editable e){}});}
     @Override protected void onResume(){super.onResume();if(viewModel!=null)AdminAccessGuard.verify(this,()->viewModel.load(entity));}
     private void observe(){viewModel.getItems().observe(this,list->{currentItems=list==null?Collections.emptyList():list;adapter.setItems(currentItems);bindHierarchyChoices();updateEmpty();});viewModel.getLoading().observe(this,l->findViewById(R.id.progress_admin_list).setVisibility(Boolean.TRUE.equals(l)?View.VISIBLE:View.GONE));viewModel.getError().observe(this,e->{if(e!=null)Toast.makeText(this,e,Toast.LENGTH_LONG).show();});viewModel.getErrorStatus().observe(this,s->{if(s!=null)AdminAccessGuard.handleStatus(this,s);});}
 
@@ -55,14 +59,14 @@ public final class AdminManagementActivity extends AppCompatActivity {
     private void bindHierarchyChoices(){
         if(cinemaFilter==null)return;bindingFilters=true;
         String previous=selectedValue(cinemaFilter);List<FilterChoice> cinemas=new ArrayList<>();cinemas.add(new FilterChoice("","Tất cả cụm rạp"));
-        LinkedHashMap<String,String> unique=new LinkedHashMap<>();for(JsonObject o:currentItems){String value="seats".equals(entity)?raw(o,"cinema_name"):raw(o,"cinema_id");if(!value.isEmpty())unique.put(value,raw(o,"cinema_name"));}
+        LinkedHashMap<String,String> unique=new LinkedHashMap<>();for(JsonObject o:currentItems){String value=raw(o,"cinema_id");if(!value.isEmpty())unique.put(value,raw(o,"cinema_name"));}
         for(Map.Entry<String,String> e:unique.entrySet())cinemas.add(new FilterChoice(e.getKey(),e.getValue()));setChoices(cinemaFilter,cinemas,previous);
         if("seats".equals(entity))bindRoomChoices(selectedValue(roomFilter));bindingFilters=false;applyHierarchyFilter();
     }
 
     private void bindRoomChoices(String previous){
         if(roomFilter==null)return;String cinema=selectedValue(cinemaFilter);List<FilterChoice> rooms=new ArrayList<>();rooms.add(new FilterChoice("","Tất cả phòng"));LinkedHashMap<String,String> unique=new LinkedHashMap<>();
-        for(JsonObject o:currentItems)if(cinema.isEmpty()||cinema.equals(raw(o,"cinema_name")))unique.put(raw(o,"room_id"),raw(o,"room_name"));
+        for(JsonObject o:currentItems)if(cinema.isEmpty()||cinema.equals(raw(o,"cinema_id")))unique.put(raw(o,"room_id"),raw(o,"room_name"));
         for(Map.Entry<String,String> e:unique.entrySet())if(!e.getKey().isEmpty())rooms.add(new FilterChoice(e.getKey(),e.getValue()));setChoices(roomFilter,rooms,previous);
     }
 

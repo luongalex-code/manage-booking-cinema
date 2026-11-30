@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.project_final_cinema.R;
+import com.example.project_final_cinema.data.ServerClock;
 import com.example.project_final_cinema.model.Showtime;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +51,7 @@ public class ShowtimeSlotAdapter extends RecyclerView.Adapter<ShowtimeSlotAdapte
     @Override
     public void onBindViewHolder(@NonNull SlotViewHolder holder, int position) {
         Showtime showtime = showtimeList.get(position);
-        long nowMs = System.currentTimeMillis();
+        long nowMs = ServerClock.now();
         boolean available = showtime != null && showtime.isEligibleForSelection(nowMs);
         boolean isSelected = showtime != null && showtime.getId() != null
                 && showtime.getId().equalsIgnoreCase(selectedShowtimeId) && available;
@@ -85,7 +86,7 @@ public class ShowtimeSlotAdapter extends RecyclerView.Adapter<ShowtimeSlotAdapte
                 int pos = getBindingAdapterPosition();
                 if (pos != RecyclerView.NO_POSITION) {
                     Showtime st = showtimeList.get(pos);
-                    long nowMs = System.currentTimeMillis();
+                    long nowMs = ServerClock.now();
                     if (st != null && st.isEligibleForSelection(nowMs)) {
                         selectedShowtimeId = st.getId();
                         notifyDataSetChanged();

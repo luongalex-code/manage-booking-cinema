@@ -232,4 +232,6 @@
     <string name="admin_scan_success">Soát vé thành công</string>
     <string name="admin_scan_already_used">Vé đã được sử dụng trước đó</string>
     <string name="admin_scan_result">Mã đơn: %1$s\nPhim: %2$s\nRạp: %3$s • %4$s\nSố vé: %5$d</string>
+    <string name="movie_trailer_title">Trailer phim</string>
+    <string name="movie_trailer_unavailable">Trailer đang được cập nhật</string>
 </resources>

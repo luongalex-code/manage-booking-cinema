@@ -3,6 +3,7 @@ package com.example.project_final_cinema.repository;
 import android.content.Context;
 import com.example.project_final_cinema.data.ApiResult;
 import com.example.project_final_cinema.data.RepositoryCallback;
+import com.example.project_final_cinema.data.ServerClock;
 import com.example.project_final_cinema.model.Ticket;
 import com.example.project_final_cinema.network.ApiClient;
 import com.example.project_final_cinema.network.ApiErrorHandler;
@@ -90,6 +91,7 @@ public final class TicketRepository {
             @Override
             public void onResponse(Call<List<Ticket>> request, Response<List<Ticket>> response) {
                 if (request.isCanceled()) return;
+                ServerClock.update(response.headers().get("Date"));
 
                 if (!response.isSuccessful()) {
                     if (response.errorBody() != null) response.errorBody().close();
@@ -163,6 +165,7 @@ public final class TicketRepository {
             @Override
             public void onResponse(Call<List<Ticket>> request, Response<List<Ticket>> response) {
                 if (request.isCanceled()) return;
+                ServerClock.update(response.headers().get("Date"));
 
                 if (!response.isSuccessful()) {
                     if (response.errorBody() != null) response.errorBody().close();
@@ -216,6 +219,7 @@ public final class TicketRepository {
         call.enqueue(new Callback<List<Ticket>>() {
             @Override public void onResponse(Call<List<Ticket>> request, Response<List<Ticket>> response) {
                 if (request.isCanceled()) return;
+                ServerClock.update(response.headers().get("Date"));
                 if (!response.isSuccessful()) {
                     if (response.errorBody() != null) response.errorBody().close();
                     callback.onResult(ApiErrorHandler.fromHttp(response.code()));
@@ -256,6 +260,7 @@ public final class TicketRepository {
             @Override public void onResponse(Call<TicketApi.CancelBookingResponse> request,
                     Response<TicketApi.CancelBookingResponse> response) {
                 if (request.isCanceled()) return;
+                ServerClock.update(response.headers().get("Date"));
                 if (!response.isSuccessful()) {
                     callback.onResult(rpcError(response));
                 } else if (response.body() == null || !response.body().isSuccess()) {

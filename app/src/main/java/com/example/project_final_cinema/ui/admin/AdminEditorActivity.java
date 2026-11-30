@@ -3,6 +3,8 @@ package com.example.project_final_cinema.ui.admin;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -12,7 +14,11 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.example.project_final_cinema.R;
 import com.example.project_final_cinema.network.AdminApi;
 import com.example.project_final_cinema.network.ApiClient;
@@ -27,6 +33,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import retrofit2.Call;
 
 /** Form thêm/sửa dùng chung, chỉ gửi các trường được RPC quản trị cho phép. */
@@ -38,6 +46,7 @@ public final class AdminEditorActivity extends AppCompatActivity {
     private final Map<String, Spinner> spinners = new HashMap<>();
     private final Map<String, SwitchMaterial> switches = new HashMap<>();
     private final Map<String, List<Choice>> choices = new HashMap<>();
+    private final Map<String, Integer> movieDurations = new HashMap<>();
     private final List<Call<?>> calls = new ArrayList<>();
     private LinearLayout fields;
     private AdminRepository repository;
@@ -48,7 +57,13 @@ public final class AdminEditorActivity extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_admin_editor);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.adminEditorRoot), (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
         entity = getIntent().getStringExtra(EXTRA_ENTITY);
         if (!isEditable(entity)) { finish(); return; }
         String raw = getIntent().getStringExtra(EXTRA_ITEM_JSON);
@@ -85,6 +100,10 @@ public final class AdminEditorActivity extends AppCompatActivity {
             loadList("rooms", rooms -> { choices.put("all_room_id", toRoomChoices(rooms)); buildForm(); });
         });
         else if ("showtimes".equals(entity)) loadList("movies", movies -> {
+            for (JsonElement e : movies) if (e.isJsonObject()) {
+                JsonObject movie = e.getAsJsonObject();
+                movieDurations.put(get(movie, "id"), integer(movie, "duration_minutes"));
+            }
             choices.put("movie_id", toChoices(movies, "id", "title", null, "publication_status", "PUBLISHED"));
             loadList("rooms", rooms -> {
                 choices.put("room_id", toChoices(rooms, "id", "name", "cinema_name", "is_active", "true")); buildForm();
@@ -121,6 +140,7 @@ public final class AdminEditorActivity extends AppCompatActivity {
                 addInput("synopsis", "Nội dung phim", text("synopsis"), false, true);
                 addInput("duration_minutes", "Thời lượng (phút) *", text("duration_minutes"), true, false);
                 addInput("release_date", "Ngày khởi chiếu (yyyy-MM-dd)", text("release_date"), false, false);
+                enableDatePicker("release_date");
                 addInput("age_rating", "Giới hạn tuổi (P, K, T13, T16, T18)", text("age_rating"), false, false);
                 addInput("language_code", "Mã ngôn ngữ (vi, en...)", text("language_code"), false, false);
                 addInput("country_code", "Mã quốc gia (VN, US...)", text("country_code"), false, false);
@@ -146,6 +166,10 @@ public final class AdminEditorActivity extends AppCompatActivity {
                 spinners.get("cinema_id").setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onNothingSelected(AdapterView<?> p){}public void onItemSelected(AdapterView<?> p,View v,int position,long id){Choice cinema=(Choice)p.getSelectedItem();Spinner room=spinners.get("room_id");String keep=room==null?"":selectedChoice(room);if(room!=null)bindSpinner(room,childrenOf(choices.get("all_room_id"),cinema==null?"":cinema.value),keep);}});
                 addInput("row_label", "Hàng ghế (A, B, C...) *", text("row_label"), false, false);
                 addInput("seat_number", "Số ghế *", text("seat_number"), true, false);
+                if (!hasValue(item, "id")) {
+                    addInput("seat_number_end", "Tạo đến số ghế (để trống nếu chỉ tạo 1 ghế)", "", true, false);
+                    addInfo("Có thể tạo tối đa 50 ghế liên tiếp trong một lần. Nếu một số ghế đã tồn tại, toàn bộ lô sẽ không được tạo.");
+                }
                 addSpinner("seat_category", "Hạng ghế *",
                         values("STANDARD", "Tiêu chuẩn", "VIP", "VIP"), valueOr("seat_category", "STANDARD"));
                 addSwitch("is_accessible", "Ghế hỗ trợ tiếp cận", boolOr("is_accessible", false));
@@ -156,9 +180,13 @@ public final class AdminEditorActivity extends AppCompatActivity {
                 addSpinner("room_id", "Phòng chiếu *", choices.get("room_id"), text("room_id"));
                 addInput("starts_at", "Bắt đầu (yyyy-MM-dd HH:mm) *", displayDate(text("starts_at")), false, false);
                 addInput("ends_at", "Kết thúc (yyyy-MM-dd HH:mm) *", displayDate(text("ends_at")), false, false);
+                enableDateTimePicker("starts_at", false);
+                enableDateTimePicker("ends_at", false);
                 addSpinner("status", "Trạng thái *", values("SCHEDULED", "Đã lên lịch", "CANCELLED", "Đã hủy"), valueOr("status", "SCHEDULED"));
                 addInput("sales_open_at", "Mở bán (yyyy-MM-dd HH:mm, có thể trống)", displayDate(text("sales_open_at")), false, false);
                 addInput("sales_close_at", "Đóng bán (mặc định giờ bắt đầu)", displayDate(text("sales_close_at")), false, false);
+                enableDateTimePicker("sales_open_at", true);
+                enableDateTimePicker("sales_close_at", true);
                 addInput("standard_price", "Giá ghế tiêu chuẩn (VND) *", text("standard_price"), true, false);
                 addInput("vip_price", "Giá ghế VIP (VND) *", text("vip_price"), true, false);
                 addInfo("Hệ thống không cho phép trùng lịch trong cùng phòng và không cho đổi suất đã có booking xác nhận.");
@@ -186,7 +214,8 @@ public final class AdminEditorActivity extends AppCompatActivity {
             if (isFinishing() || isDestroyed()) return;
             saving = false; setBusy(false);
             if (!result.isSuccess()) { if (!AdminAccessGuard.handleStatus(this,result.getHttpStatus())) showError(result.getMessage()); return; }
-            Toast.makeText(this, "Đã lưu dữ liệu thành công.", Toast.LENGTH_SHORT).show();
+            int created = result.getData().has("created_count") ? result.getData().get("created_count").getAsInt() : 1;
+            Toast.makeText(this, created > 1 ? "Đã tạo " + created + " ghế thành công." : "Đã lưu dữ liệu thành công.", Toast.LENGTH_SHORT).show();
             setResult(RESULT_OK); finish();
         });
         if (call != null) calls.add(call);
@@ -207,7 +236,10 @@ public final class AdminEditorActivity extends AppCompatActivity {
             if (blank(p, "name")) return "Vui lòng nhập tên phòng.";
         } else if ("seats".equals(entity)) {
             if (blank(p, "room_id")) return "Vui lòng chọn phòng chiếu.";
-            if (blank(p, "row_label") || integer(p, "seat_number") < 1) return "Hàng ghế và số ghế không hợp lệ.";
+            int first = integer(p, "seat_number");
+            int last = blank(p, "seat_number_end") ? first : integer(p, "seat_number_end");
+            if (blank(p, "row_label") || !validSeatRange(first, last))
+                return "Khoảng số ghế phải tăng dần và tối đa 50 ghế.";
         } else if ("showtimes".equals(entity)) {
             if (blank(p, "movie_id") || blank(p, "room_id")) return "Vui lòng chọn phim và phòng chiếu.";
             if (!validIso(string(p, "starts_at")) || !validIso(string(p, "ends_at"))) return "Thời gian phải có dạng yyyy-MM-dd HH:mm.";
@@ -232,6 +264,59 @@ public final class AdminEditorActivity extends AppCompatActivity {
         else if (numeric) input.setInputType(InputType.TYPE_CLASS_NUMBER);
         else input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         fields.addView(input, params(0)); inputs.put(key, input);
+    }
+
+    private void enableDatePicker(String key) {
+        EditText input = inputs.get(key); if (input == null) return;
+        makePickerOnly(input);
+        input.setOnClickListener(v -> {
+            Calendar value = parseCalendar(input.getText().toString(), "yyyy-MM-dd");
+            new DatePickerDialog(this, (picker, year, month, day) -> {
+                value.set(year, month, day);
+                input.setText(new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(value.getTime()));
+            }, value.get(Calendar.YEAR), value.get(Calendar.MONTH), value.get(Calendar.DAY_OF_MONTH)).show();
+        });
+    }
+
+    private void enableDateTimePicker(String key, boolean optional) {
+        EditText input = inputs.get(key); if (input == null) return;
+        makePickerOnly(input);
+        if (optional) input.setOnLongClickListener(v -> { input.setText(""); return true; });
+        input.setOnClickListener(v -> {
+            Calendar value = parseCalendar(input.getText().toString(), "yyyy-MM-dd HH:mm");
+            new DatePickerDialog(this, (picker, year, month, day) -> {
+                value.set(year, month, day);
+                new TimePickerDialog(this, (timePicker, hour, minute) -> {
+                    value.set(Calendar.HOUR_OF_DAY, hour); value.set(Calendar.MINUTE, minute); value.set(Calendar.SECOND, 0);
+                    input.setText(formatDateTime(value));
+                    if ("starts_at".equals(key)) suggestEndTime(value);
+                }, value.get(Calendar.HOUR_OF_DAY), value.get(Calendar.MINUTE), true).show();
+            }, value.get(Calendar.YEAR), value.get(Calendar.MONTH), value.get(Calendar.DAY_OF_MONTH)).show();
+        });
+    }
+
+    private void suggestEndTime(Calendar startsAt) {
+        EditText end = inputs.get("ends_at"); Spinner movie = spinners.get("movie_id");
+        if (end == null || movie == null) return;
+        int duration = movieDurations.getOrDefault(selectedChoice(movie), 0);
+        if (duration < 1) return;
+        Calendar value = (Calendar) startsAt.clone(); value.add(Calendar.MINUTE, duration);
+        end.setText(formatDateTime(value));
+    }
+
+    private static Calendar parseCalendar(String value, String pattern) {
+        Calendar result = Calendar.getInstance();
+        try { SimpleDateFormat format = new SimpleDateFormat(pattern, Locale.US); format.setLenient(false); result.setTime(format.parse(value)); }
+        catch (Exception ignored) { }
+        return result;
+    }
+
+    private static String formatDateTime(Calendar value) {
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(value.getTime());
+    }
+
+    private static void makePickerOnly(EditText input) {
+        input.setFocusable(false); input.setCursorVisible(false); input.setLongClickable(true);
     }
 
     private void addSpinner(String key, String label, List<Choice> data, String selected) {
@@ -289,6 +374,7 @@ public final class AdminEditorActivity extends AppCompatActivity {
     private static boolean blank(JsonObject o,String key){return string(o,key).isEmpty();}
     private static int integer(JsonObject o,String key){try{return Integer.parseInt(string(o,key));}catch(Exception e){return 0;}}
     private static long longValue(JsonObject o,String key){try{return Long.parseLong(string(o,key));}catch(Exception e){return 0;}}
+    static boolean validSeatRange(int first,int last){return first>0&&last>=first&&last-first<50;}
     private static boolean validIso(String v){return v.matches("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:00[+-]\\d{2}:\\d{2}");}
     private static String displayDate(String value){if(value==null||value.isEmpty())return "";String v=value.replace('T',' ');return v.length()>=16?v.substring(0,16):v;}
     private static boolean isEditable(String e){return "movies".equals(e)||"cinemas".equals(e)||"rooms".equals(e)||"seats".equals(e)||"showtimes".equals(e);}

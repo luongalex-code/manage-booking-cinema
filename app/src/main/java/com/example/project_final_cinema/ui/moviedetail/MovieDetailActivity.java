@@ -54,6 +54,7 @@ public class MovieDetailActivity extends AppCompatActivity {
     private boolean leavingForLogin;
     private PlayerView trailerPlayerView;
     private View trailerSection;
+    private TextView trailerUnavailable;
     private ExoPlayer exoPlayer;
     private String currentTrailerUrl;
 
@@ -112,6 +113,7 @@ public class MovieDetailActivity extends AppCompatActivity {
         btnViewShowtimes = findViewById(R.id.btn_view_showtimes);
         trailerPlayerView = findViewById(R.id.player_view_trailer);
         trailerSection = findViewById(R.id.layout_trailer_section);
+        trailerUnavailable = findViewById(R.id.tv_trailer_unavailable);
     }
 
     private void setupListeners() {
@@ -297,11 +299,15 @@ public class MovieDetailActivity extends AppCompatActivity {
         // Nếu phim không có trailer
         if (trailerUrl == null || trailerUrl.trim().isEmpty()) {
             releasePlayer();
-            trailerSection.setVisibility(View.GONE);
+            trailerSection.setVisibility(View.VISIBLE);
+            trailerPlayerView.setVisibility(View.GONE);
+            trailerUnavailable.setVisibility(View.VISIBLE);
             return;
         }
 
         trailerSection.setVisibility(View.VISIBLE);
+        trailerPlayerView.setVisibility(View.VISIBLE);
+        trailerUnavailable.setVisibility(View.GONE);
 
         // Tránh khởi tạo lại nếu URL không thay đổi
         if (exoPlayer != null && trailerUrl.equals(currentTrailerUrl)) {

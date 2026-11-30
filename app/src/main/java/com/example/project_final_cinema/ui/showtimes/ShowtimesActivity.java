@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.project_final_cinema.R;
+import com.example.project_final_cinema.data.ServerClock;
 import com.example.project_final_cinema.model.Cinema;
 import com.example.project_final_cinema.model.Movie;
 import com.example.project_final_cinema.model.ScreeningRoom;
@@ -166,7 +167,7 @@ public class ShowtimesActivity extends AppCompatActivity {
             String selectedId = showtime != null ? showtime.getId() : null;
             showtimeSlotAdapter.setSelectedShowtimeId(selectedId);
             if (btnContinueToSeats != null) {
-                boolean hasSelection = showtime != null && showtime.getId() != null && showtime.isEligibleForSelection(System.currentTimeMillis());
+                boolean hasSelection = showtime != null && showtime.getId() != null && showtime.isEligibleForSelection(ServerClock.now());
                 btnContinueToSeats.setEnabled(hasSelection);
             }
         });

@@ -31,3 +31,6 @@ Thumbs.db
 # Environment files
 .env
 .env.*
+
+# Local Supabase CLI link/cache; reproducible SQL lives in backend/baseline.
+/supabase/
