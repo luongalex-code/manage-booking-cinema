@@ -119,20 +119,21 @@ public class MyTicketsViewModel extends ViewModel {
 
         List<Ticket> filtered = new ArrayList<>();
         for (Ticket t : tickets) {
-            String s = t.getStatus().toUpperCase(Locale.ROOT);
-            if (filter == FilterType.BOOKED) {
-                if ("ISSUED".equals(s) || "BOOKED".equals(s) || "UPCOMING".equals(s)) {
-                    filtered.add(t);
-                }
-            } else if (filter == FilterType.WATCHED) {
-                if ("USED".equals(s) || "COMPLETED".equals(s) || "VOID".equals(s) || "CANCELLED".equals(s)) {
-                    filtered.add(t);
-                }
-            }
+            if (matchesFilter(t, filter)) filtered.add(t);
         }
 
         filteredTickets.setValue(filtered);
         emptyState.setValue(filtered.isEmpty());
+    }
+
+    static boolean matchesFilter(Ticket ticket, FilterType filter) {
+        if (ticket == null) return false;
+        if (filter == null || filter == FilterType.ALL) return true;
+        String status = ticket.getStatus().trim().toUpperCase(Locale.ROOT);
+        if (filter == FilterType.BOOKED) {
+            return "ISSUED".equals(status) || "BOOKED".equals(status) || "UPCOMING".equals(status);
+        }
+        return "USED".equals(status) || "COMPLETED".equals(status);
     }
 
     private void cancelCall() {

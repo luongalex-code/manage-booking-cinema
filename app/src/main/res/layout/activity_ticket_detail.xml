@@ -307,7 +307,7 @@
                 android:layout_height="2dp"
                 android:layout_marginVertical="4dp"
                 android:background="@color/divider" />
-            <!-- Lower Stub: Seats, Total Price, Dynamic QR Code -->
+            <!-- Lower Stub: Seats and Total Price -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -383,21 +383,50 @@
                         android:textColor="@color/secondary_light"
                         tools:text="180.000 đ" />
                 </LinearLayout>
-                <!-- QR Code Dynamic Container (No fake QR hardcoded) -->
-                <FrameLayout
-                    android:id="@+id/fl_qr_code_container"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_gravity="center_horizontal"
+                <LinearLayout
+                    android:id="@+id/ll_ticket_qr"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_lg"
-                    android:background="@drawable/bg_card_elevated">
+                    android:background="@drawable/bg_card_elevated"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_md">
+                    <TextView
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ticket_qr_title"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold" />
                     <ImageView
-                        android:id="@+id/iv_dynamic_qr_code"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:contentDescription="@string/cd_qr_code"
+                        android:id="@+id/iv_ticket_qr"
+                        android:layout_width="196dp"
+                        android:layout_height="196dp"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:background="@android:color/white"
+                        android:contentDescription="@string/cd_ticket_qr"
+                        android:padding="10dp"
                         android:scaleType="fitCenter" />
-                </FrameLayout>
+                    <TextView
+                        android:id="@+id/tv_ticket_qr_code"
+                        style="@style/TextAppearance.CineApp.LabelSm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:textColor="@color/primary"
+                        android:textStyle="bold"
+                        tools:text="Mã đơn: CIN-DEMO1234" />
+                    <TextView
+                        android:id="@+id/tv_ticket_qr_hint"
+                        style="@style/TextAppearance.CineApp.BodySm"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:text="@string/ticket_qr_hint"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
         <!-- Cancellation Notice Box -->

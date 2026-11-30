@@ -78,7 +78,15 @@ public interface TicketApi {
     final class CancelBookingResponse {
         @SerializedName("success") private Boolean success;
         @SerializedName("released_seat_count") private Integer releasedSeatCount;
+        @SerializedName("refund_status") private String refundStatus;
+        @SerializedName("refund_amount_vnd") private Long refundAmountVnd;
+        @SerializedName("refund_reference") private String refundReference;
+        @SerializedName("payment_provider") private String paymentProvider;
         public boolean isSuccess() { return Boolean.TRUE.equals(success); }
         public int getReleasedSeatCount() { return releasedSeatCount != null ? releasedSeatCount : 0; }
+        public boolean isRefunded() { return "SUCCEEDED".equalsIgnoreCase(refundStatus); }
+        public long getRefundAmountVnd() { return refundAmountVnd != null ? refundAmountVnd : 0L; }
+        public String getRefundReference() { return refundReference != null ? refundReference : ""; }
+        public String getPaymentProvider() { return paymentProvider != null ? paymentProvider : ""; }
     }
 }

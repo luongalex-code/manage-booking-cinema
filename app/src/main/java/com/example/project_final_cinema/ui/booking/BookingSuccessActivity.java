@@ -16,6 +16,8 @@ public final class BookingSuccessActivity extends AppCompatActivity {
     public static final String EXTRA_BOOKING_CODE = "success_booking_code";
     public static final String EXTRA_TOTAL = "success_total";
     public static final String EXTRA_TICKET_IDS = "success_ticket_ids";
+    public static final String EXTRA_PAYMENT_REFERENCE = "success_payment_reference";
+    public static final String EXTRA_PAYMENT_PROVIDER = "success_payment_provider";
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,6 +38,10 @@ public final class BookingSuccessActivity extends AppCompatActivity {
                 seats == null ? "" : android.text.TextUtils.join(", ", seats));
         ((TextView) findViewById(R.id.tv_success_total)).setText(
                 NumberFormat.getInstance(new Locale("vi", "VN")).format(total) + " đ");
+        String provider = textExtra(EXTRA_PAYMENT_PROVIDER);
+        String reference = textExtra(EXTRA_PAYMENT_REFERENCE);
+        ((TextView) findViewById(R.id.tv_success_payment)).setText(
+                provider + " DEMO • " + reference);
         findViewById(R.id.btn_success_view_tickets).setOnClickListener(v -> {
             startActivity(new Intent(this, MyTicketsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));

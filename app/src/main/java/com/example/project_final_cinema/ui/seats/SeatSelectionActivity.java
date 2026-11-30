@@ -10,8 +10,13 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.project_final_cinema.R;
 import com.example.project_final_cinema.model.BookingHold;
@@ -50,10 +55,21 @@ public final class SeatSelectionActivity extends AppCompatActivity {
     private List<Seat> currentSeats = new ArrayList<>();
     private Set<String> selectedIds;
     private boolean openedConfirmation;
+    private final ActivityResultLauncher<Intent> confirmationLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                openedConfirmation = false;
+                if (viewModel != null) viewModel.resumeAfterConfirmation();
+            });
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_seat_selection);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.seatSelectionRoot), (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.ime());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
         matrix = findViewById(R.id.ll_seat_matrix_container);
         selectedSummary = findViewById(R.id.tv_selected_seats_summary);
         unitPrice = findViewById(R.id.tv_unit_price_info);
@@ -123,17 +139,9 @@ public final class SeatSelectionActivity extends AppCompatActivity {
         viewModel.getBookingHold().observe(this, hold -> {
             if (hold != null && !openedConfirmation) {
                 openedConfirmation = true;
-                startActivity(createConfirmationIntent(hold));
+                confirmationLauncher.launch(createConfirmationIntent(hold));
             }
         });
-    }
-
-    @Override protected void onResume() {
-        super.onResume();
-        if (openedConfirmation) {
-            openedConfirmation = false;
-            finish();
-        }
     }
 
     private void renderSeatMatrix() {
@@ -215,6 +223,9 @@ public final class SeatSelectionActivity extends AppCompatActivity {
         intent.putExtra(BookingConfirmationActivity.EXTRA_BOOKING_CODE, hold.getBookingCode());
         intent.putExtra(BookingConfirmationActivity.EXTRA_TOTAL, hold.getTotalVnd());
         intent.putExtra(BookingConfirmationActivity.EXTRA_HOLD_SECONDS, hold.getHoldDurationSeconds());
+        intent.putExtra(BookingConfirmationActivity.EXTRA_EXPIRES_AT, hold.getExpiresAt());
+        intent.putExtra(BookingConfirmationActivity.EXTRA_SERVER_TIME, hold.getServerTime());
+        intent.putExtra(BookingConfirmationActivity.EXTRA_HOLD_RECEIVED_AT_MS, System.currentTimeMillis());
         ArrayList<String> codes = new ArrayList<>();
         ArrayList<String> categories = new ArrayList<>();
         long[] prices = new long[hold.getSeats().size()];

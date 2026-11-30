@@ -76,29 +76,23 @@ public final class MovieOverrideProvider {
             return movie;
         }
 
-        movie.setTitle(
-                getValue(data, "title", movie.getTitle())
-        );
-
-        movie.setSynopsis(
-                getValue(data, "synopsis", movie.getSynopsis())
-        );
-
-        movie.setPosterPath(
-                getUrl(data, "poster_url", movie.getPosterPath())
-        );
-
-        movie.setBackdropPath(
-                getUrl(data, "backdrop_url", movie.getBackdropPath())
-        );
-
-        movie.setTrailerUrl(
-                getUrl(data, "trailer_url", movie.getTrailerUrl())
-        );
+        if (isBlank(movie.getPosterPath())) {
+            movie.setPosterPath(getUrl(data, "poster_url", null));
+        }
+        if (isBlank(movie.getBackdropPath())) {
+            movie.setBackdropPath(getUrl(data, "backdrop_url", null));
+        }
+        if (isBlank(movie.getTrailerUrl())) {
+            movie.setTrailerUrl(getUrl(data, "trailer_url", null));
+        }
 
         Log.d(TAG, "Applied override: " + movie.getId());
 
         return movie;
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     private static String getValue(

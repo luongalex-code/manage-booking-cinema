@@ -25,6 +25,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.project_final_cinema.R;
 import com.example.project_final_cinema.model.Movie;
 import com.example.project_final_cinema.model.MovieCategory;
+import com.example.project_final_cinema.model.Profile;
+import com.example.project_final_cinema.repository.ProfileRepository;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.auth.LoginViewModel;
@@ -33,6 +35,8 @@ import com.example.project_final_cinema.ui.profile.ProfileActivity;
 import com.example.project_final_cinema.ui.tickets.MyTicketsActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import java.util.List;
+import retrofit2.Call;
 
 public class HomeActivity extends AppCompatActivity {
     private static final long SEARCH_DELAY_MS = 400;
@@ -48,6 +52,7 @@ public class HomeActivity extends AppCompatActivity {
     private View upcomingTab;
     private Runnable pendingSearch;
     private LoginViewModel authViewModel;
+    private Call<List<Profile>> profileCall;
     private boolean leavingForLogin;
 
     @Override
@@ -91,6 +96,7 @@ public class HomeActivity extends AppCompatActivity {
         configureCategoryTabs();
         configureSearch();
         configureLogout();
+        configureNotifications();
         viewModel.loadMovies();
     }
 
@@ -144,15 +150,32 @@ public class HomeActivity extends AppCompatActivity {
         authViewModel.getLoading().observe(this, loading -> navigation.setEnabled(!Boolean.TRUE.equals(loading)));
     }
 
+    private void configureNotifications() {
+        findViewById(R.id.view_notification_dot).setVisibility(View.GONE);
+        findViewById(R.id.fl_btn_notification).setOnClickListener(view ->
+                startActivity(new Intent(this, MyTicketsActivity.class)));
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
-        requireLogin();
+        if (!requireLogin()) loadCurrentUserName();
+    }
+
+    private void loadCurrentUserName() {
+        if (profileCall != null) profileCall.cancel();
+        TextView userName = findViewById(R.id.tv_user_fullname);
+        profileCall = ProfileRepository.getInstance(this).getCurrentProfile(result -> {
+            profileCall = null;
+            if (isFinishing() || isDestroyed() || !result.isSuccess() || result.getData() == null) return;
+            userName.setText(getString(R.string.greeting_user_name,
+                    result.getData().getDisplayName()));
+        });
     }
 
     private boolean requireLogin() {
         SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (session.getAccessToken() == null) {
+        if (!session.hasSession()) {
             openLogin();
             return true;
         }
@@ -231,6 +254,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         cancelPendingSearch();
+        if (profileCall != null) profileCall.cancel();
         super.onDestroy();
     }
 }

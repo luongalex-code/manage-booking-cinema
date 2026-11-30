@@ -49,6 +49,8 @@ public class LoginActivity extends AppCompatActivity {
         password.setImeOptions(EditorInfo.IME_ACTION_DONE);
         viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
         findViewById(R.id.btnLogin).setOnClickListener(view -> submitLogin());
+        findViewById(R.id.tvForgotPassword).setOnClickListener(view ->
+                viewModel.recoverPassword(email.getText().toString()));
         password.setOnEditorActionListener((view, actionId, event) -> {
             if (actionId != EditorInfo.IME_ACTION_DONE) return false;
             submitLogin();
@@ -62,7 +64,17 @@ public class LoginActivity extends AppCompatActivity {
         viewModel.getAuthenticated().observe(this, authenticated -> {
             if (Boolean.TRUE.equals(authenticated)) openHome();
         });
+        viewModel.getNoticeMessage().observe(this, message -> {
+            if (message == null) return;
+            viewModel.consumeNotice();
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.auth_recovery_title)
+                    .setMessage(message)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        });
         renderState();
+        viewModel.restoreSession();
     }
 
     private void submitLogin() {
@@ -75,6 +87,7 @@ public class LoginActivity extends AppCompatActivity {
         password.setEnabled(!loading);
         findViewById(R.id.btnLogin).setEnabled(!loading);
         findViewById(R.id.tvRegisterLink).setEnabled(!loading);
+        findViewById(R.id.tvForgotPassword).setEnabled(!loading);
         findViewById(R.id.progressLogin).setVisibility(loading ? View.VISIBLE : View.GONE);
         String message = viewModel.getErrorMessage().getValue();
         if (message == null && getIntent().getBooleanExtra(EXTRA_CONFIRM_EMAIL, false)) {

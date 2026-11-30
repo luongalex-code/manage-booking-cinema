@@ -6,6 +6,7 @@ import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
@@ -43,6 +44,7 @@ public final class AdminEditorActivity extends AppCompatActivity {
     private JsonObject item = new JsonObject();
     private String entity;
     private boolean saving;
+    private boolean formLoaded;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -60,7 +62,17 @@ public final class AdminEditorActivity extends AppCompatActivity {
                 (hasValue(item, "id") ? "Cập nhật " : "Thêm ") + entityLabel(entity));
         findViewById(R.id.btn_admin_editor_back).setOnClickListener(v -> finish());
         findViewById(R.id.btn_admin_editor_save).setOnClickListener(v -> save());
-        loadReferences();
+        setBusy(true);
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        AdminAccessGuard.verify(this, () -> {
+            if (!formLoaded) {
+                formLoaded = true;
+                loadReferences();
+            }
+        });
     }
 
     private void loadReferences() {
@@ -68,8 +80,9 @@ public final class AdminEditorActivity extends AppCompatActivity {
         if ("rooms".equals(entity)) loadList("cinemas", list -> {
             choices.put("cinema_id", toChoices(list, "id", "name", null, "is_active", "true")); buildForm();
         });
-        else if ("seats".equals(entity)) loadList("rooms", list -> {
-            choices.put("room_id", toChoices(list, "id", "name", "cinema_name", "is_active", "true")); buildForm();
+        else if ("seats".equals(entity)) loadList("cinemas", cinemas -> {
+            choices.put("cinema_id", toChoices(cinemas, "id", "name", null, "is_active", "true"));
+            loadList("rooms", rooms -> { choices.put("all_room_id", toRoomChoices(rooms)); buildForm(); });
         });
         else if ("showtimes".equals(entity)) loadList("movies", movies -> {
             choices.put("movie_id", toChoices(movies, "id", "title", null, "publication_status", "PUBLISHED"));
@@ -83,7 +96,7 @@ public final class AdminEditorActivity extends AppCompatActivity {
     private void loadList(String name, ListConsumer consumer) {
         Call<JsonArray> call = repository.list(name, result -> {
             if (isFinishing() || isDestroyed()) return;
-            if (!result.isSuccess()) { setBusy(false); showError(result.getMessage()); return; }
+            if (!result.isSuccess()) { setBusy(false); if (!AdminAccessGuard.handleStatus(this,result.getHttpStatus())) showError(result.getMessage()); return; }
             consumer.accept(result.getData());
         });
         if (call != null) calls.add(call);
@@ -93,6 +106,15 @@ public final class AdminEditorActivity extends AppCompatActivity {
         fields.removeAllViews(); inputs.clear(); spinners.clear(); switches.clear();
         addInfo("Các trường có dấu * là bắt buộc. Dữ liệu sẽ được kiểm tra lại trên máy chủ trước khi lưu.");
         switch (entity) {
+            case "cinemas":
+                addInput("name", "Tên cụm rạp *", text("name"), false, false);
+                addInput("address_line", "Địa chỉ *", text("address_line"), false, false);
+                addInput("ward", "Phường/Xã", text("ward"), false, false);
+                addInput("city", "Thành phố *", text("city"), false, false);
+                addInput("country_code", "Mã quốc gia", valueOr("country_code", "VN"), false, false);
+                addInput("time_zone", "Múi giờ IANA", valueOr("time_zone", "Asia/Ho_Chi_Minh"), false, false);
+                addSwitch("is_active", "Cụm rạp đang hoạt động", boolOr("is_active", true));
+                break;
             case "movies":
                 addInput("title", "Tên phim *", text("title"), false, false);
                 addInput("original_title", "Tên gốc", text("original_title"), false, false);
@@ -116,7 +138,12 @@ public final class AdminEditorActivity extends AppCompatActivity {
                 addSwitch("is_active", "Phòng đang hoạt động", boolOr("is_active", true));
                 break;
             case "seats":
-                addSpinner("room_id", "Phòng chiếu *", choices.get("room_id"), text("room_id"));
+                String selectedRoom=text("room_id");
+                String selectedCinema=parentOf(choices.get("all_room_id"),selectedRoom);
+                if(selectedCinema.isEmpty()&&choices.get("cinema_id")!=null&&!choices.get("cinema_id").isEmpty())selectedCinema=choices.get("cinema_id").get(0).value;
+                addSpinner("cinema_id", "Cụm rạp *", choices.get("cinema_id"), selectedCinema);
+                addSpinner("room_id", "Phòng chiếu thuộc cụm rạp *", childrenOf(choices.get("all_room_id"),selectedCinema), selectedRoom);
+                spinners.get("cinema_id").setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onNothingSelected(AdapterView<?> p){}public void onItemSelected(AdapterView<?> p,View v,int position,long id){Choice cinema=(Choice)p.getSelectedItem();Spinner room=spinners.get("room_id");String keep=room==null?"":selectedChoice(room);if(room!=null)bindSpinner(room,childrenOf(choices.get("all_room_id"),cinema==null?"":cinema.value),keep);}});
                 addInput("row_label", "Hàng ghế (A, B, C...) *", text("row_label"), false, false);
                 addInput("seat_number", "Số ghế *", text("seat_number"), true, false);
                 addSpinner("seat_category", "Hạng ghế *",
@@ -149,6 +176,7 @@ public final class AdminEditorActivity extends AppCompatActivity {
             Choice choice = (Choice) e.getValue().getSelectedItem();
             payload.addProperty(e.getKey(), choice == null ? "" : choice.value);
         }
+        if ("seats".equals(entity)) payload.remove("cinema_id");
         for (Map.Entry<String, SwitchMaterial> e : switches.entrySet()) payload.addProperty(e.getKey(), e.getValue().isChecked());
         if ("showtimes".equals(entity)) normalizeShowtime(payload);
         String validation = validate(payload);
@@ -157,7 +185,7 @@ public final class AdminEditorActivity extends AppCompatActivity {
         Call<JsonObject> call = repository.save(entity, payload, result -> {
             if (isFinishing() || isDestroyed()) return;
             saving = false; setBusy(false);
-            if (!result.isSuccess()) { showError(result.getMessage()); return; }
+            if (!result.isSuccess()) { if (!AdminAccessGuard.handleStatus(this,result.getHttpStatus())) showError(result.getMessage()); return; }
             Toast.makeText(this, "Đã lưu dữ liệu thành công.", Toast.LENGTH_SHORT).show();
             setResult(RESULT_OK); finish();
         });
@@ -165,7 +193,10 @@ public final class AdminEditorActivity extends AppCompatActivity {
     }
 
     private String validate(JsonObject p) {
-        if ("movies".equals(entity)) {
+        if ("cinemas".equals(entity)) {
+            if (blank(p, "name") || blank(p, "address_line") || blank(p, "city"))
+                return "Tên, địa chỉ và thành phố là bắt buộc.";
+        } else if ("movies".equals(entity)) {
             if (blank(p, "title")) return "Vui lòng nhập tên phim.";
             int duration = integer(p, "duration_minutes");
             if (duration < 1 || duration > 600) return "Thời lượng phim phải từ 1 đến 600 phút.";
@@ -206,12 +237,17 @@ public final class AdminEditorActivity extends AppCompatActivity {
     private void addSpinner(String key, String label, List<Choice> data, String selected) {
         addLabel(label); if (data == null) data = new ArrayList<>();
         Spinner spinner = new Spinner(this); spinner.setBackgroundResource(R.drawable.bg_input); spinner.setPadding(dp(10), 0, dp(10), 0);
+        bindSpinner(spinner,data,selected); fields.addView(spinner, params(52)); spinners.put(key, spinner);
+    }
+
+    private void bindSpinner(Spinner spinner,List<Choice> data,String selected){
+        if(data==null)data=new ArrayList<>();
         ArrayAdapter<Choice> adapter = new ArrayAdapter<Choice>(this, android.R.layout.simple_spinner_dropdown_item, data) {
             @Override public View getView(int position, View convert, ViewGroup parent) { return style(super.getView(position, convert, parent)); }
             @Override public View getDropDownView(int position, View convert, ViewGroup parent) { View v=style(super.getDropDownView(position, convert, parent)); v.setBackgroundColor(getColor(R.color.surface_container)); return v; }
             private View style(View v){if(v instanceof TextView){((TextView)v).setTextColor(Color.WHITE);((TextView)v).setTextSize(15);v.setPadding(dp(8),0,dp(8),0);}return v;}
         };
-        spinner.setAdapter(adapter); fields.addView(spinner, params(52)); spinners.put(key, spinner);
+        spinner.setAdapter(adapter);
         for (int i=0;i<data.size();i++) if (data.get(i).value.equals(selected)) { spinner.setSelection(i); break; }
     }
 
@@ -239,6 +275,10 @@ public final class AdminEditorActivity extends AppCompatActivity {
         }
         return out;
     }
+    private static List<Choice> toRoomChoices(JsonArray rows){List<Choice> out=new ArrayList<>();for(JsonElement e:rows){if(!e.isJsonObject())continue;JsonObject o=e.getAsJsonObject();if(!"true".equalsIgnoreCase(get(o,"is_active")))continue;out.add(new Choice(get(o,"id"),get(o,"name"),get(o,"cinema_id")));}return out;}
+    private static List<Choice> childrenOf(List<Choice> all,String parent){List<Choice> out=new ArrayList<>();if(all!=null)for(Choice c:all)if(c.parentValue.equals(parent))out.add(c);return out;}
+    private static String parentOf(List<Choice> all,String value){if(all!=null)for(Choice c:all)if(c.value.equals(value))return c.parentValue;return "";}
+    private static String selectedChoice(Spinner spinner){Object o=spinner.getSelectedItem();return o instanceof Choice?((Choice)o).value:"";}
     private static List<Choice> values(String... pairs) { List<Choice> out=new ArrayList<>();for(int i=0;i+1<pairs.length;i+=2)out.add(new Choice(pairs[i],pairs[i+1]));return out; }
     private static String get(JsonObject o,String key){JsonElement e=o.get(key);return e==null||e.isJsonNull()?"":e.getAsString();}
     private String text(String key){return get(item,key);}
@@ -251,12 +291,12 @@ public final class AdminEditorActivity extends AppCompatActivity {
     private static long longValue(JsonObject o,String key){try{return Long.parseLong(string(o,key));}catch(Exception e){return 0;}}
     private static boolean validIso(String v){return v.matches("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:00[+-]\\d{2}:\\d{2}");}
     private static String displayDate(String value){if(value==null||value.isEmpty())return "";String v=value.replace('T',' ');return v.length()>=16?v.substring(0,16):v;}
-    private static boolean isEditable(String e){return "movies".equals(e)||"rooms".equals(e)||"seats".equals(e)||"showtimes".equals(e);}
-    private static String entityLabel(String e){switch(e){case"movies":return"phim";case"rooms":return"phòng chiếu";case"seats":return"ghế";default:return"suất chiếu";}}
+    private static boolean isEditable(String e){return "movies".equals(e)||"cinemas".equals(e)||"rooms".equals(e)||"seats".equals(e)||"showtimes".equals(e);}
+    private static String entityLabel(String e){switch(e){case"movies":return"phim";case"cinemas":return"cụm rạp";case"rooms":return"phòng chiếu";case"seats":return"ghế";default:return"suất chiếu";}}
     @Override protected void onDestroy(){for(Call<?> call:calls)if(call!=null)call.cancel();super.onDestroy();}
 
     private static final class Choice {
-        final String value, label; Choice(String value,String label){this.value=value;this.label=label;}
+        final String value, label, parentValue; Choice(String value,String label){this(value,label,"");}Choice(String value,String label,String parentValue){this.value=value;this.label=label;this.parentValue=parentValue==null?"":parentValue;}
         @Override public String toString(){return label;}
     }
 }

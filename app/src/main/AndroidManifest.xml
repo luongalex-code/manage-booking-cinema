@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <application
         android:name=".CinemaApplication"
         android:allowBackup="true"
@@ -32,6 +35,8 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.admin.AdminEditorActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.admin.AdminTicketScannerActivity" android:exported="false"
+            android:screenOrientation="portrait" />
         <activity android:name=".ui.moviedetail.MovieDetailActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.showtimes.ShowtimesActivity" android:exported="false"
@@ -48,7 +53,6 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.tickets.TicketDetailActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".MainActivity" android:exported="false" />
         
     </application>
 <uses-permission android:name="android.permission.INTERNET" />

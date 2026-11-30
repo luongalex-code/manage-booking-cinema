@@ -9,7 +9,7 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_admin"
         android:layout_width="0dp"
-        android:layout_height="@dimen/appbar_height"
+        android:layout_height="52dp"
         android:background="@color/surface"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,7 +20,7 @@
                 <TextView style="@style/TextAppearance.CineApp.TitleMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quản trị hệ thống" />
                 <TextView style="@style/TextAppearance.CineApp.LabelSm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CineApp Admin" android:textColor="@color/text_secondary" />
             </LinearLayout>
-            <ImageButton android:id="@+id/btn_admin_logout" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/btn_logout" android:src="@drawable/ic_logout" app:tint="@color/text_secondary" />
+            <ImageButton android:id="@+id/btn_admin_logout" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/btn_logout" android:padding="12dp" android:src="@drawable/ic_logout" app:tint="@color/text_secondary" />
         </LinearLayout>
     </androidx.appcompat.widget.Toolbar>
 
@@ -40,9 +40,22 @@
             </LinearLayout>
 
             <TextView style="@style/TextAppearance.CineApp.HeadlineSm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Vận hành rạp" />
+            <LinearLayout android:id="@+id/admin_menu_scan" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+                <ImageView android:layout_width="36dp" android:layout_height="36dp" android:padding="6dp" android:src="@drawable/ic_ticket" app:tint="@color/primary" android:contentDescription="@null" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TextAppearance.CineApp.TitleMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Soát vé bằng QR" />
+                    <TextView style="@style/TextAppearance.CineApp.BodySm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quét và xác nhận khách vào rạp" android:textColor="@color/text_secondary" />
+                </LinearLayout>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_arrow_right" app:tint="@color/text_secondary" android:contentDescription="@null" />
+            </LinearLayout>
             <LinearLayout android:id="@+id/admin_menu_movies" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
                 <ImageView android:layout_width="36dp" android:layout_height="36dp" android:padding="6dp" android:src="@drawable/ic_movie" app:tint="@color/primary" android:contentDescription="@null" />
                 <TextView style="@style/TextAppearance.CineApp.TitleMd" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="Quản lý phim" />
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_arrow_right" app:tint="@color/text_secondary" android:contentDescription="@null" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/admin_menu_cinemas" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+                <ImageView android:layout_width="36dp" android:layout_height="36dp" android:padding="6dp" android:src="@drawable/ic_cinema_logo" app:tint="@color/primary" android:contentDescription="@null" />
+                <TextView style="@style/TextAppearance.CineApp.TitleMd" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="Cụm rạp" />
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_arrow_right" app:tint="@color/text_secondary" android:contentDescription="@null" />
             </LinearLayout>
             <LinearLayout android:id="@+id/admin_menu_rooms" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">

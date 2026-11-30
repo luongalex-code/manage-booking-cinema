@@ -23,6 +23,9 @@ public final class BookingTicketGroup {
     public int getSeatCount() { return tickets.size(); }
 
     public long getTotalVnd() {
+        Ticket representative = getRepresentative();
+        Long bookingTotal = representative != null ? representative.getBookingTotalVnd() : null;
+        if (bookingTotal != null && bookingTotal >= 0L) return bookingTotal;
         long total = 0L;
         for (Ticket ticket : tickets) {
             Long price = ticket.getPriceVnd();

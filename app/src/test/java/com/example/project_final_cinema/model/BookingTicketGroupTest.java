@@ -22,6 +22,20 @@ public class BookingTicketGroupTest {
         assertEquals("2 ghế", groups.get(0).getSeatCountText());
     }
 
+    @Test
+    public void usesDiscountedBookingTotalWhenAvailable() {
+        Ticket a4 = ticket("ticket-a4", "booking-1", "A4", 90000L);
+        Ticket a5 = ticket("ticket-a5", "booking-1", "A5", 120000L);
+        Booking booking = new Booking();
+        booking.setTotalVnd(180000L);
+        a4.getBookingItem().setBooking(booking);
+        a5.getBookingItem().setBooking(booking);
+
+        BookingTicketGroup group = BookingTicketGroup.group(Arrays.asList(a4, a5)).get(0);
+
+        assertEquals(180000L, group.getTotalVnd());
+    }
+
     private static Ticket ticket(String id, String bookingId, String seatCode, long price) {
         Ticket ticket = new Ticket();
         ticket.setId(id);

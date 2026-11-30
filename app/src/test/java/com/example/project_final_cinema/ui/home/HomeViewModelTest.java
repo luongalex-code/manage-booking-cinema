@@ -246,12 +246,6 @@ public class HomeViewModelTest {
             throw new UnsupportedOperationException();
         }
 
-        @Override
-        public Call<ResponseBody> testConnection(
-                String columns, int limit) {
-            throw new UnsupportedOperationException();
-        }
-
         ControlledCall newCall() {
             ControlledCall call = new ControlledCall();
             calls.add(call);

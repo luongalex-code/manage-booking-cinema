@@ -394,9 +394,73 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_xs"
                     android:layout_weight="1"
-                    android:text="Thông tin đơn được xác minh từ máy chủ; chưa có chức năng thanh toán."
+                    android:text="@string/booking_guarantee_notice"
                     android:textColor="@color/text_secondary" />
             </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_demo_payment_card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/bg_card_elevated"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_confirm_total_card">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/payment_method_title" />
+                <TextView
+                    style="@style/TextAppearance.CineApp.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_selected"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:text="@string/payment_demo_badge"
+                    android:textColor="@color/white" />
+            </LinearLayout>
+
+            <RadioGroup
+                android:id="@+id/rg_demo_payment_method"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:checkedButton="@id/rb_payment_vnpay"
+                android:orientation="vertical">
+                <RadioButton
+                    android:id="@+id/rb_payment_vnpay"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:buttonTint="@color/primary"
+                    android:text="@string/payment_vnpay"
+                    android:textColor="@color/text_primary" />
+                <RadioButton
+                    android:id="@+id/rb_payment_momo"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:buttonTint="@color/primary"
+                    android:text="@string/payment_momo"
+                    android:textColor="@color/text_primary" />
+                <RadioButton
+                    android:id="@+id/rb_payment_zalopay"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:buttonTint="@color/primary"
+                    android:text="@string/payment_zalopay"
+                    android:textColor="@color/text_primary" />
+            </RadioGroup>
         </LinearLayout>
         <!-- Primary Action Button: Confirm -->
         <androidx.appcompat.widget.AppCompatButton
@@ -414,7 +478,7 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ll_confirm_total_card" />
+            app:layout_constraintTop_toBottomOf="@id/ll_demo_payment_card" />
         <!-- Secondary Action Button: Back to Seats -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_return_seats"

@@ -77,6 +77,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
                 android:textColor="@color/secondary_light" />
+
+            <TextView
+                android:id="@+id/tv_success_payment"
+                style="@style/TextAppearance.CineApp.BodySm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:textColor="@color/text_secondary" />
         </LinearLayout>
 
         <androidx.appcompat.widget.AppCompatButton

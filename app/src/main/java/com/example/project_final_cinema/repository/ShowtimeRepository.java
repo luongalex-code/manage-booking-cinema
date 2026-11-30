@@ -319,6 +319,38 @@ public final class ShowtimeRepository {
         return list;
     }
 
+    public static List<ShowtimeDate> generateDatesFrom(String startYmd, int count,
+            String timeZoneId) {
+        if (startYmd == null || !startYmd.matches(DATE_REGEX)) return new ArrayList<>();
+        String tzId = timeZoneId == null || timeZoneId.trim().isEmpty()
+                ? DEFAULT_TIMEZONE : timeZoneId.trim();
+        TimeZone tz = TimeZone.getTimeZone(tzId);
+        SimpleDateFormat parser = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        parser.setLenient(false);
+        parser.setTimeZone(tz);
+        try {
+            Date start = parser.parse(startYmd);
+            if (start == null) return new ArrayList<>();
+            Calendar cal = Calendar.getInstance(tz);
+            cal.setTime(start);
+            List<ShowtimeDate> list = new ArrayList<>(Math.max(1, count));
+            SimpleDateFormat dayName = new SimpleDateFormat("EEEE", new Locale("vi", "VN"));
+            SimpleDateFormat day = new SimpleDateFormat("dd", Locale.US);
+            SimpleDateFormat monthYear = new SimpleDateFormat("MM/yyyy", Locale.US);
+            dayName.setTimeZone(tz); day.setTimeZone(tz); monthYear.setTimeZone(tz);
+            for (int i = 0; i < Math.max(1, count); i++) {
+                Date date = cal.getTime();
+                list.add(new ShowtimeDate(parser.format(date),
+                        dayName.format(date).toUpperCase(new Locale("vi", "VN")),
+                        day.format(date), monthYear.format(date), false));
+                cal.add(Calendar.DAY_OF_MONTH, 1);
+            }
+            return list;
+        } catch (Exception error) {
+            return new ArrayList<>();
+        }
+    }
+
     /**
      * Overload tuong thich nguoc: sinh ngay theo {@link #DEFAULT_TIMEZONE} ({@code "Asia/Ho_Chi_Minh"}).
      * Su dung overload {@link #generateDates(int, String)} neu biet timezone thuc te cua rap (S03).

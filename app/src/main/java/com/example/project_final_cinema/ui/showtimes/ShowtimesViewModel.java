@@ -37,6 +37,10 @@ public class ShowtimesViewModel extends ViewModel {
     private Call<List<Showtime>> activeShowtimesRequest;
     private String currentMovieId;
     private boolean cleared;
+    private boolean movieRequestFinished;
+    private boolean showtimesRequestFinished;
+    private boolean movieLoadFailed;
+    private boolean showtimesLoadFailed;
     private int requestVersion;
 
     public ShowtimesViewModel(MovieRepository movieRepository, ShowtimeRepository showtimeRepository) {
@@ -136,16 +140,45 @@ public class ShowtimesViewModel extends ViewModel {
         errorMessage.setValue(null);
         emptyState.setValue(false);
         loadingState.setValue(true);
+        movie.setValue(null);
+        movieRequestFinished = false;
+        showtimesRequestFinished = false;
+        movieLoadFailed = false;
+        showtimesLoadFailed = false;
 
         activeMovieRequest = movieRepository.getMovieById(currentMovieId, result -> {
             if (cleared || version != requestVersion) return;
-            if (result.isSuccess()) {
-                movie.setValue(result.getData());
+            movieRequestFinished = true;
+            if (result.isSuccess() && result.getData() != null) {
+                Movie loadedMovie = result.getData();
+                movie.setValue(loadedMovie);
+                selectReleaseDateIfUpcoming(loadedMovie);
             } else {
                 movie.setValue(null);
+                movieLoadFailed = true;
+                errorMessage.setValue(result.getMessage() != null ? result.getMessage()
+                        : "Không tải được thông tin phim.");
+                showtimesForDate.setValue(Collections.emptyList());
+                selectedShowtime.setValue(null);
+                if (activeShowtimesRequest != null) activeShowtimesRequest.cancel();
             }
+            finishLoadingIfReady();
         });
 
+        fetchShowtimesForSelectedDate();
+    }
+
+    private void selectReleaseDateIfUpcoming(Movie loadedMovie) {
+        String releaseDate = loadedMovie.getReleaseDate();
+        List<ShowtimeDate> currentDates = dateList.getValue();
+        if (releaseDate == null || currentDates == null || currentDates.isEmpty()
+                || releaseDate.compareTo(currentDates.get(0).getDateYmd()) <= 0) return;
+        List<ShowtimeDate> releaseDates = ShowtimeRepository.generateDatesFrom(
+                releaseDate, 7, ShowtimeRepository.DEFAULT_TIMEZONE);
+        if (releaseDates.isEmpty()) return;
+        dateList.setValue(releaseDates);
+        selectedDate.setValue(releaseDates.get(0));
+        selectedShowtime.setValue(null);
         fetchShowtimesForSelectedDate();
     }
 
@@ -162,10 +195,12 @@ public class ShowtimesViewModel extends ViewModel {
         int version = requestVersion;
         loadingState.setValue(true);
         errorMessage.setValue(null);
+        showtimesRequestFinished = false;
+        showtimesLoadFailed = false;
 
         activeShowtimesRequest = showtimeRepository.getShowtimesByDate(currentMovieId, date.getDateYmd(), result -> {
             if (cleared || version != requestVersion) return;
-            loadingState.setValue(false);
+            showtimesRequestFinished = true;
             if (result.isSuccess()) {
                 List<Showtime> list = result.getData() != null ? result.getData() : Collections.emptyList();
                 showtimesForDate.setValue(list);
@@ -180,10 +215,19 @@ public class ShowtimesViewModel extends ViewModel {
             } else {
                 showtimesForDate.setValue(Collections.emptyList());
                 errorMessage.setValue(result.getMessage());
+                showtimesLoadFailed = true;
                 emptyState.setValue(false);
                 selectedShowtime.setValue(null);
             }
+            finishLoadingIfReady();
         });
+    }
+
+    private void finishLoadingIfReady() {
+        if (movieLoadFailed || showtimesLoadFailed
+                || movieRequestFinished && showtimesRequestFinished) {
+            loadingState.setValue(false);
+        }
     }
 
     private void validateSelectedShowtime(List<Showtime> newShowtimes) {

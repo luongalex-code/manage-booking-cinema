@@ -23,6 +23,15 @@ public interface AdminApi {
     @POST("rpc/admin_cancel_booking")
     Call<JsonObject> cancelBooking(@Body CancelBookingRequest request);
 
+    @POST("rpc/admin_check_in_booking")
+    Call<JsonObject> checkInBooking(@Body CheckInRequest request);
+
+    @POST("rpc/admin_save_cinema")
+    Call<JsonObject> saveCinema(@Body CinemaSaveRequest request);
+
+    @POST("rpc/admin_archive_cinema")
+    Call<JsonObject> archiveCinema(@Body CinemaArchiveRequest request);
+
     final class EmptyBody {}
     final class EntityRequest {
         @SerializedName("p_entity") final String entity;
@@ -42,5 +51,21 @@ public interface AdminApi {
         @SerializedName("p_booking_id") final String bookingId;
         @SerializedName("p_reason") final String reason;
         public CancelBookingRequest(String bookingId, String reason) { this.bookingId = bookingId; this.reason = reason; }
+    }
+    final class CheckInRequest {
+        @SerializedName("p_booking_id") final String bookingId;
+        @SerializedName("p_booking_code") final String bookingCode;
+        public CheckInRequest(String bookingId, String bookingCode) {
+            this.bookingId = bookingId;
+            this.bookingCode = bookingCode;
+        }
+    }
+    final class CinemaSaveRequest {
+        @SerializedName("p_payload") final JsonObject payload;
+        public CinemaSaveRequest(JsonObject payload) { this.payload = payload; }
+    }
+    final class CinemaArchiveRequest {
+        @SerializedName("p_id") final String id;
+        public CinemaArchiveRequest(String id) { this.id = id; }
     }
 }

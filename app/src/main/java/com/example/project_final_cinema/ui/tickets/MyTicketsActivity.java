@@ -222,7 +222,7 @@ public class MyTicketsActivity extends AppCompatActivity {
 
     private boolean requireLogin() {
         SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (session.getAccessToken() == null) {
+        if (!session.hasSession()) {
             openLogin();
             return true;
         }

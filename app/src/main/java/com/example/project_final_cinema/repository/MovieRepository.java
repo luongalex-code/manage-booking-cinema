@@ -31,12 +31,13 @@ public final class MovieRepository {
     private static final String CINEMA_TIME_ZONE =
             "Asia/Ho_Chi_Minh";
 
-    private static final int DEFAULT_LIMIT = 20;
+    // shortcut: the demo catalog is capped at 100 movies; add paging when it grows beyond that.
+    private static final int DEFAULT_LIMIT = 100;
     private static final int MAX_LIMIT = 100;
 
     // true: Hiển thị toàn bộ phim đã công bố.
     // false: Sử dụng bộ lọc chính thức.
-    private static final boolean DEFAULT_DEMO_MODE = true;
+    private static final boolean DEFAULT_DEMO_MODE = false;
 
     private final MovieApi movieApi;
     private final TimeProvider timeProvider;

@@ -3,7 +3,6 @@ package com.example.project_final_cinema.network;
 
 import com.example.project_final_cinema.model.Movie;
 import java.util.List;
-import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Query;
@@ -69,9 +68,4 @@ public interface MovieApi {
             @Query("offset") int offset,
             @Query("order") String order);
 
-    // Retained for the existing MainActivity diagnostic; new screens use MovieRepository.
-    @GET("movies")
-    Call<ResponseBody> testConnection(
-            @Query("select") String columns,
-            @Query("limit") int limit);
 }

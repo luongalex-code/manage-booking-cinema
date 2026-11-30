@@ -185,6 +185,17 @@
                     app:tint="@color/text_tertiary" />
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/tvForgotPassword"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="10dp"
+                android:padding="4dp"
+                android:text="@string/auth_forgot_password"
+                android:textColor="@color/primary" />
+
             <!-- Validation Feedback Banner -->
             <LinearLayout
                 android:id="@+id/llValidationBox"

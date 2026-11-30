@@ -14,4 +14,6 @@
     <string name="auth_logout">Đăng xuất</string>
     <string name="auth_logout_confirm">Bạn muốn đăng xuất khỏi CineApp trên thiết bị này?</string>
     <string name="auth_cancel">Hủy</string>
+    <string name="auth_forgot_password">Quên mật khẩu?</string>
+    <string name="auth_recovery_title">Khôi phục tài khoản</string>
 </resources>

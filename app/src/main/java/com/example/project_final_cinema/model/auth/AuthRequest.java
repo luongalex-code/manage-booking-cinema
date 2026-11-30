@@ -29,6 +29,12 @@ public final class AuthRequest {
         return request;
     }
 
+    public static AuthRequest emailOnly(String email) {
+        AuthRequest request = new AuthRequest();
+        request.email = email;
+        return request;
+    }
+
     // Release password references once the request has completed.
     public void clearPassword() { password = null; }
 

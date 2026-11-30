@@ -13,6 +13,7 @@ public final class LoginViewModel extends AndroidViewModel {
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
     private final MutableLiveData<Boolean> authenticated = new MutableLiveData<>(false);
     private final MutableLiveData<String> logoutMessage = new MutableLiveData<>();
+    private final MutableLiveData<String> noticeMessage = new MutableLiveData<>();
     private boolean restoreAttempted;
     private boolean cleared;
 
@@ -25,6 +26,7 @@ public final class LoginViewModel extends AndroidViewModel {
     public LiveData<String> getErrorMessage() { return errorMessage; }
     public LiveData<Boolean> getAuthenticated() { return authenticated; }
     public LiveData<String> getLogoutMessage() { return logoutMessage; }
+    public LiveData<String> getNoticeMessage() { return noticeMessage; }
 
     public void restoreSession() {
         if (restoreAttempted || Boolean.TRUE.equals(loading.getValue())) return;
@@ -68,6 +70,25 @@ public final class LoginViewModel extends AndroidViewModel {
             logoutMessage.setValue(result.getData());
         });
     }
+
+    public void recoverPassword(String email) {
+        if (Boolean.TRUE.equals(loading.getValue())) return;
+        if (email == null || email.trim().isEmpty() || email.trim().length() > 254
+                || !android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
+            errorMessage.setValue("Vui lòng nhập email hợp lệ trước khi đặt lại mật khẩu.");
+            return;
+        }
+        loading.setValue(true);
+        errorMessage.setValue(null);
+        repository.recoverPassword(email, result -> {
+            if (cleared) return;
+            loading.setValue(false);
+            if (result.isSuccess()) noticeMessage.setValue(result.getData());
+            else errorMessage.setValue(result.getMessage());
+        });
+    }
+
+    public void consumeNotice() { noticeMessage.setValue(null); }
 
     public void consumeLogoutMessage() { logoutMessage.setValue(null); }
 

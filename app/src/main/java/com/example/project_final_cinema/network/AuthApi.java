@@ -23,4 +23,7 @@ public interface AuthApi {
 
     @POST("logout?scope=local")
     Call<Void> logout(@Header("Authorization") String authorization);
+
+    @POST("recover")
+    Call<Void> recoverPassword(@Body AuthRequest request);
 }

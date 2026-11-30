@@ -151,6 +151,24 @@ public final class AuthRepository {
         });
     }
 
+    public void recoverPassword(String email, RepositoryCallback<String> callback) {
+        worker.execute(() -> {
+            ApiResult<String> result;
+            try {
+                Response<Void> response = api.recoverPassword(
+                        AuthRequest.emailOnly(email.trim())).execute();
+                if (response.isSuccessful()) {
+                    result = ApiResult.success("Nếu email tồn tại, hệ thống đã gửi liên kết đặt lại mật khẩu.");
+                } else {
+                    result = authError(response);
+                }
+            } catch (Exception error) {
+                result = mapException(error);
+            }
+            deliver(callback, result);
+        });
+    }
+
     private ApiResult<Boolean> saveSession(AuthResponse response) {
         if (response == null || response.getAccessToken() == null
                 || response.getRefreshToken() == null || response.getRefreshToken().isEmpty()

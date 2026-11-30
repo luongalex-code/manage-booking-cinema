@@ -20,7 +20,6 @@
         <item name="android:statusBarColor">@color/status_bar_color</item>
         <item name="android:navigationBarColor">@color/navigation_bar_color</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
         <!-- Bottom Navigation View Default Style -->
         <item name="bottomNavigationStyle">@style/Widget.CineApp.BottomNavigationView</item>
     </style>

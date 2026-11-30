@@ -206,9 +206,9 @@ public class ShowtimesActivity extends AppCompatActivity {
             tvMovieDuration.setVisibility(View.GONE);
         }
 
-        String country = movie.getCountryCode();
-        if (country != null && !country.trim().isEmpty()) {
-            tvMovieGenre.setText(country.trim().toUpperCase(Locale.ROOT));
+        String genres = movie.getGenreDisplayText();
+        if (genres != null && !genres.trim().isEmpty()) {
+            tvMovieGenre.setText(genres.trim());
             tvMovieGenre.setVisibility(View.VISIBLE);
         } else {
             tvMovieGenre.setVisibility(View.GONE);
@@ -322,7 +322,7 @@ public class ShowtimesActivity extends AppCompatActivity {
 
     private boolean requireLogin() {
         SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (session.getAccessToken() == null) {
+        if (!session.hasSession()) {
             openLogin();
             return true;
         }

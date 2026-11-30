@@ -23,6 +23,7 @@ public final class AdminViewModel extends ViewModel {
     private final MutableLiveData<List<JsonObject>> items = new MutableLiveData<>(Collections.emptyList());
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<String> error = new MutableLiveData<>();
+    private final MutableLiveData<Integer> errorStatus = new MutableLiveData<>(0);
     private final MutableLiveData<Boolean> mutationSuccess = new MutableLiveData<>(false);
     private Call<?> active;
     private String entity;
@@ -32,13 +33,16 @@ public final class AdminViewModel extends ViewModel {
     public LiveData<List<JsonObject>> getItems(){return items;}
     public LiveData<Boolean> getLoading(){return loading;}
     public LiveData<String> getError(){return error;}
+    public LiveData<Integer> getErrorStatus(){return errorStatus;}
     public LiveData<Boolean> getMutationSuccess(){return mutationSuccess;}
 
-    public void loadDashboard(){cancel();loading.setValue(true);error.setValue(null);active=repository.dashboard(r->{loading.setValue(false);if(r.isSuccess())dashboard.setValue(r.getData());else error.setValue(r.getMessage());});}
-    public void load(String entity){this.entity=entity;cancel();loading.setValue(true);error.setValue(null);active=repository.list(entity,r->{loading.setValue(false);if(r.isSuccess()){ArrayList<JsonObject> list=new ArrayList<>();for(JsonElement e:r.getData())if(e.isJsonObject())list.add(e.getAsJsonObject());items.setValue(list);}else error.setValue(r.getMessage());});}
-    public void save(String entity,JsonObject payload){loading.setValue(true);error.setValue(null);active=repository.save(entity,payload,r->{loading.setValue(false);if(r.isSuccess()){mutationSuccess.setValue(true);load(entity);}else error.setValue(r.getMessage());});}
-    public void archive(String id){if(entity==null)return;loading.setValue(true);error.setValue(null);active=repository.archive(entity,id,r->{loading.setValue(false);if(r.isSuccess()){mutationSuccess.setValue(true);load(entity);}else error.setValue(r.getMessage());});}
-    public void cancelBooking(String id){loading.setValue(true);error.setValue(null);active=repository.cancelBooking(id,r->{loading.setValue(false);if(r.isSuccess()){mutationSuccess.setValue(true);load("bookings");}else error.setValue(r.getMessage());});}
+    public void loadDashboard(){cancel();start();active=repository.dashboard(r->{loading.setValue(false);if(r.isSuccess())dashboard.setValue(r.getData());else fail(r.getHttpStatus(),r.getMessage());});}
+    public void load(String entity){this.entity=entity;cancel();start();active=repository.list(entity,r->{loading.setValue(false);if(r.isSuccess()){ArrayList<JsonObject> list=new ArrayList<>();for(JsonElement e:r.getData())if(e.isJsonObject())list.add(e.getAsJsonObject());items.setValue(list);}else fail(r.getHttpStatus(),r.getMessage());});}
+    public void save(String entity,JsonObject payload){start();active=repository.save(entity,payload,r->{loading.setValue(false);if(r.isSuccess()){mutationSuccess.setValue(true);load(entity);}else fail(r.getHttpStatus(),r.getMessage());});}
+    public void archive(String id){if(entity==null)return;start();active=repository.archive(entity,id,r->{loading.setValue(false);if(r.isSuccess()){mutationSuccess.setValue(true);load(entity);}else fail(r.getHttpStatus(),r.getMessage());});}
+    public void cancelBooking(String id){start();active=repository.cancelBooking(id,r->{loading.setValue(false);if(r.isSuccess()){mutationSuccess.setValue(true);load("bookings");}else fail(r.getHttpStatus(),r.getMessage());});}
+    private void start(){loading.setValue(true);error.setValue(null);errorStatus.setValue(0);}
+    private void fail(int status,String message){errorStatus.setValue(status);error.setValue(message);}
     private void cancel(){if(active!=null){active.cancel();active=null;}}
     @Override protected void onCleared(){cancel();}
 

@@ -77,10 +77,9 @@ public final class TicketRepository {
     public Call<List<Ticket>> getMyTickets(RepositoryCallback<List<Ticket>> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
 
-        String token = sessionManager.getAccessToken();
         String userId = sessionManager.getUserId();
 
-        if (token == null || token.trim().isEmpty() || userId == null || !userId.matches(UUID_REGEX)) {
+        if (!sessionManager.hasSession() || userId == null || !userId.matches(UUID_REGEX)) {
             callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
                     "Phiên đăng nhập đã hết hạn hoặc không tồn tại. Vui lòng đăng nhập lại."));
             return null;
@@ -145,10 +144,9 @@ public final class TicketRepository {
     public Call<List<Ticket>> getTicketById(String ticketId, RepositoryCallback<Ticket> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
 
-        String token = sessionManager.getAccessToken();
         String userId = sessionManager.getUserId();
 
-        if (token == null || token.trim().isEmpty() || userId == null || !userId.matches(UUID_REGEX)) {
+        if (!sessionManager.hasSession() || userId == null || !userId.matches(UUID_REGEX)) {
             callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
                     "Phiên đăng nhập đã hết hạn hoặc không tồn tại. Vui lòng đăng nhập lại."));
             return null;
@@ -239,11 +237,10 @@ public final class TicketRepository {
     }
 
     public Call<TicketApi.CancelBookingResponse> cancelConfirmedBooking(String bookingId,
-            RepositoryCallback<Integer> callback) {
+            RepositoryCallback<TicketApi.CancelBookingResponse> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
-        String token = sessionManager.getAccessToken();
         String userId = sessionManager.getUserId();
-        if (token == null || token.trim().isEmpty() || userId == null || !userId.matches(UUID_REGEX)) {
+        if (!sessionManager.hasSession() || userId == null || !userId.matches(UUID_REGEX)) {
             callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
                     "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."));
             return null;
@@ -264,7 +261,7 @@ public final class TicketRepository {
                 } else if (response.body() == null || !response.body().isSuccess()) {
                     callback.onResult(ApiErrorHandler.invalidJson());
                 } else {
-                    callback.onResult(ApiResult.success(response.body().getReleasedSeatCount()));
+                    callback.onResult(ApiResult.success(response.body()));
                 }
             }
 

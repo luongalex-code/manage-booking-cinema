@@ -51,6 +51,10 @@ public final class SessionManager {
         return expiresAtSeconds <= System.currentTimeMillis() / 1000 + 60;
     }
 
+    public synchronized boolean hasSession() {
+        return getAccessToken() != null || refreshToken != null;
+    }
+
     public synchronized String getUserId() {
         return readClaim(accessToken, "sub");
     }

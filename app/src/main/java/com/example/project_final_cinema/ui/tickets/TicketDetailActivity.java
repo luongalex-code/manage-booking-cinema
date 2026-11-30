@@ -2,6 +2,7 @@ package com.example.project_final_cinema.ui.tickets;
 
 import android.content.Intent;
 import android.app.Dialog;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -28,9 +29,17 @@ import com.example.project_final_cinema.model.Ticket;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.MultiFormatWriter;
+import com.google.zxing.WriterException;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import java.text.NumberFormat;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class TicketDetailActivity extends AppCompatActivity {
     public static final String EXTRA_TICKET_ID = "ticket_id";
@@ -60,6 +69,9 @@ public class TicketDetailActivity extends AppCompatActivity {
     private TextView tvSeat;
     private TextView tvTotalPrice;
     private View qrContainer;
+    private ImageView ivTicketQr;
+    private TextView tvTicketQrCode;
+    private TextView tvTicketQrHint;
     private Button btnCancelTicket;
     private boolean leavingForLogin = false;
 
@@ -117,7 +129,10 @@ public class TicketDetailActivity extends AppCompatActivity {
         tvScreeningTime = findViewById(R.id.tv_ticket_screening_time);
         tvSeat = findViewById(R.id.tv_ticket_detail_seat);
         tvTotalPrice = findViewById(R.id.tv_ticket_total_price);
-        qrContainer = findViewById(R.id.fl_qr_code_container);
+        qrContainer = findViewById(R.id.ll_ticket_qr);
+        ivTicketQr = findViewById(R.id.iv_ticket_qr);
+        tvTicketQrCode = findViewById(R.id.tv_ticket_qr_code);
+        tvTicketQrHint = findViewById(R.id.tv_ticket_qr_hint);
         btnCancelTicket = findViewById(R.id.btn_cancel_ticket);
 
         if (statusBanner != null) statusBanner.setVisibility(View.GONE);
@@ -159,9 +174,16 @@ public class TicketDetailActivity extends AppCompatActivity {
                 btnCancelTicket.setText(busy ? "ĐANG HỦY..." : getString(R.string.btn_cancel_ticket));
             }
         });
-        viewModel.getCancelSuccess().observe(this, success -> {
-            if (Boolean.TRUE.equals(success)) {
-                Toast.makeText(this, "Đã hủy vé và trả ghế thành công.", Toast.LENGTH_LONG).show();
+        viewModel.getCancelResult().observe(this, result -> {
+            if (result != null && result.isSuccess()) {
+                String message = "Đã hủy vé và trả ghế thành công.";
+                if (result.isRefunded()) {
+                    message += " Hoàn " + NumberFormat.getInstance(new Locale("vi", "VN"))
+                            .format(result.getRefundAmountVnd()) + " đ qua "
+                            + result.getPaymentProvider() + " DEMO ("
+                            + result.getRefundReference() + ").";
+                }
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
                 setResult(RESULT_OK);
                 finish();
             }
@@ -179,6 +201,7 @@ public class TicketDetailActivity extends AppCompatActivity {
             tvStatusBadge.setText(ticket.getStatusDisplay());
         }
         if (btnCancelTicket != null) btnCancelTicket.setEnabled(canCancel(ticket));
+        bindTicketQr(ticket);
 
         String code = ticket.getTicketCode();
         if (tvTicketCode != null) {
@@ -229,16 +252,6 @@ public class TicketDetailActivity extends AppCompatActivity {
             if (tvScreeningTime != null) tvScreeningTime.setVisibility(View.GONE);
         }
 
-        // QR Code: Show ONLY if valid QR data is returned from Backend
-        String qr = ticket.getQrCode();
-        if (qrContainer != null) {
-            if (qr != null && !qr.trim().isEmpty()) {
-                qrContainer.setVisibility(View.VISIBLE);
-            } else {
-                qrContainer.setVisibility(View.GONE);
-            }
-        }
-
         if (ivPoster != null) {
             Glide.with(this)
                     .load(PosterUrlResolver.resolve(ticket.getMoviePosterPath()))
@@ -254,10 +267,12 @@ public class TicketDetailActivity extends AppCompatActivity {
         if (tickets == null || tickets.isEmpty()) return;
         android.widget.LinearLayout badges = findViewById(R.id.ll_ticket_seat_badges);
         badges.removeAllViews();
-        long total = 0L;
+        Long bookingTotal = tickets.get(0).getBookingTotalVnd();
+        boolean hasBookingTotal = bookingTotal != null && bookingTotal >= 0L;
+        long total = hasBookingTotal ? bookingTotal : 0L;
         for (Ticket item : tickets) {
             Long price = item.getPriceVnd();
-            if (price != null) total += price;
+            if (!hasBookingTotal && price != null) total += price;
             TextView badge = new TextView(this);
             badge.setText(item.getSeatName());
             badge.setTextColor(ContextCompat.getColor(this, R.color.white));
@@ -279,7 +294,53 @@ public class TicketDetailActivity extends AppCompatActivity {
     }
 
     private boolean canCancel(Ticket ticket) {
-        return ticket != null && "ISSUED".equalsIgnoreCase(ticket.getStatus());
+        return ticket != null && ticket.canCancel(System.currentTimeMillis());
+    }
+
+    private void bindTicketQr(Ticket ticket) {
+        String payload = TicketQrPayload.create(ticket);
+        boolean active = "ISSUED".equalsIgnoreCase(ticket.getStatus()) && !payload.isEmpty();
+        if (qrContainer != null) qrContainer.setVisibility(View.VISIBLE);
+        if (!active) {
+            if (ivTicketQr != null) ivTicketQr.setVisibility(View.GONE);
+            if (tvTicketQrCode != null) tvTicketQrCode.setVisibility(View.GONE);
+            if (tvTicketQrHint != null) tvTicketQrHint.setText(R.string.ticket_qr_invalid);
+            return;
+        }
+        try {
+            if (ivTicketQr != null) {
+                ivTicketQr.setImageBitmap(createQrBitmap(payload, dp(196)));
+                ivTicketQr.setVisibility(View.VISIBLE);
+            }
+            String bookingCode = ticket.getBookingItem().getBooking().getBookingCode();
+            if (tvTicketQrCode != null) {
+                tvTicketQrCode.setText(getString(R.string.ticket_qr_booking_code, bookingCode));
+                tvTicketQrCode.setVisibility(View.VISIBLE);
+            }
+            if (tvTicketQrHint != null) tvTicketQrHint.setText(R.string.ticket_qr_hint);
+        } catch (WriterException error) {
+            if (ivTicketQr != null) ivTicketQr.setVisibility(View.GONE);
+            if (tvTicketQrCode != null) tvTicketQrCode.setVisibility(View.GONE);
+            if (tvTicketQrHint != null) tvTicketQrHint.setText(R.string.ticket_qr_invalid);
+        }
+    }
+
+    private static Bitmap createQrBitmap(String payload, int size) throws WriterException {
+        Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
+        hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
+        hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.M);
+        hints.put(EncodeHintType.MARGIN, 1);
+        BitMatrix matrix = new MultiFormatWriter().encode(
+                payload, BarcodeFormat.QR_CODE, size, size, hints);
+        int[] pixels = new int[size * size];
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                pixels[y * size + x] = matrix.get(x, y) ? Color.BLACK : Color.WHITE;
+            }
+        }
+        Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        bitmap.setPixels(pixels, 0, size, 0, 0, size, size);
+        return bitmap;
     }
 
     private void showCancelConfirmation() {
@@ -292,7 +353,9 @@ public class TicketDetailActivity extends AppCompatActivity {
         List<Ticket> tickets = viewModel.getBookingTickets().getValue();
         int count = tickets != null ? tickets.size() : 1;
         ((TextView) dialog.findViewById(R.id.tv_cancel_booking_message)).setText(
-                "Thao tác này sẽ hủy toàn bộ " + count + " ghế trong đơn, vô hiệu vé và trả ghế về sơ đồ. Hành động không thể hoàn tác.");
+                "Thao tác này sẽ hủy toàn bộ " + count
+                        + " ghế, vô hiệu vé và trả ghế về sơ đồ. Nếu đơn đã thanh toán demo, "
+                        + "hệ thống sẽ hoàn toàn bộ số tiền. Hành động không thể hoàn tác.");
         dialog.findViewById(R.id.btn_cancel_dialog_keep).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_cancel_dialog_confirm).setOnClickListener(v -> {
             dialog.dismiss();
@@ -358,7 +421,7 @@ public class TicketDetailActivity extends AppCompatActivity {
 
     private boolean requireLogin() {
         SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (session.getAccessToken() == null) {
+        if (!session.hasSession()) {
             openLogin();
             return true;
         }

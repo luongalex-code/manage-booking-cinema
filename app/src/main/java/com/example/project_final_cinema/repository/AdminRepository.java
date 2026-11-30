@@ -39,10 +39,12 @@ public final class AdminRepository {
 
     public Call<JsonObject> save(String entity, JsonObject payload,
             RepositoryCallback<JsonObject> callback) {
-        if (!validEntity(entity) || "bookings".equals(entity) || "cinemas".equals(entity))
+        if (!validEntity(entity) || "bookings".equals(entity))
             return invalid(callback, "Nhóm dữ liệu không hỗ trợ lưu.");
         if (payload == null) return invalid(callback, "Dữ liệu không được để trống.");
-        Call<JsonObject> call = api.save(new AdminApi.SaveRequest(entity, payload));
+        Call<JsonObject> call = "cinemas".equals(entity)
+                ? api.saveCinema(new AdminApi.CinemaSaveRequest(payload))
+                : api.save(new AdminApi.SaveRequest(entity, payload));
         enqueue(call, callback);
         return call;
     }
@@ -50,7 +52,9 @@ public final class AdminRepository {
     public Call<JsonObject> archive(String entity, String id,
             RepositoryCallback<JsonObject> callback) {
         if (!validEntity(entity) || !isUuid(id)) return invalid(callback, "Dữ liệu cần vô hiệu hóa không hợp lệ.");
-        Call<JsonObject> call = api.archive(new AdminApi.ArchiveRequest(entity, id));
+        Call<JsonObject> call = "cinemas".equals(entity)
+                ? api.archiveCinema(new AdminApi.CinemaArchiveRequest(id))
+                : api.archive(new AdminApi.ArchiveRequest(entity, id));
         enqueue(call, callback);
         return call;
     }
@@ -58,6 +62,16 @@ public final class AdminRepository {
     public Call<JsonObject> cancelBooking(String id, RepositoryCallback<JsonObject> callback) {
         if (!isUuid(id)) return invalid(callback, "Mã booking không hợp lệ.");
         Call<JsonObject> call = api.cancelBooking(new AdminApi.CancelBookingRequest(id, "ADMIN_CANCELLED"));
+        enqueue(call, callback);
+        return call;
+    }
+
+    public Call<JsonObject> checkInBooking(String id, String code,
+            RepositoryCallback<JsonObject> callback) {
+        if (!isUuid(id) || code == null || !code.trim().matches("CIN-[A-Z0-9]{8,32}"))
+            return invalid(callback, "Mã QR vé không hợp lệ.");
+        Call<JsonObject> call = api.checkInBooking(
+                new AdminApi.CheckInRequest(id, code.trim()));
         enqueue(call, callback);
         return call;
     }

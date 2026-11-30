@@ -22,8 +22,8 @@ public interface BookingApi {
     @POST("rpc/release_seat_hold")
     Call<ReleaseHoldResponse> releaseHold(@Body ReleaseHoldRequest request);
 
-    @POST("rpc/confirm_booking_without_payment")
-    Call<BookingConfirmationResult> confirmBooking(@Body ConfirmBookingRequest request);
+    @POST("rpc/confirm_demo_payment")
+    Call<BookingConfirmationResult> confirmDemoPayment(@Body DemoPaymentRequest request);
 
     final class HoldSeatsRequest {
         @SerializedName("p_showtime_id") final String showtimeId;
@@ -42,9 +42,16 @@ public interface BookingApi {
         public ReleaseHoldRequest(String bookingId) { this.bookingId = bookingId; }
     }
 
-    final class ConfirmBookingRequest {
+    final class DemoPaymentRequest {
         @SerializedName("p_booking_id") final String bookingId;
-        public ConfirmBookingRequest(String bookingId) { this.bookingId = bookingId; }
+        @SerializedName("p_provider") final String provider;
+        @SerializedName("p_idempotency_key") final String idempotencyKey;
+
+        public DemoPaymentRequest(String bookingId, String provider, String idempotencyKey) {
+            this.bookingId = bookingId;
+            this.provider = provider;
+            this.idempotencyKey = idempotencyKey;
+        }
     }
 
     final class ReleaseHoldResponse {

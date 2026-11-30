@@ -126,15 +126,22 @@ public final class BookingRepository {
         return call;
     }
 
-    public Call<BookingConfirmationResult> confirmBooking(String bookingId,
+    public Call<BookingConfirmationResult> confirmDemoPayment(String bookingId, String provider,
+            String idempotencyKey,
             RepositoryCallback<BookingConfirmationResult> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
-        if (!isUuid(bookingId)) {
-            callback.onResult(validation("Mã đơn đặt vé không hợp lệ."));
+        if (!isUuid(bookingId) || !isUuid(idempotencyKey)) {
+            callback.onResult(validation("Dữ liệu thanh toán không hợp lệ."));
             return null;
         }
-        Call<BookingConfirmationResult> call = api.confirmBooking(
-                new BookingApi.ConfirmBookingRequest(bookingId));
+        String cleanProvider = provider != null ? provider.trim().toUpperCase() : "";
+        if (!cleanProvider.equals("VNPAY") && !cleanProvider.equals("MOMO")
+                && !cleanProvider.equals("ZALOPAY")) {
+            callback.onResult(validation("Vui lòng chọn phương thức thanh toán hợp lệ."));
+            return null;
+        }
+        Call<BookingConfirmationResult> call = api.confirmDemoPayment(
+                new BookingApi.DemoPaymentRequest(bookingId, cleanProvider, idempotencyKey));
         call.enqueue(new Callback<BookingConfirmationResult>() {
             @Override public void onResponse(Call<BookingConfirmationResult> request,
                     Response<BookingConfirmationResult> response) {

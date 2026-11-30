@@ -26,7 +26,7 @@ public class TicketDetailViewModel extends ViewModel {
     private final MutableLiveData<Boolean> emptyState = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> authExpired = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> cancelling = new MutableLiveData<>(false);
-    private final MutableLiveData<Boolean> cancelSuccess = new MutableLiveData<>(false);
+    private final MutableLiveData<TicketApi.CancelBookingResponse> cancelResult = new MutableLiveData<>();
     private final MutableLiveData<String> cancelError = new MutableLiveData<>();
 
     private Call<List<Ticket>> activeCall;
@@ -46,7 +46,7 @@ public class TicketDetailViewModel extends ViewModel {
     public LiveData<Boolean> getEmptyState() { return emptyState; }
     public LiveData<Boolean> getAuthExpired() { return authExpired; }
     public LiveData<Boolean> getCancelling() { return cancelling; }
-    public LiveData<Boolean> getCancelSuccess() { return cancelSuccess; }
+    public LiveData<TicketApi.CancelBookingResponse> getCancelResult() { return cancelResult; }
     public LiveData<String> getCancelError() { return cancelError; }
 
     public void loadTicketDetail(String ticketId) {
@@ -91,7 +91,7 @@ public class TicketDetailViewModel extends ViewModel {
             if (cleared) return;
             cancelling.setValue(false);
             if (result.isSuccess()) {
-                cancelSuccess.setValue(true);
+                cancelResult.setValue(result.getData());
             } else if (result.getHttpStatus() == 401) {
                 authExpired.setValue(true);
             } else {

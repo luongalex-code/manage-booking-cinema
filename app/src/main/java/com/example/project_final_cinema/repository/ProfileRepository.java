@@ -92,9 +92,7 @@ public final class ProfileRepository {
         Objects.requireNonNull(callback, "Callback không được null.");
 
         String userId = sessionManager.getUserId();
-        String token = sessionManager.getAccessToken();
-
-        if (userId == null || token == null || !userId.matches(UUID_REGEX)) {
+        if (userId == null || !sessionManager.hasSession() || !userId.matches(UUID_REGEX)) {
             callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
                     "Phiên đăng nhập đã hết hạn hoặc không tồn tại. Vui lòng đăng nhập lại."));
             return null;
@@ -172,9 +170,7 @@ public final class ProfileRepository {
         Objects.requireNonNull(callback, "Callback không được null.");
 
         String userId = sessionManager.getUserId();
-        String token = sessionManager.getAccessToken();
-
-        if (userId == null || token == null || !userId.matches(UUID_REGEX)) {
+        if (userId == null || !sessionManager.hasSession() || !userId.matches(UUID_REGEX)) {
             callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
                     "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để cập nhật."));
             return null;
@@ -253,9 +249,7 @@ public final class ProfileRepository {
         Objects.requireNonNull(callback, "Callback không được null.");
 
         String userId = sessionManager.getUserId();
-        String token = sessionManager.getAccessToken();
-
-        if (userId == null || token == null || !userId.matches(UUID_REGEX)) {
+        if (userId == null || !sessionManager.hasSession() || !userId.matches(UUID_REGEX)) {
             callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
                     "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."));
             return null;
@@ -276,8 +270,7 @@ public final class ProfileRepository {
                         callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 403,
                                 "Không có quyền truy cập thông tin vai trò."));
                     } else {
-                        // Fallback vai trò mặc định nếu server gặp lỗi khác (ví dụ chưa có bảng user_roles)
-                        callback.onResult(ApiResult.success("CUSTOMER"));
+                        callback.onResult(ApiErrorHandler.fromHttp(response.code()));
                     }
                     return;
                 }
@@ -293,7 +286,7 @@ public final class ProfileRepository {
             @Override
             public void onFailure(Call<List<UserRole>> request, Throwable t) {
                 if (!request.isCanceled()) {
-                    callback.onResult(ApiResult.success("CUSTOMER"));
+                    callback.onResult(ApiErrorHandler.fromThrowable(t));
                 }
             }
         });

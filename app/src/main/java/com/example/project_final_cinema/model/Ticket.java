@@ -20,6 +20,7 @@ import java.util.Locale;
  * </ul>
  */
 public class Ticket {
+    private static final long CANCELLATION_CUTOFF_MS = 60L * 60L * 1000L;
     @SerializedName("id")
     private String id;
 
@@ -43,10 +44,6 @@ public class Ticket {
 
     @SerializedName("voided_at")
     private String voidedAt;
-
-    // Chỉ có khi có nguồn dữ liệu hợp lệ; tuyệt đối không sinh QR code giả
-    @SerializedName("qr_code")
-    private String qrCode;
 
     @SerializedName("updated_at")
     private String updatedAt;
@@ -82,9 +79,6 @@ public class Ticket {
 
     public String getVoidedAt() { return voidedAt; }
     public void setVoidedAt(String voidedAt) { this.voidedAt = voidedAt; }
-
-    public String getQrCode() { return qrCode; }
-    public void setQrCode(String qrCode) { this.qrCode = qrCode; }
 
     public String getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(String updatedAt) { this.updatedAt = updatedAt; }
@@ -158,6 +152,18 @@ public class Ticket {
             return bookingItem.getUnitPriceVnd();
         }
         return null;
+    }
+
+    public Long getBookingTotalVnd() {
+        return bookingItem != null && bookingItem.getBooking() != null
+                ? bookingItem.getBooking().getTotalVnd() : null;
+    }
+
+    public boolean canCancel(long nowMillis) {
+        if (!"ISSUED".equalsIgnoreCase(getStatus()) || bookingItem == null
+                || bookingItem.getShowtime() == null) return false;
+        java.util.Date startsAt = bookingItem.getShowtime().getStartsAtDate();
+        return startsAt != null && nowMillis < startsAt.getTime() - CANCELLATION_CUTOFF_MS;
     }
 
     public String getFormattedPrice() {

@@ -91,8 +91,13 @@
     <string name="label_ticket_quantity">Số lượng vé</string>
     <string name="label_unit_price">Đơn giá</string>
     <string name="total_amount_label">TỔNG TIỀN THANH TOÁN</string>
-    <string name="booking_guarantee_notice">Ghế đang được giữ trong thời gian hiển thị. Xác nhận để phát hành vé demo, không thực hiện thanh toán.</string>
-    <string name="btn_confirm_booking">XÁC NHẬN ĐẶT VÉ</string>
+    <string name="booking_guarantee_notice">Thanh toán mô phỏng phục vụ demo đồ án. Hệ thống không kết nối ngân hàng và không trừ tiền thật.</string>
+    <string name="btn_confirm_booking">THANH TOÁN DEMO</string>
+    <string name="payment_method_title">Phương thức thanh toán</string>
+    <string name="payment_demo_badge">CHẾ ĐỘ DEMO</string>
+    <string name="payment_vnpay">VNPay QR</string>
+    <string name="payment_momo">Ví MoMo</string>
+    <string name="payment_zalopay">Ví ZaloPay</string>
     <string name="btn_back_to_seats">Quay lại chọn ghế</string>
     <string name="booking_success_title">Đặt vé thành công!</string>
     <string name="btn_view_ticket_detail">Xem chi tiết vé</string>
@@ -116,7 +121,7 @@
     <string name="seat_type_adjacent">Ghế tiêu chuẩn liền kề</string>
     <string name="total_ticket_price_label">TỔNG TIỀN ĐẶT VÉ</string>
     <string name="ticket_cancellation_policy_label">Quy định hủy vé:</string>
-    <string name="ticket_cancellation_policy_desc">Vé có thể hủy khi thỏa điều kiện quy định của hệ thống rạp.</string>
+    <string name="ticket_cancellation_policy_desc">Có thể hủy toàn bộ đơn trước giờ chiếu ít nhất 60 phút. Đơn thanh toán demo sẽ được hoàn toàn bộ; vé đã sử dụng không thể hủy.</string>
     <string name="btn_cancel_ticket">HỦY VÉ</string>
     <string name="cancel_ticket_subtext">Nhấn để xác nhận hủy phiên đặt chỗ này</string>
     <string name="dialog_cancel_title">Xác nhận hủy vé</string>
@@ -145,7 +150,6 @@
     <string name="cd_profile_avatar">Ảnh đại diện người dùng</string>
     <string name="cd_movie_poster">Áp phích phim</string>
     <string name="cd_screen_indicator">Màn hình chiếu</string>
-    <string name="cd_qr_code">Mã QR vé điện tử</string>
     <string name="cd_more_options">Tùy chọn khác</string>
     <string name="login_welcome">Chào mừng bạn trở lại! Đăng nhập để tiếp tục khám phá và đặt vé phim.</string>
     <string name="login_validation_notice">Vui lòng nhập đầy đủ thông tin đăng nhập.</string>
@@ -157,7 +161,8 @@
     <string name="register_quick_notice">Không yêu cầu xác thực OTP/SMS rườm rà. Tạo ngay dùng liền!</string>
     <string name="prompt_has_account">Đã có tài khoản?</string>
     <string name="greeting_hello">Xin chào,</string>
-    <string name="default_user_name">Nguyễn Văn A!</string>
+    <string name="default_user_name">Người dùng!</string>
+    <string name="greeting_user_name">%1$s!</string>
     <string name="badge_now_showing">Đang chiếu</string>
     <string name="format_2d_sub">2D Phụ Đề</string>
     <string name="badge_tet_movie">PHIM TẾT</string>
@@ -198,7 +203,7 @@
     <string name="seat_position_sub">Ghế tiêu chuẩn liền kề</string>
     <string name="total_ticket_amount">TỔNG TIỀN ĐẶT VÉ</string>
     <string name="refund_rules_title">Quy định hủy vé:</string>
-    <string name="refund_rules_desc">Vé có thể hủy khi thỏa điều kiện quy định của hệ thống rạp.</string>
+    <string name="refund_rules_desc">Vé có thể hủy trước giờ chiếu ít nhất 60 phút.</string>
     <string name="cancel_ticket_sub">Nhấn để xác nhận hủy phiên đặt chỗ này</string>
     <string name="title_profile">Tài Khoản</string>
     <string name="vip_membership">Thành viên VIP</string>
@@ -210,4 +215,21 @@
     <string name="nav_home">Trang chủ</string>
     <string name="nav_tickets">Vé của tôi</string>
     <string name="nav_profile">Tài khoản</string>
+    <string name="ticket_qr_title">MÃ QR VÀO RẠP</string>
+    <string name="ticket_qr_hint">Đưa mã này cho nhân viên rạp để kiểm tra toàn bộ đơn vé</string>
+    <string name="ticket_qr_invalid">Mã QR không còn hiệu lực</string>
+    <string name="ticket_qr_booking_code">Mã đơn: %1$s</string>
+    <string name="cd_ticket_qr">Mã QR xác nhận vé</string>
+    <string name="admin_scan_title">Soát vé vào rạp</string>
+    <string name="admin_scan_ready">Sẵn sàng quét vé</string>
+    <string name="admin_scan_prompt">Đưa mã QR vé vào khung hình</string>
+    <string name="admin_scan_again">QUÉT VÉ KHÁC</string>
+    <string name="admin_scan_cancelled">Đã đóng camera, chưa quét vé</string>
+    <string name="admin_scan_invalid">QR không hợp lệ</string>
+    <string name="admin_scan_invalid_hint">Đây không phải mã vé do CineApp phát hành.</string>
+    <string name="admin_scan_checking">Đang xác minh vé…</string>
+    <string name="admin_scan_failed">Không thể xác nhận vé</string>
+    <string name="admin_scan_success">Soát vé thành công</string>
+    <string name="admin_scan_already_used">Vé đã được sử dụng trước đó</string>
+    <string name="admin_scan_result">Mã đơn: %1$s\nPhim: %2$s\nRạp: %3$s • %4$s\nSố vé: %5$d</string>
 </resources>

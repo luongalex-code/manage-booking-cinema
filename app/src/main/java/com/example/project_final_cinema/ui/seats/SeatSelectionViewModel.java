@@ -72,6 +72,14 @@ public final class SeatSelectionViewModel extends ViewModel {
         });
     }
 
+    public void resumeAfterConfirmation() {
+        bookingHold.setValue(null);
+        selection.clear();
+        clientRequestId = BookingRepository.newClientRequestId();
+        publishSelection();
+        refresh();
+    }
+
     public void toggleSeat(Seat seat) {
         if (seat == null || seat.getId() == null || !seat.isAvailable()
                 || Boolean.TRUE.equals(submitting.getValue())) return;
