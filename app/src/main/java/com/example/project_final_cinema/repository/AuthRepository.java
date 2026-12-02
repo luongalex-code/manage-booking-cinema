@@ -170,6 +170,55 @@ public final class AuthRepository {
         });
     }
 
+    public void changePassword(String currentPassword, String newPassword, RepositoryCallback<Boolean> callback) {
+        String userId = session.getUserId();
+        String email = session.getUserEmail();
+        AuthRequest credentials = AuthRequest.credentials(email, currentPassword);
+        AuthRequest update = AuthRequest.passwordChange(currentPassword, newPassword);
+        worker.execute(() -> {
+            String temporaryToken = null;
+            ApiResult<Boolean> result;
+            try {
+                if (userId == null || email == null || !userId.equals(session.getUserId()) || !session.hasSession()) {
+                    result = ApiResult.failure(ApiResult.ErrorType.HTTP, 401,
+                            "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại để đổi mật khẩu.");
+                } else {
+                    // The password grant verifies the current password even when the project's
+                    // optional current_password setting is disabled. Use the verified session for PUT.
+                    Response<AuthResponse> verification = api.login(credentials).execute();
+                    AuthResponse verified = verification.body();
+                    if (!verification.isSuccessful()) {
+                        result = authError(verification, true);
+                    } else if (verified == null || verified.getAccessToken() == null
+                            || verified.getRefreshToken() == null || verified.getRefreshToken().isEmpty()
+                            || !userId.equals(verified.getUserId())) {
+                        result = ApiErrorHandler.invalidJson();
+                    } else {
+                        temporaryToken = verified.getAccessToken();
+                        Response<AuthResponse.User> response = api.changePassword("Bearer " + temporaryToken, update).execute();
+                        if (response.isSuccessful()) {
+                            // Password updates preserve the session that performed the update.
+                            result = saveSession(verified);
+                            if (result.isSuccess()) temporaryToken = null;
+                        } else {
+                            result = authError(response);
+                        }
+                    }
+                }
+            } catch (Exception error) {
+                result = mapException(error);
+            } finally {
+                credentials.clearPassword();
+                update.clearPassword();
+                if (temporaryToken != null) {
+                    try { closeErrorBody(api.logout("Bearer " + temporaryToken).execute()); }
+                    catch (Exception ignored) { /* The temporary session was never stored on the device. */ }
+                }
+            }
+            deliver(callback, result);
+        });
+    }
+
     private ApiResult<Boolean> saveSession(AuthResponse response) {
         if (response == null || response.getAccessToken() == null
                 || response.getRefreshToken() == null || response.getRefreshToken().isEmpty()
@@ -186,6 +235,10 @@ public final class AuthRepository {
     }
 
     private <T> ApiResult<T> authError(Response<?> response) {
+        return authError(response, false);
+    }
+
+    private <T> ApiResult<T> authError(Response<?> response, boolean checkingCurrentPassword) {
         String code = "";
         if (response.errorBody() != null) {
             try {
@@ -210,7 +263,13 @@ public final class AuthRepository {
         String message;
         switch (code) {
             case "invalid_credentials":
-            case "invalid_grant": message = "Email hoặc mật khẩu không đúng."; break;
+            case "invalid_grant":
+                message = checkingCurrentPassword ? "Mật khẩu hiện tại không đúng." : "Email hoặc mật khẩu không đúng.";
+                break;
+            case "current_password_mismatch": message = "Mật khẩu hiện tại không đúng."; break;
+            case "same_password": message = "Mật khẩu mới phải khác mật khẩu hiện tại."; break;
+            case "reauthentication_needed":
+                message = "Vui lòng đăng nhập lại trước khi đổi mật khẩu."; break;
             case "email_not_confirmed": message = "Email chưa được xác minh. Hãy mở email xác minh rồi đăng nhập lại."; break;
             case "user_already_exists": case "email_exists": message = "Không thể đăng ký email này. Hãy thử đăng nhập hoặc dùng email khác."; break;
             case "weak_password": message = "Mật khẩu chưa đáp ứng chính sách bảo mật của hệ thống."; break;

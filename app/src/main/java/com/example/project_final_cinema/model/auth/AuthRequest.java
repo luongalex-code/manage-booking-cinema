@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName;
 public final class AuthRequest {
     private String email;
     private String password;
+    @SerializedName("current_password") private String currentPassword;
     @SerializedName("refresh_token") private String refreshToken;
     private Metadata data;
 
@@ -35,8 +36,18 @@ public final class AuthRequest {
         return request;
     }
 
+    public static AuthRequest passwordChange(String currentPassword, String newPassword) {
+        AuthRequest request = new AuthRequest();
+        request.currentPassword = currentPassword;
+        request.password = newPassword;
+        return request;
+    }
+
     // Release password references once the request has completed.
-    public void clearPassword() { password = null; }
+    public void clearPassword() {
+        password = null;
+        currentPassword = null;
+    }
 
     private static final class Metadata {
         @SerializedName("full_name") private final String fullName;

@@ -7,6 +7,7 @@ import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 
 public interface AuthApi {
     @POST("token?grant_type=password")
@@ -20,6 +21,10 @@ public interface AuthApi {
 
     @GET("user")
     Call<AuthResponse.User> getUser(@Header("Authorization") String authorization);
+
+    @PUT("user")
+    Call<AuthResponse.User> changePassword(@Header("Authorization") String authorization,
+            @Body AuthRequest request);
 
     @POST("logout?scope=local")
     Call<Void> logout(@Header("Authorization") String authorization);

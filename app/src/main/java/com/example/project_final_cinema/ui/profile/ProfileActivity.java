@@ -145,6 +145,9 @@ public class ProfileActivity extends AppCompatActivity {
             });
         }
 
+        findViewById(R.id.btn_change_password).setOnClickListener(v ->
+                new ChangePasswordDialog().show(getSupportFragmentManager(), "change_password"));
+
         if (btnLogout != null) {
             btnLogout.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.auth_account_title)

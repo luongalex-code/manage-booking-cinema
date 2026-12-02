@@ -152,7 +152,13 @@
     <string name="btn_save_changes">LƯU THAY ĐỔI</string>
     <string name="btn_cancel_edit">Hủy chỉnh sửa</string>
     <string name="btn_logout">ĐĂNG XUẤT</string>
-    <string name="app_version_text">Phiên bản ứng dụng v2.4.0 (Build 184)</string>
+    <string name="auth_change_password">Đổi mật khẩu</string>
+    <string name="auth_current_password">Mật khẩu hiện tại</string>
+    <string name="auth_new_password">Mật khẩu mới</string>
+    <string name="auth_confirm_new_password">Xác nhận mật khẩu mới</string>
+    <string name="auth_update_password">Cập nhật mật khẩu</string>
+    <string name="auth_updating_password">Đang cập nhật…</string>
+    <string name="auth_password_updated">Đã cập nhật mật khẩu thành công.</string>
     <string name="dialog_logout_title">Đăng xuất</string>
     <string name="dialog_logout_subtitle">Xác nhận thoát phiên làm việc</string>
     <string name="dialog_logout_message">Bạn có muốn đăng xuất khỏi ứng dụng không?</string>

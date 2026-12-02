@@ -349,12 +349,25 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="@dimen/text_label_md" />
             </LinearLayout>
-            <!-- Logout Section -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_change_password"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/btn_height_secondary"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:background="@drawable/bg_button_secondary"
+                android:drawableStart="@drawable/ic_lock"
+                android:drawablePadding="@dimen/spacing_sm"
+                android:paddingHorizontal="@dimen/spacing_lg"
+                android:text="@string/auth_change_password"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_label_md"
+                android:textStyle="bold"
+                app:drawableTint="@color/primary_light" />
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_logout"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/btn_height_secondary"
-                android:layout_marginTop="@dimen/spacing_lg"
+                android:layout_marginTop="@dimen/spacing_sm"
                 android:background="@drawable/bg_button_danger"
                 android:drawableStart="@drawable/ic_logout"
                 android:drawablePadding="@dimen/spacing_sm"
@@ -363,14 +376,6 @@
                 android:textColor="@color/error"
                 android:textSize="@dimen/text_label_md"
                 android:textStyle="bold" />
-            <TextView
-                style="@style/TextAppearance.CineApp.LabelSm"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="@dimen/spacing_sm"
-                android:text="@string/app_version_text"
-                android:textColor="@color/text_disabled" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
