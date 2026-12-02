@@ -28,6 +28,7 @@ import com.example.project_final_cinema.model.MovieCategory;
 import com.example.project_final_cinema.model.Profile;
 import com.example.project_final_cinema.repository.ProfileRepository;
 import com.example.project_final_cinema.session.SessionManager;
+import com.example.project_final_cinema.ui.admin.AdminDashboardActivity;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.auth.LoginViewModel;
 import com.example.project_final_cinema.ui.moviedetail.MovieDetailActivity;
@@ -53,12 +54,10 @@ public class HomeActivity extends AppCompatActivity {
     private Runnable pendingSearch;
     private LoginViewModel authViewModel;
     private Call<List<Profile>> profileCall;
-    private boolean leavingForLogin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (requireLogin()) return;
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_home);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.homeRoot), (view, insets) -> {
@@ -96,6 +95,7 @@ public class HomeActivity extends AppCompatActivity {
         configureCategoryTabs();
         configureSearch();
         configureLogout();
+        restoreLauncherSession();
         configureNotifications();
         viewModel.loadMovies();
     }
@@ -133,38 +133,71 @@ public class HomeActivity extends AppCompatActivity {
             if (message == null) return;
             authViewModel.consumeLogoutMessage();
             Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-            openLogin();
+            startActivity(new Intent(this, HomeActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            finish();
         });
         BottomNavigationView navigation = findViewById(R.id.bottomNavigationView);
         navigation.setOnItemSelectedListener(item -> {
             if (item.getItemId() == R.id.nav_tickets) {
-                startActivity(new Intent(this, MyTicketsActivity.class));
+                openAccountScreen(MyTicketsActivity.class);
                 return false;
             }
             if (item.getItemId() == R.id.nav_profile) {
-                startActivity(new Intent(this, ProfileActivity.class));
+                openAccountScreen(ProfileActivity.class);
                 return false;
             }
             return item.getItemId() == R.id.nav_home;
         });
-        authViewModel.getLoading().observe(this, loading -> navigation.setEnabled(!Boolean.TRUE.equals(loading)));
+        authViewModel.getLoading().observe(this, loading -> {
+            boolean busy = Boolean.TRUE.equals(loading);
+            navigation.setEnabled(!busy);
+            if (!busy && !hasSession()) showGuestName();
+        });
+    }
+
+    private void restoreLauncherSession() {
+        if (!Intent.ACTION_MAIN.equals(getIntent().getAction()) || !hasSession()) return;
+        authViewModel.getAuthenticated().observe(this, authenticated -> {
+            if (!Boolean.TRUE.equals(authenticated)) return;
+            ProfileRepository.getInstance(this).fetchCurrentUserRole(result -> {
+                if (isFinishing() || isDestroyed() || !result.isSuccess()
+                        || !"ADMIN".equalsIgnoreCase(result.getData())) return;
+                startActivity(new Intent(this, AdminDashboardActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+                finish();
+            });
+        });
+        authViewModel.restoreSession();
     }
 
     private void configureNotifications() {
         findViewById(R.id.view_notification_dot).setVisibility(View.GONE);
         findViewById(R.id.fl_btn_notification).setOnClickListener(view ->
-                startActivity(new Intent(this, MyTicketsActivity.class)));
+                openAccountScreen(MyTicketsActivity.class));
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        if (!requireLogin()) loadCurrentUserName();
+    protected void onResume() {
+        super.onResume();
+        if (hasSession()) {
+            loadCurrentUserName();
+        } else {
+            showGuestName();
+        }
+    }
+
+    private void showGuestName() {
+        if (profileCall != null) profileCall.cancel();
+        ((TextView) findViewById(R.id.tv_user_fullname)).setText(R.string.greeting_guest);
     }
 
     private void loadCurrentUserName() {
         if (profileCall != null) profileCall.cancel();
         TextView userName = findViewById(R.id.tv_user_fullname);
+        if (getString(R.string.greeting_guest).contentEquals(userName.getText())) {
+            userName.setText(R.string.default_user_name);
+        }
         profileCall = ProfileRepository.getInstance(this).getCurrentProfile(result -> {
             profileCall = null;
             if (isFinishing() || isDestroyed() || !result.isSuccess() || result.getData() == null) return;
@@ -173,22 +206,12 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    private boolean requireLogin() {
-        SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (!session.hasSession()) {
-            openLogin();
-            return true;
-        }
-        return false;
+    private boolean hasSession() {
+        return SessionManager.getInstance(getApplicationContext()).hasSession();
     }
 
-    private void openLogin() {
-        if (leavingForLogin) return;
-        leavingForLogin = true;
-        cancelPendingSearch();
-        startActivity(new Intent(this, LoginActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
-        finish();
+    private void openAccountScreen(Class<?> screen) {
+        startActivity(new Intent(this, hasSession() ? screen : LoginActivity.class));
     }
 
     private void configureSearch() {

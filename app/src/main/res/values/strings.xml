@@ -46,6 +46,9 @@
     <string name="badge_academic_project">Đồ án môn học • Công nghệ Phần mềm</string>
     <!-- Home Screen Strings -->
     <string name="greeting_prefix">Xin chào,</string>
+    <string name="greeting_guest">Khách!</string>
+    <string name="auth_continue_as_guest">Tiếp tục xem phim</string>
+    <string name="booking_showtime_closed">Suất chiếu đã ngừng bán. Vui lòng chọn suất khác.</string>
     <string name="search_movie_hint">Tìm kiếm phim theo tên...</string>
     <string name="tab_now_showing">Đang chiếu</string>
     <string name="tab_upcoming">Sắp chiếu</string>

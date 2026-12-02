@@ -3,6 +3,7 @@ package com.example.project_final_cinema.ui.profile;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -223,7 +224,9 @@ public class ProfileActivity extends AppCompatActivity {
             if (message == null) return;
             authViewModel.consumeLogoutMessage();
             Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-            openLogin();
+            startActivity(new Intent(this, HomeActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            finish();
         });
     }
 
@@ -263,6 +266,17 @@ public class ProfileActivity extends AppCompatActivity {
         if (btnSave != null) btnSave.setVisibility(edit ? View.VISIBLE : View.GONE);
         if (btnCancelEdit != null) btnCancelEdit.setVisibility(edit ? View.VISIBLE : View.GONE);
         if (tvToggleEdit != null) tvToggleEdit.setText(edit ? "Đóng" : "Chỉnh sửa");
+
+        if (edit && !isSaving && etFullName != null) {
+            etFullName.requestFocus();
+            if (etFullName.getText() != null) {
+                etFullName.setSelection(etFullName.getText().length());
+            }
+            InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showSoftInput(etFullName, InputMethodManager.SHOW_IMPLICIT);
+            }
+        }
 
         renderState();
     }

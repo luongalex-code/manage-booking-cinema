@@ -11,7 +11,6 @@ import com.google.gson.annotations.SerializedName;
  *   <li>{@code booking_code}: Mã đặt chỗ công khai (TEXT, ví dụ: CIN-A1B2C3D4)</li>
  *   <li>{@code user_id}: Tham chiếu {@code auth.users(id)}</li>
  *   <li>{@code showtime_id}: Tham chiếu {@code showtimes(id)}</li>
- *   <li>{@code status}: Trạng thái đơn đặt (PENDING_PAYMENT, CONFIRMED, EXPIRED, CANCELLED, ...)</li>
  *   <li>{@code total_vnd}: Tổng tiền đơn vé sau giảm giá</li>
  *   <li>{@code created_at}, {@code confirmed_at}: Dấu thời gian do server duy trì</li>
  * </ul>

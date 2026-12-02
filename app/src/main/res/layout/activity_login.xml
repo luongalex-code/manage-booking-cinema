@@ -261,6 +261,16 @@
                 android:text="@string/auth_retry_session"
                 android:textColor="@color/text_primary"
                 android:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnContinueAsGuest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="@string/auth_continue_as_guest"
+                android:textColor="@color/text_primary"
+                android:visibility="gone" />
         </LinearLayout>
 
         <!-- Register Link Navigation Row -->

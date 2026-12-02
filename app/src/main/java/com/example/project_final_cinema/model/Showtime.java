@@ -132,6 +132,10 @@ public class Showtime {
         return parseIsoTimestamp(startsAt);
     }
 
+    public Date getSalesCloseAtDate() {
+        return parseIsoTimestamp(salesCloseAt);
+    }
+
     public Date getEndsAtDate() {
         return parseIsoTimestamp(endsAt);
     }
@@ -284,7 +288,7 @@ public class Showtime {
 
         // 4. Kiem tra sales_close_at — nullable; fail closed neu co gia tri ma parse loi
         if (salesCloseAt != null && !salesCloseAt.trim().isEmpty()) {
-            Date closeDate = parseIsoTimestamp(salesCloseAt);
+            Date closeDate = getSalesCloseAtDate();
             // Parse loi → khong ro con ban khong → fail closed
             if (closeDate == null) return false;
             if (nowMs >= closeDate.getTime()) return false;

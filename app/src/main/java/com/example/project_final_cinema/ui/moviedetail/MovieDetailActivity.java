@@ -15,8 +15,6 @@ import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
 import com.example.project_final_cinema.R;
 import com.example.project_final_cinema.model.Movie;
-import com.example.project_final_cinema.session.SessionManager;
-import com.example.project_final_cinema.ui.auth.LoginActivity;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
 import com.example.project_final_cinema.ui.showtimes.ShowtimesActivity;
 import java.util.Locale;
@@ -51,7 +49,6 @@ public class MovieDetailActivity extends AppCompatActivity {
     private TextView tvDetailSynopsis;
     private View showtimesTeaser;
     private Button btnViewShowtimes;
-    private boolean leavingForLogin;
     private PlayerView trailerPlayerView;
     private View trailerSection;
     private TextView trailerUnavailable;
@@ -61,7 +58,6 @@ public class MovieDetailActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (requireLogin()) return;
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_movie_detail);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.detailRoot), (view, insets) -> {
@@ -263,11 +259,6 @@ public class MovieDetailActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
 
-        // Kiểm tra trạng thái đăng nhập
-        if (requireLogin()) {
-            return;
-        }
-
         // Khởi tạo trailer nếu dữ liệu phim đã có
         if (viewModel != null) {
             Movie movie = viewModel.getMovie().getValue();
@@ -278,22 +269,6 @@ public class MovieDetailActivity extends AppCompatActivity {
         }
     }
 
-    private boolean requireLogin() {
-        SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (!session.hasSession()) {
-            openLogin();
-            return true;
-        }
-        return false;
-    }
-
-    private void openLogin() {
-        if (leavingForLogin) return;
-        leavingForLogin = true;
-        startActivity(new Intent(this, LoginActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
-        finish();
-    }
     private void initializeTrailer(String trailerUrl) {
 
         // Nếu phim không có trailer

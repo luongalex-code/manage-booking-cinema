@@ -8,8 +8,11 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.os.BundleCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -33,6 +36,8 @@ import java.util.Locale;
 
 public class ShowtimesActivity extends AppCompatActivity {
     public static final String EXTRA_MOVIE_ID = "movie_id";
+    private static final String STATE_PENDING_SEATS = "pending_seats";
+    private static final String STATE_SALES_END = "pending_sales_end";
 
     private ShowtimesViewModel viewModel;
     private View scrollShowtimes;
@@ -62,12 +67,29 @@ public class ShowtimesActivity extends AppCompatActivity {
 
     private TextView tvSummarySelectedSlot;
     private Button btnContinueToSeats;
-    private boolean leavingForLogin;
+    private Intent pendingSeatSelection;
+    private long pendingSalesEnd;
+    private final ActivityResultLauncher<Intent> loginLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                Intent seats = pendingSeatSelection;
+                pendingSeatSelection = null;
+                if (result.getResultCode() != RESULT_OK || seats == null || !hasSession()) return;
+                if (ServerClock.now() >= pendingSalesEnd) {
+                    viewModel.revalidateSelection();
+                    Toast.makeText(this, R.string.booking_showtime_closed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                startActivity(seats);
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (requireLogin()) return;
+        if (savedInstanceState != null) {
+            pendingSeatSelection = BundleCompat.getParcelable(
+                    savedInstanceState, STATE_PENDING_SEATS, Intent.class);
+            pendingSalesEnd = savedInstanceState.getLong(STATE_SALES_END);
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_showtimes);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.showtimesRoot), (view, insets) -> {
@@ -255,7 +277,8 @@ public class ShowtimesActivity extends AppCompatActivity {
     private void openSeatSelection() {
         Showtime showtime = viewModel.getSelectedShowtime().getValue();
         Movie movie = viewModel.getMovie().getValue();
-        if (showtime == null || movie == null) {
+        if (showtime == null || movie == null || !showtime.isEligibleForSelection(ServerClock.now())) {
+            viewModel.revalidateSelection();
             Toast.makeText(this, "Vui lòng chọn một suất chiếu hợp lệ.", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -281,7 +304,15 @@ public class ShowtimesActivity extends AppCompatActivity {
         intent.putExtra(SeatSelectionActivity.EXTRA_CINEMA, showtime.getCinemaName());
         intent.putExtra(SeatSelectionActivity.EXTRA_STANDARD_PRICE, standardPrice);
         intent.putExtra(SeatSelectionActivity.EXTRA_VIP_PRICE, vipPrice);
-        startActivity(intent);
+        if (hasSession()) {
+            startActivity(intent);
+        } else if (pendingSeatSelection == null) {
+            pendingSeatSelection = intent;
+            Date salesClose = showtime.getSalesCloseAtDate();
+            long startsAt = showtime.getStartsAtDate().getTime();
+            pendingSalesEnd = salesClose == null ? startsAt : Math.min(startsAt, salesClose.getTime());
+            loginLauncher.launch(new Intent(this, LoginActivity.class));
+        }
     }
 
     private void renderState() {
@@ -308,9 +339,10 @@ public class ShowtimesActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
-        requireLogin();
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putParcelable(STATE_PENDING_SEATS, pendingSeatSelection);
+        outState.putLong(STATE_SALES_END, pendingSalesEnd);
     }
 
     @Override
@@ -321,20 +353,7 @@ public class ShowtimesActivity extends AppCompatActivity {
         }
     }
 
-    private boolean requireLogin() {
-        SessionManager session = SessionManager.getInstance(getApplicationContext());
-        if (!session.hasSession()) {
-            openLogin();
-            return true;
-        }
-        return false;
-    }
-
-    private void openLogin() {
-        if (leavingForLogin) return;
-        leavingForLogin = true;
-        startActivity(new Intent(this, LoginActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
-        finish();
+    private boolean hasSession() {
+        return SessionManager.getInstance(getApplicationContext()).hasSession();
     }
 }

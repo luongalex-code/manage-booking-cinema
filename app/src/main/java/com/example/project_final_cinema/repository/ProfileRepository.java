@@ -75,7 +75,7 @@ public final class ProfileRepository {
      * <p>Xử lý các trường hợp:
      * <ul>
      *   <li>Chưa đăng nhập / Phiên hết hạn → trả về lỗi {@link ApiResult.ErrorType#HTTP} (HTTP 401).</li>
-     *   <li>Hồ sơ không tồn tại trên server → trả về lỗi {@link ApiResult.ErrorType#HTTP} (HTTP 404).</li>
+     *   <li>Nếu server trả về danh sách rỗng, dùng email của phiên hiện tại cho hồ sơ mặc định.</li>
      *   <li>Lỗi quyền truy cập RLS → trả về lỗi {@link ApiResult.ErrorType#HTTP} (HTTP 403).</li>
      *   <li>Lỗi mạng / timeout / parse → phân loại typed error qua {@link ApiErrorHandler}.</li>
      * </ul>
@@ -125,8 +125,9 @@ public final class ProfileRepository {
                 }
 
                 if (body.isEmpty()) {
-                    callback.onResult(ApiResult.failure(ApiResult.ErrorType.HTTP, 404,
-                            "Chưa có thông tin hồ sơ người dùng trên hệ thống."));
+                    Profile fallback = new Profile(userId, "", null, null);
+                    fallback.setEmail(sessionManager.getUserEmail());
+                    callback.onResult(ApiResult.success(fallback));
                     return;
                 }
 

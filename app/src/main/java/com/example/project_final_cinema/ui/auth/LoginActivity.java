@@ -7,6 +7,8 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,10 +26,24 @@ public class LoginActivity extends AppCompatActivity {
     private EditText email;
     private EditText password;
     private boolean navigating;
+    private final ActivityResultLauncher<Intent> registerLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() != RESULT_OK) return;
+                Intent data = result.getData();
+                if (data != null && data.getBooleanExtra(EXTRA_CONFIRM_EMAIL, false)) {
+                    getIntent().putExtra(EXTRA_CONFIRM_EMAIL, true);
+                    renderState();
+                } else {
+                    openHome();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null && savedInstanceState.getBoolean(EXTRA_CONFIRM_EMAIL)) {
+            getIntent().putExtra(EXTRA_CONFIRM_EMAIL, true);
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.loginRoot), (view, insets) -> {
@@ -57,8 +73,12 @@ public class LoginActivity extends AppCompatActivity {
             return true;
         });
         findViewById(R.id.btnRestoreSession).setOnClickListener(view -> viewModel.retryRestore());
-        findViewById(R.id.tvRegisterLink).setOnClickListener(view ->
-                startActivity(new Intent(this, RegisterActivity.class)));
+        findViewById(R.id.tvRegisterLink).setOnClickListener(view -> {
+            Intent register = new Intent(this, RegisterActivity.class);
+            if (isBookingLogin()) registerLauncher.launch(register);
+            else startActivity(register);
+        });
+        findViewById(R.id.btnContinueAsGuest).setOnClickListener(view -> openGuestHome());
         viewModel.getLoading().observe(this, ignored -> renderState());
         viewModel.getErrorMessage().observe(this, ignored -> renderState());
         viewModel.getAuthenticated().observe(this, authenticated -> {
@@ -99,6 +119,25 @@ public class LoginActivity extends AppCompatActivity {
         findViewById(R.id.btnRestoreSession).setVisibility(!loading
                 && (session.getRefreshToken() != null || session.getAccessToken() != null)
                 ? View.VISIBLE : View.GONE);
+        findViewById(R.id.btnContinueAsGuest).setVisibility(!loading
+                && !isBookingLogin() && !session.hasSession() ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(EXTRA_CONFIRM_EMAIL, getIntent().getBooleanExtra(EXTRA_CONFIRM_EMAIL, false));
+    }
+
+    private boolean isBookingLogin() {
+        // Màn chọn suất mở Login để nhận lại kết quả. Các màn còn lại mở Login bình thường.
+        return getPackageName().equals(getCallingPackage());
+    }
+
+    private void openGuestHome() {
+        startActivity(new Intent(this, HomeActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        finish();
     }
 
     private void openHome() {
@@ -107,8 +146,13 @@ public class LoginActivity extends AppCompatActivity {
         password.setText("");
         ProfileRepository.getInstance(this).fetchCurrentUserRole(result -> {
             if (isFinishing() || isDestroyed()) return;
-            Class<?> destination = result.isSuccess() && "ADMIN".equalsIgnoreCase(result.getData())
-                    ? AdminDashboardActivity.class : HomeActivity.class;
+            boolean admin = result.isSuccess() && "ADMIN".equalsIgnoreCase(result.getData());
+            if (isBookingLogin() && !admin) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
+            Class<?> destination = admin ? AdminDashboardActivity.class : HomeActivity.class;
             startActivity(new Intent(this, destination)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
             finish();

@@ -99,6 +99,11 @@ public class RegisterActivity extends AppCompatActivity {
         navigating = true;
         password.setText("");
         confirmation.setText("");
+        if (getCallingActivity() != null) {
+            setResult(RESULT_OK, new Intent().putExtra(LoginActivity.EXTRA_CONFIRM_EMAIL, !authenticated));
+            finish();
+            return;
+        }
         Intent intent = authenticated ? new Intent(this, HomeActivity.class)
                 : new Intent(this, LoginActivity.class).putExtra(LoginActivity.EXTRA_CONFIRM_EMAIL, true);
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
