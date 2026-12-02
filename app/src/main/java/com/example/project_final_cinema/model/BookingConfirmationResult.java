@@ -13,6 +13,11 @@ public final class BookingConfirmationResult {
     @SerializedName("ticket_ids") private List<String> ticketIds;
     @SerializedName("payment_reference") private String paymentReference;
     @SerializedName("payment_provider") private String paymentProvider;
+    @SerializedName("payment_code") private String paymentCode;
+    @SerializedName("account_number") private String accountNumber;
+    @SerializedName("bank_name") private String bankName;
+    @SerializedName("holder_name") private String holderName;
+    @SerializedName("review_required") private boolean reviewRequired;
 
     public boolean isSuccess() { return Boolean.TRUE.equals(success); }
     public String getBookingId() { return bookingId; }
@@ -22,4 +27,9 @@ public final class BookingConfirmationResult {
     public List<String> getTicketIds() { return ticketIds != null ? ticketIds : Collections.emptyList(); }
     public String getPaymentReference() { return paymentReference != null ? paymentReference : ""; }
     public String getPaymentProvider() { return paymentProvider != null ? paymentProvider : ""; }
+    public String getPaymentCode() { return paymentCode != null ? paymentCode : ""; }
+    public String getAccountNumber() { return accountNumber != null ? accountNumber : ""; }
+    public String getBankName() { return bankName != null ? bankName : ""; }
+    public String getHolderName() { return holderName != null ? holderName : ""; }
+    public boolean requiresReview() { return reviewRequired; }
 }

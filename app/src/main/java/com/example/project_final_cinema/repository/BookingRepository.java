@@ -11,7 +11,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 import okhttp3.ResponseBody;
@@ -104,7 +103,7 @@ public final class BookingRepository {
             return null;
         }
         Call<BookingApi.ReleaseHoldResponse> call = api.releaseHold(
-                new BookingApi.ReleaseHoldRequest(bookingId));
+                new BookingApi.BookingRequest(bookingId));
         call.enqueue(new Callback<BookingApi.ReleaseHoldResponse>() {
             @Override public void onResponse(Call<BookingApi.ReleaseHoldResponse> request,
                     Response<BookingApi.ReleaseHoldResponse> response) {
@@ -127,22 +126,14 @@ public final class BookingRepository {
         return call;
     }
 
-    public Call<BookingConfirmationResult> confirmDemoPayment(String bookingId, String provider,
-            String idempotencyKey,
+    public Call<BookingConfirmationResult> getSepayPayment(String bookingId,
             RepositoryCallback<BookingConfirmationResult> callback) {
         Objects.requireNonNull(callback, "Callback không được null.");
-        if (!isUuid(bookingId) || !isUuid(idempotencyKey)) {
+        if (!isUuid(bookingId)) {
             callback.onResult(validation("Dữ liệu thanh toán không hợp lệ."));
             return null;
         }
-        String cleanProvider = provider != null ? provider.trim().toUpperCase(Locale.ROOT) : "";
-        if (!cleanProvider.equals("VNPAY") && !cleanProvider.equals("MOMO")
-                && !cleanProvider.equals("ZALOPAY")) {
-            callback.onResult(validation("Vui lòng chọn phương thức thanh toán hợp lệ."));
-            return null;
-        }
-        Call<BookingConfirmationResult> call = api.confirmDemoPayment(
-                new BookingApi.DemoPaymentRequest(bookingId, cleanProvider, idempotencyKey));
+        Call<BookingConfirmationResult> call = api.getSepayPayment(new BookingApi.BookingRequest(bookingId));
         call.enqueue(new Callback<BookingConfirmationResult>() {
             @Override public void onResponse(Call<BookingConfirmationResult> request,
                     Response<BookingConfirmationResult> response) {
@@ -151,8 +142,10 @@ public final class BookingRepository {
                     ApiResult<BookingHold> error = readRpcError(response);
                     callback.onResult(ApiResult.failure(error.getErrorType(), error.getHttpStatus(),
                             error.getMessage()));
-                } else if (response.body() == null || !response.body().isSuccess()
-                        || response.body().getTicketIds().isEmpty()) {
+                } else if (response.body() == null || !bookingId.equalsIgnoreCase(response.body().getBookingId())
+                        || response.body().getStatus().isEmpty()
+                        || ("PAID".equals(response.body().getStatus()) && (!response.body().isSuccess()
+                            || response.body().getTicketIds().isEmpty()))) {
                     callback.onResult(ApiErrorHandler.invalidJson());
                 } else {
                     callback.onResult(ApiResult.success(response.body()));

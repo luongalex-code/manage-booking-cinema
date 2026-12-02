@@ -41,7 +41,7 @@ public final class BookingSuccessActivity extends AppCompatActivity {
         String provider = textExtra(EXTRA_PAYMENT_PROVIDER);
         String reference = textExtra(EXTRA_PAYMENT_REFERENCE);
         ((TextView) findViewById(R.id.tv_success_payment)).setText(
-                provider + " DEMO • " + reference);
+                "SEPAY".equals(provider) ? "SePay VietQR • " + reference : provider + " DEMO • " + reference);
         findViewById(R.id.btn_success_view_tickets).setOnClickListener(v -> {
             startActivity(new Intent(this, MyTicketsActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));

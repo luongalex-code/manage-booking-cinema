@@ -19,9 +19,13 @@ public final class BookingConfirmationViewModelTest {
                 null, null, 1_000_000L, 600));
     }
 
-    @Test public void paymentRequestIdSurvivesViewModelRecreation() {
-        String bookingId = "11111111-1111-1111-1111-111111111111";
-        assertEquals(BookingConfirmationViewModel.paymentRequestId(bookingId),
-                BookingConfirmationViewModel.paymentRequestId(bookingId));
+    @Test public void missingServerDeadlineAndDurationUseFiveMinutes() {
+        assertEquals(1_300_000L, BookingConfirmationViewModel.calculateDeadlineMillis(
+                null, null, 1_000_000L, 0));
+    }
+
+    @Test public void expiredServerDeadlineDoesNotRestartCountdown() {
+        assertEquals(1_000_000L, BookingConfirmationViewModel.calculateDeadlineMillis(
+                "2026-11-30T11:59:00Z", "2026-11-30T12:00:00Z", 1_000_000L, 600));
     }
 }

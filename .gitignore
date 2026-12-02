@@ -32,5 +32,13 @@ Thumbs.db
 .env
 .env.*
 
-# Local Supabase CLI link/cache; reproducible SQL lives in backend/baseline.
-/supabase/
+# Track the webhook source while keeping local Supabase CLI link/cache ignored.
+/supabase/*
+!/supabase/config.toml
+!/supabase/functions/
+/supabase/functions/*
+!/supabase/functions/sepay-webhook/
+/supabase/functions/sepay-webhook/*
+!/supabase/functions/sepay-webhook/index.ts
+!/supabase/functions/sepay-webhook/webhook.mjs
+!/supabase/functions/sepay-webhook/webhook.test.mjs

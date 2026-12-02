@@ -6,7 +6,7 @@ import android.app.AlertDialog;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.RadioGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,11 +17,13 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
 import com.example.project_final_cinema.R;
+import com.example.project_final_cinema.model.BookingConfirmationResult;
 import com.example.project_final_cinema.ui.home.PosterUrlResolver;
 import com.example.project_final_cinema.ui.seats.SeatSelectionActivity;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
+import okhttp3.HttpUrl;
 
 public final class BookingConfirmationActivity extends AppCompatActivity {
     public static final String EXTRA_BOOKING_ID = "confirm_booking_id";
@@ -38,6 +40,8 @@ public final class BookingConfirmationActivity extends AppCompatActivity {
     private final NumberFormat money = NumberFormat.getInstance(new Locale("vi", "VN"));
     private BookingConfirmationViewModel viewModel;
     private Button submitButton;
+    private ImageView paymentQr;
+    private String loadedQrUrl;
     private boolean completing;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +54,7 @@ public final class BookingConfirmationActivity extends AppCompatActivity {
             return insets;
         });
         submitButton = findViewById(R.id.btn_submit_booking_confirm);
+        paymentQr = findViewById(R.id.iv_vietqr);
         bindData();
 
         viewModel = new ViewModelProvider(this, new BookingConfirmationViewModel.Factory(this))
@@ -59,14 +64,28 @@ public final class BookingConfirmationActivity extends AppCompatActivity {
                 getIntent().getStringExtra(EXTRA_EXPIRES_AT),
                 getIntent().getStringExtra(EXTRA_SERVER_TIME),
                 getIntent().getLongExtra(EXTRA_HOLD_RECEIVED_AT_MS, System.currentTimeMillis()),
-                getIntent().getIntExtra(EXTRA_HOLD_SECONDS, 600));
+                getIntent().getIntExtra(EXTRA_HOLD_SECONDS, BookingConfirmationViewModel.HOLD_SECONDS));
 
         findViewById(R.id.btn_back_confirm).setOnClickListener(v -> cancelAndReturn());
         findViewById(R.id.btn_return_seats).setOnClickListener(v -> cancelAndReturn());
-        submitButton.setOnClickListener(v -> completeReservation());
+        submitButton.setOnClickListener(v -> {
+            loadedQrUrl = null;
+            renderPayment();
+            viewModel.refreshPayment();
+        });
         getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { cancelAndReturn(); }
         });
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        viewModel.startPolling();
+    }
+
+    @Override protected void onStop() {
+        viewModel.stopPolling();
+        super.onStop();
     }
 
     private void bindData() {
@@ -129,66 +148,99 @@ public final class BookingConfirmationActivity extends AppCompatActivity {
         });
         viewModel.getReleasing().observe(this, releasing -> {
             boolean busy = Boolean.TRUE.equals(releasing);
-            submitButton.setEnabled(!busy);
             findViewById(R.id.btn_return_seats).setEnabled(!busy);
+            renderPayment();
         });
-        viewModel.getConfirming().observe(this, confirming -> {
-            boolean busy = Boolean.TRUE.equals(confirming);
-            completing = busy;
-            submitButton.setEnabled(!busy);
-            submitButton.setText(busy ? "ĐANG THANH TOÁN..." : getString(R.string.btn_confirm_booking));
-            findViewById(R.id.btn_return_seats).setEnabled(!busy);
-        });
-        viewModel.getConfirmationResult().observe(this, result -> {
-            if (result == null || !result.isSuccess()) return;
-            completing = true;
-            Intent intent = new Intent(this, BookingSuccessActivity.class);
-            intent.putExtras(getIntent());
-            intent.putExtra(BookingSuccessActivity.EXTRA_BOOKING_CODE, result.getBookingCode());
-            intent.putExtra(BookingSuccessActivity.EXTRA_TOTAL, result.getTotalVnd());
-            intent.putStringArrayListExtra(BookingSuccessActivity.EXTRA_TICKET_IDS,
-                    new ArrayList<>(result.getTicketIds()));
-            intent.putExtra(BookingSuccessActivity.EXTRA_PAYMENT_REFERENCE,
-                    result.getPaymentReference());
-            intent.putExtra(BookingSuccessActivity.EXTRA_PAYMENT_PROVIDER,
-                    result.getPaymentProvider());
-            startActivity(intent);
-            finish();
-        });
+        viewModel.getPayment().observe(this, ignored -> renderPayment());
         viewModel.getReleased().observe(this, released -> {
             if (Boolean.TRUE.equals(released)) returnToSeats();
         });
-        viewModel.getExpired().observe(this, expired -> {
-            if (Boolean.TRUE.equals(expired) && !completing) {
-                Toast.makeText(this, "Thời gian giữ ghế đã hết. Vui lòng chọn lại.", Toast.LENGTH_LONG).show();
-                finish();
-            }
+        viewModel.getExpired().observe(this, ignored -> renderPayment());
+        viewModel.getExpiryComplete().observe(this, finished -> {
+            if (!Boolean.TRUE.equals(finished) || completing || isFinishing()) return;
+            Toast.makeText(this, R.string.sepay_expired, Toast.LENGTH_LONG).show();
+            returnToSeats();
         });
-        viewModel.getError().observe(this, error -> {
-            if (error != null) Toast.makeText(this, error, Toast.LENGTH_LONG).show();
-        });
+        viewModel.getError().observe(this, ignored -> renderPayment());
         viewModel.getReleaseError().observe(this, error -> {
             if (error != null) showReleaseFailure(error);
         });
     }
 
-    private void cancelAndReturn() { viewModel.releaseHold(); }
-    private void completeReservation() {
-        RadioGroup methods = findViewById(R.id.rg_demo_payment_method);
-        int selected = methods.getCheckedRadioButtonId();
-        String provider = selected == R.id.rb_payment_momo ? "MOMO"
-                : selected == R.id.rb_payment_zalopay ? "ZALOPAY" : "VNPAY";
-        String label = selected == R.id.rb_payment_momo ? "Ví MoMo"
-                : selected == R.id.rb_payment_zalopay ? "Ví ZaloPay" : "VNPay QR";
+    private void cancelAndReturn() {
+        if (completing || Boolean.TRUE.equals(viewModel.getReleasing().getValue())
+                || Boolean.TRUE.equals(viewModel.getExpired().getValue())) return;
+        BookingConfirmationResult payment = viewModel.getPayment().getValue();
+        if (payment != null && ("EXPIRED".equals(payment.getStatus()) || "CANCELLED".equals(payment.getStatus()))) {
+            returnToSeats();
+            return;
+        }
         new AlertDialog.Builder(this)
-                .setTitle("Xác nhận thanh toán demo")
-                .setMessage("Phương thức: " + label
-                        + "\nSố tiền: " + formatMoney(getIntent().getLongExtra(EXTRA_TOTAL, 0L))
-                        + "\n\nĐây là giao dịch mô phỏng, không trừ tiền thật.")
-                .setNegativeButton("Quay lại", null)
-                .setPositiveButton("Thanh toán", (dialog, which) ->
-                        viewModel.confirmDemoPayment(provider))
+                .setTitle(R.string.sepay_cancel_title)
+                .setMessage(R.string.sepay_cancel_message)
+                .setNegativeButton(R.string.sepay_keep_waiting, null)
+                .setPositiveButton(R.string.sepay_cancel_title, (dialog, which) -> viewModel.releaseHold())
                 .show();
+    }
+
+    private void renderPayment() {
+        BookingConfirmationResult payment = viewModel.getPayment().getValue();
+        String status = payment == null ? "" : payment.getStatus();
+        if ("PAID".equals(status) && payment.isSuccess()) {
+            if (!completing) openSuccess(payment);
+            return;
+        }
+
+        boolean expired = Boolean.TRUE.equals(viewModel.getExpired().getValue());
+        boolean pending = "PENDING".equals(status) && !expired;
+        boolean review = payment != null && payment.requiresReview();
+        int message = R.string.sepay_loading;
+        if (expired || "EXPIRED".equals(status)) message = R.string.sepay_expired;
+        else if (review) message = R.string.sepay_review;
+        else if ("CANCELLED".equals(status)) message = R.string.sepay_cancelled;
+        else if ("UNAVAILABLE".equals(status)) message = R.string.sepay_unavailable;
+        else if (pending) message = R.string.sepay_pending;
+        ((TextView) findViewById(R.id.tv_vietqr_status)).setText(message);
+
+        TextView errorView = findViewById(R.id.tv_vietqr_error);
+        String error = viewModel.getError().getValue();
+        errorView.setText(error);
+        errorView.setVisibility(error == null || expired ? View.GONE : View.VISIBLE);
+        submitButton.setEnabled(!expired && !"EXPIRED".equals(status) && !"CANCELLED".equals(status)
+                && !Boolean.TRUE.equals(viewModel.getReleasing().getValue()));
+        findViewById(R.id.tv_vietqr_auto_check).setVisibility(pending && error == null ? View.VISIBLE : View.GONE);
+
+        TextView details = findViewById(R.id.tv_vietqr_details);
+        boolean showQr = pending && !review && !payment.getPaymentCode().isEmpty();
+        findViewById(R.id.ll_vietqr_instructions).setVisibility(showQr ? View.VISIBLE : View.GONE);
+        paymentQr.setVisibility(showQr ? View.VISIBLE : View.GONE);
+        if (!showQr) return;
+
+        String memo = "SEVQR " + payment.getPaymentCode();
+        details.setText(getString(R.string.sepay_transfer_details, payment.getBankName(),
+                payment.getAccountNumber(), payment.getHolderName(), formatMoney(payment.getTotalVnd()), memo));
+        String url = new HttpUrl.Builder().scheme("https").host("vietqr.app").addPathSegment("img")
+                .addQueryParameter("acc", payment.getAccountNumber()).addQueryParameter("bank", payment.getBankName())
+                .addQueryParameter("holder", payment.getHolderName()).addQueryParameter("template", "compact")
+                .addQueryParameter("showinfo", "true").addQueryParameter("amount", Long.toString(payment.getTotalVnd()))
+                .addQueryParameter("des", memo).build().toString();
+        if (!url.equals(loadedQrUrl)) {
+            loadedQrUrl = url;
+            Glide.with(this).load(url).fitCenter().into(paymentQr);
+        }
+    }
+
+    private void openSuccess(BookingConfirmationResult payment) {
+        completing = true;
+        Intent intent = new Intent(this, BookingSuccessActivity.class);
+        intent.putExtras(getIntent());
+        intent.putExtra(BookingSuccessActivity.EXTRA_BOOKING_CODE, payment.getBookingCode());
+        intent.putExtra(BookingSuccessActivity.EXTRA_TOTAL, payment.getTotalVnd());
+        intent.putStringArrayListExtra(BookingSuccessActivity.EXTRA_TICKET_IDS, new ArrayList<>(payment.getTicketIds()));
+        intent.putExtra(BookingSuccessActivity.EXTRA_PAYMENT_REFERENCE, payment.getPaymentReference());
+        intent.putExtra(BookingSuccessActivity.EXTRA_PAYMENT_PROVIDER, payment.getPaymentProvider());
+        startActivity(intent);
+        finish();
     }
 
     private void showReleaseFailure(String message) {

@@ -1,0 +1,4 @@
+project_id = "project_final_cinema"
+
+[functions.sepay-webhook]
+verify_jwt = false

@@ -74,18 +74,6 @@
                 android:layout_marginStart="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:text="@string/step_check_info" />
-            <TextView
-                android:id="@+id/tv_countdown_timer"
-                style="@style/TextAppearance.CineApp.LabelSm"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card_elevated"
-                android:drawableStart="@drawable/ic_clock"
-                android:drawablePadding="4dp"
-                android:paddingHorizontal="@dimen/spacing_sm"
-                android:paddingVertical="4dp"
-                tools:text="@string/countdown_timer"
-                android:textColor="@color/primary" />
         </LinearLayout>
         <!-- Main Booking Details Card -->
         <LinearLayout
@@ -399,7 +387,7 @@
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
-            android:id="@+id/ll_demo_payment_card"
+            android:id="@+id/ll_vietqr_payment_card"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
@@ -410,75 +398,125 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/ll_confirm_total_card">
 
-            <LinearLayout
+            <TextView
+                style="@style/TextAppearance.CineApp.TitleMd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-                <TextView
-                    style="@style/TextAppearance.CineApp.TitleMd"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/payment_method_title" />
-                <TextView
-                    style="@style/TextAppearance.CineApp.LabelSm"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_chip_selected"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp"
-                    android:text="@string/payment_demo_badge"
-                    android:textColor="@color/white" />
-            </LinearLayout>
+                android:text="@string/sepay_title" />
 
-            <RadioGroup
-                android:id="@+id/rg_demo_payment_method"
+            <TextView
+                android:id="@+id/tv_vietqr_status"
+                style="@style/TextAppearance.CineApp.BodyMd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:checkedButton="@id/rb_payment_vnpay"
-                android:orientation="vertical">
-                <RadioButton
-                    android:id="@+id/rb_payment_vnpay"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/sepay_loading"
+                android:textColor="@color/primary_light" />
+
+            <TextView
+                android:id="@+id/tv_vietqr_auto_check"
+                style="@style/TextAppearance.CineApp.LabelSm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sepay_auto_check"
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/spacing_sm">
+
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/sepay_time_remaining" />
+
+                <TextView
+                    android:id="@+id/tv_countdown_timer"
+                    style="@style/TextAppearance.CineApp.TitleMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/primary_light"
+                    tools:text="@string/countdown_timer" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/iv_vietqr"
+                android:layout_width="220dp"
+                android:layout_height="236dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:background="@color/white"
+                android:contentDescription="@string/sepay_qr_description"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/ll_vietqr_instructions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/TextAppearance.CineApp.TitleMd"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:buttonTint="@color/primary"
-                    android:text="@string/payment_vnpay"
-                    android:textColor="@color/text_primary" />
-                <RadioButton
-                    android:id="@+id/rb_payment_momo"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sepay_transfer_heading" />
+
+                <TextView
+                    android:id="@+id/tv_vietqr_details"
+                    style="@style/TextAppearance.CineApp.BodyMd"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:buttonTint="@color/primary"
-                    android:text="@string/payment_momo"
-                    android:textColor="@color/text_primary" />
-                <RadioButton
-                    android:id="@+id/rb_payment_zalopay"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:textIsSelectable="true" />
+
+                <TextView
+                    style="@style/TextAppearance.CineApp.BodyMd"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:buttonTint="@color/primary"
-                    android:text="@string/payment_zalopay"
-                    android:textColor="@color/text_primary" />
-            </RadioGroup>
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="@string/sepay_instructions"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_vietqr_error"
+                style="@style/TextAppearance.CineApp.BodyMd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:textColor="@color/primary_light"
+                android:visibility="gone" />
         </LinearLayout>
         <!-- Primary Action Button: Confirm -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_submit_booking_confirm"
             android:layout_width="0dp"
-            android:layout_height="@dimen/btn_height_primary"
+            android:layout_height="@dimen/btn_height_secondary"
             android:layout_marginTop="@dimen/spacing_lg"
-            android:background="@drawable/bg_button_primary"
-            android:drawableStart="@drawable/ic_check_circle"
+            android:background="@drawable/bg_button_secondary"
             android:drawablePadding="@dimen/spacing_sm"
             android:paddingHorizontal="@dimen/spacing_lg"
-            android:text="@string/btn_confirm_booking"
+            android:text="@string/sepay_check_status"
             android:textColor="@color/white"
-            android:textSize="@dimen/text_label_lg"
+            android:textSize="@dimen/text_label_md"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ll_demo_payment_card" />
+            app:layout_constraintTop_toBottomOf="@id/ll_vietqr_payment_card" />
         <!-- Secondary Action Button: Back to Seats -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_return_seats"
