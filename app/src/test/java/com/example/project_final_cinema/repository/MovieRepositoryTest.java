@@ -112,6 +112,48 @@ public class MovieRepositoryTest {
     }
 
     @Test
+    public void upcomingDateUsesShowtimeBoundsAndOptionalTitle() throws Exception {
+        AwaitResult<List<Movie>> dateOnly = new AwaitResult<>();
+        repository.getUpcomingMoviesOnShowtimeDate("2026-12-06", "", dateOnly);
+        assertTrue(dateOnly.await().isSuccess());
+        assertEquals("gt.2026-11-06", capturedRequest.url().queryParameter("release_date"));
+        assertEquals(java.util.Arrays.asList("gte.2026-12-05T17:00:00Z", "lt.2026-12-06T17:00:00Z"),
+                capturedRequest.url().queryParameterValues("showtimes.starts_at"));
+        assertNull(capturedRequest.url().queryParameter("title"));
+
+        AwaitResult<List<Movie>> dateAndTitle = new AwaitResult<>();
+        repository.getUpcomingMoviesOnShowtimeDate("2026-12-07", "  Mai  ", dateAndTitle);
+        assertTrue(dateAndTitle.await().isSuccess());
+        assertEquals(java.util.Arrays.asList("gte.2026-12-06T17:00:00Z", "lt.2026-12-07T17:00:00Z"),
+                capturedRequest.url().queryParameterValues("showtimes.starts_at"));
+        assertEquals("ilike.*Mai*", capturedRequest.url().queryParameter("title"));
+        assertEquals("eq.PUBLISHED", capturedRequest.url().queryParameter("publication_status"));
+        assertEquals("eq.SCHEDULED", capturedRequest.url().queryParameter("showtimes.status"));
+        assertTrue(capturedRequest.url().queryParameter("select").contains("showtimes!inner"));
+    }
+
+    @Test
+    public void todayOnlyQueriesShowtimesThatHaveNotStarted() throws Exception {
+        AwaitResult<List<Movie>> callback = new AwaitResult<>();
+        repository.getUpcomingMoviesOnShowtimeDate("2026-11-06", "", callback);
+        assertTrue(callback.await().isSuccess());
+        assertEquals(java.util.Arrays.asList("gt.2026-11-06T00:00:00.000Z", "lt.2026-11-06T17:00:00Z"),
+                capturedRequest.url().queryParameterValues("showtimes.starts_at"));
+    }
+
+    @Test
+    public void pastAndInvalidDatesDoNotQueryUpcomingMovies() throws Exception {
+        AwaitResult<List<Movie>> past = new AwaitResult<>();
+        repository.getUpcomingMoviesOnShowtimeDate("2026-11-05", "", past);
+        assertTrue(past.await().getData().isEmpty());
+
+        AwaitResult<List<Movie>> invalid = new AwaitResult<>();
+        repository.getUpcomingMoviesOnShowtimeDate("2026-11-31", "", invalid);
+        assertEquals(ApiResult.ErrorType.VALIDATION, invalid.await().getErrorType());
+        assertNull(capturedRequest);
+    }
+
+    @Test
     public void detailReturnsOneMovie() throws Exception {
         json = "[{\"id\":\"" + MOVIE_ID + "\",\"title\":\"Mai\"}]";
         AwaitResult<Movie> callback = new AwaitResult<>();

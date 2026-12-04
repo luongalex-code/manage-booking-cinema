@@ -24,12 +24,6 @@ public final class AdminRepository {
 
     public AdminRepository(AdminApi api) { this.api = Objects.requireNonNull(api); }
 
-    public Call<JsonObject> dashboard(RepositoryCallback<JsonObject> callback) {
-        Call<JsonObject> call = api.getDashboard(new AdminApi.EmptyBody());
-        enqueue(call, callback);
-        return call;
-    }
-
     public Call<JsonArray> list(String entity, RepositoryCallback<JsonArray> callback) {
         if (!validEntity(entity)) return invalid(callback, "Nhóm quản trị không hợp lệ.");
         Call<JsonArray> call = api.list(new AdminApi.EntityRequest(entity));

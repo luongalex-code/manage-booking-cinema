@@ -10,6 +10,8 @@ import com.example.project_final_cinema.network.ApiErrorHandler;
 import com.example.project_final_cinema.network.MovieApi;
 
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -225,6 +227,36 @@ public final class MovieRepository {
         }
 
         enqueueCategorizedList(call, category, callback);
+        return call;
+    }
+
+    public Call<List<Movie>> getUpcomingMoviesOnShowtimeDate(String showtimeDate, String keyword,
+            RepositoryCallback<List<Movie>> callback) {
+        Objects.requireNonNull(callback, "Callback không được null.");
+        String[] bounds = showtimeDate != null && showtimeDate.matches("\\d{4}-\\d{2}-\\d{2}")
+                ? ShowtimeRepository.computeUtcDateBounds(showtimeDate, CINEMA_TIME_ZONE) : null;
+        if (bounds == null) {
+            callback.onResult(ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0,
+                    "Ngày chiếu không hợp lệ."));
+            return null;
+        }
+        QueryClock clock = queryClock();
+        if (showtimeDate.compareTo(clock.cinemaDate) < 0) {
+            callback.onResult(ApiResult.success(Collections.emptyList()));
+            return null;
+        }
+
+        String query = keyword == null ? "" : keyword.trim();
+        if (query.length() > 200) {
+            callback.onResult(ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0,
+                    "Từ khóa tìm kiếm phải có từ 1 đến 200 ký tự."));
+            return null;
+        }
+        String from = showtimeDate.equals(clock.cinemaDate) ? "gt." + clock.utcInstant : "gte." + bounds[0];
+        Call<List<Movie>> call = movieApi.getUpcomingMoviesOnShowtimeDate("gt." + clock.cinemaDate,
+                query.isEmpty() ? null : "ilike.*" + query + "*",
+                Arrays.asList(from, "lt." + bounds[1]), DEFAULT_LIMIT, UPCOMING_ORDER);
+        enqueueCategorizedList(call, MovieCategory.UPCOMING, callback);
         return call;
     }
 

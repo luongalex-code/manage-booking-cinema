@@ -26,6 +26,7 @@ public class HomeViewModel extends ViewModel {
     private final MutableLiveData<Boolean> emptyState = new MutableLiveData<>(false);
     private final MutableLiveData<MovieCategory> selectedCategory =
             new MutableLiveData<>(MovieCategory.NOW_SHOWING);
+    private final MutableLiveData<String> upcomingShowtimeDate = new MutableLiveData<>("");
     private Call<List<Movie>> activeRequest;
     private String searchQuery = "";
     private boolean hasLoaded;
@@ -43,6 +44,14 @@ public class HomeViewModel extends ViewModel {
     public LiveData<Boolean> getEmptyState() { return emptyState; }
     public LiveData<MovieCategory> getSelectedCategory() { return selectedCategory; }
     public String getSearchQuery() { return searchQuery; }
+    LiveData<String> getUpcomingShowtimeDate() { return upcomingShowtimeDate; }
+
+    void setUpcomingShowtimeDate(String date) {
+        if (cleared || Objects.equals(date, upcomingShowtimeDate.getValue())) return;
+        upcomingShowtimeDate.setValue(date);
+        movies.setValue(Collections.emptyList());
+        requestMovies();
+    }
 
     public void loadMovies() {
         if (!cleared && !hasLoaded && !requestInFlight) requestMovies();
@@ -86,7 +95,11 @@ public class HomeViewModel extends ViewModel {
         loadingState.setValue(true);
         MovieCategory category = selectedCategory.getValue();
         if (category == null) category = MovieCategory.NOW_SHOWING;
-        if (searchQuery.isEmpty()) {
+        String showtimeDate = upcomingShowtimeDate.getValue();
+        if (category == MovieCategory.UPCOMING && showtimeDate != null && !showtimeDate.isEmpty()) {
+            activeRequest = repository.getUpcomingMoviesOnShowtimeDate(showtimeDate, searchQuery,
+                    result -> receiveResult(version, result));
+        } else if (searchQuery.isEmpty()) {
             activeRequest = repository.getMoviesByCategory(category,
                     result -> receiveResult(version, result));
         } else {

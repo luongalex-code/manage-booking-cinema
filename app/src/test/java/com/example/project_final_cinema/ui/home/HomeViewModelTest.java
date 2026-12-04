@@ -246,6 +246,12 @@ public class HomeViewModelTest {
             throw new UnsupportedOperationException();
         }
 
+        @Override
+        public Call<List<Movie>> getUpcomingMoviesOnShowtimeDate(String releaseDate, String filter,
+                List<String> startFilters, int limit, String order) {
+            return newCall();
+        }
+
         ControlledCall newCall() {
             ControlledCall call = new ControlledCall();
             calls.add(call);

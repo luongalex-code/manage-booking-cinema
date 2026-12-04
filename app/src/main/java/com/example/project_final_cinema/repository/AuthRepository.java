@@ -19,6 +19,7 @@ import java.util.concurrent.Executors;
 import retrofit2.Response;
 
 public final class AuthRepository {
+    private static final String EMAIL_ALREADY_REGISTERED = "Email này đã được đăng ký. Vui lòng đăng nhập hoặc dùng email khác.";
     private static volatile AuthRepository instance;
     // Serialize refresh-token rotation, sign-in and logout for the whole application.
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -72,6 +73,8 @@ public final class AuthRepository {
                         result = ApiErrorHandler.invalidJson();
                     } else if (body.getAccessToken() != null) {
                         result = saveSession(body);
+                    } else if (body.hasEmptyIdentities()) {
+                        result = ApiResult.failure(ApiResult.ErrorType.VALIDATION, 0, EMAIL_ALREADY_REGISTERED);
                     } else {
                         // Supabase returns a user without tokens when email confirmation is required.
                         session.clearSession();
@@ -247,6 +250,9 @@ public final class AuthRepository {
                     code = body.get("error_code").getAsString();
                 } else if (body.has("error") && !body.get("error").isJsonNull()) {
                     code = body.get("error").getAsString();
+                } else if (body.has("msg") && body.get("msg").isJsonPrimitive()
+                        && "User already registered".equalsIgnoreCase(body.get("msg").getAsString())) {
+                    code = "user_already_exists";
                 }
                 if ("invalid_grant".equals(code) && body.has("error_description")) {
                     String desc = body.get("error_description").getAsString().toLowerCase(Locale.ROOT);
@@ -271,7 +277,7 @@ public final class AuthRepository {
             case "reauthentication_needed":
                 message = "Vui lòng đăng nhập lại trước khi đổi mật khẩu."; break;
             case "email_not_confirmed": message = "Email chưa được xác minh. Hãy mở email xác minh rồi đăng nhập lại."; break;
-            case "user_already_exists": case "email_exists": message = "Không thể đăng ký email này. Hãy thử đăng nhập hoặc dùng email khác."; break;
+            case "user_already_exists": case "email_exists": message = EMAIL_ALREADY_REGISTERED; break;
             case "weak_password": message = "Mật khẩu chưa đáp ứng chính sách bảo mật của hệ thống."; break;
             case "email_address_invalid": case "validation_failed": message = "Thông tin đăng ký chưa hợp lệ. Kiểm tra email và mật khẩu."; break;
             case "signup_disabled": case "email_provider_disabled": message = "Đăng ký bằng email chưa được bật trên Supabase."; break;

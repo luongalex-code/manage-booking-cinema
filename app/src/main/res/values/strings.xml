@@ -254,4 +254,24 @@
     <string name="admin_scan_result">Mã đơn: %1$s\nPhim: %2$s\nRạp: %3$s • %4$s\nSố vé: %5$d</string>
     <string name="movie_trailer_title">Trailer phim</string>
     <string name="movie_trailer_unavailable">Trailer đang được cập nhật</string>
+    <string name="admin_report_day">Theo ngày</string>
+    <string name="admin_report_month">Theo tháng</string>
+    <string name="admin_report_from">Từ %1$s</string>
+    <string name="admin_report_to">Đến %1$s</string>
+    <string name="admin_report_from_month">Chọn tháng bắt đầu</string>
+    <string name="admin_report_to_month">Chọn tháng kết thúc</string>
+    <string name="admin_report_month_field">Tháng</string>
+    <string name="admin_report_year_field">Năm</string>
+    <string name="admin_report_month_error">Nhập tháng từ 1 đến 12.</string>
+    <string name="admin_report_year_error">Nhập năm từ 1900 đến 2100.</string>
+    <string name="admin_report_cinema">Chọn cụm rạp</string>
+    <string name="admin_report_all_cinemas">Tất cả cụm rạp</string>
+    <string name="admin_report_view_showtimes">Xem các suất chiếu</string>
+    <string name="admin_report_apply">Áp dụng</string>
+    <string name="admin_report_movie_count">Số phim chiếu</string>
+    <string name="admin_report_showtime_count">Số suất chiếu</string>
+    <string name="admin_report_revenue">Doanh thu</string>
+    <string name="admin_report_currency">%1$s đ</string>
+    <string name="admin_report_ticket_count">Vé đã bán · %1$s</string>
+    <string name="admin_report_no_value">—</string>
 </resources>

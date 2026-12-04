@@ -1,5 +1,6 @@
 package com.example.project_final_cinema.ui.home;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -27,6 +28,7 @@ import com.example.project_final_cinema.model.Movie;
 import com.example.project_final_cinema.model.MovieCategory;
 import com.example.project_final_cinema.model.Profile;
 import com.example.project_final_cinema.repository.ProfileRepository;
+import com.example.project_final_cinema.repository.ShowtimeRepository;
 import com.example.project_final_cinema.session.SessionManager;
 import com.example.project_final_cinema.ui.admin.AdminDashboardActivity;
 import com.example.project_final_cinema.ui.auth.LoginActivity;
@@ -35,8 +37,10 @@ import com.example.project_final_cinema.ui.moviedetail.MovieDetailActivity;
 import com.example.project_final_cinema.ui.profile.ProfileActivity;
 import com.example.project_final_cinema.ui.tickets.MyTicketsActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 import retrofit2.Call;
 
 public class HomeActivity extends AppCompatActivity {
@@ -86,8 +90,13 @@ public class HomeActivity extends AppCompatActivity {
         viewModel.getEmptyState().observe(this, ignored -> renderState());
         viewModel.getSelectedCategory().observe(this, category -> {
             renderCategoryTabs(category);
+            findViewById(R.id.upcoming_date_filter).setVisibility(
+                    category == MovieCategory.UPCOMING ? View.VISIBLE : View.GONE);
             renderState();
         });
+        viewModel.getUpcomingShowtimeDate().observe(this, this::renderShowtimeDate);
+        findViewById(R.id.btn_upcoming_showtime_date).setOnClickListener(view -> pickShowtimeDate());
+        findViewById(R.id.btn_clear_upcoming_showtime_date).setOnClickListener(view -> applyShowtimeDate(""));
         findViewById(R.id.btnRetryMovies).setOnClickListener(view -> {
             cancelPendingSearch();
             viewModel.refreshMovies();
@@ -241,17 +250,63 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
+    private void pickShowtimeDate() {
+        Calendar cinemaToday = Calendar.getInstance(TimeZone.getTimeZone(ShowtimeRepository.DEFAULT_TIMEZONE));
+        Calendar earliest = Calendar.getInstance();
+        earliest.clear();
+        earliest.set(cinemaToday.get(Calendar.YEAR), cinemaToday.get(Calendar.MONTH),
+                cinemaToday.get(Calendar.DAY_OF_MONTH));
+
+        Calendar initial = (Calendar) earliest.clone();
+        String selected = viewModel.getUpcomingShowtimeDate().getValue();
+        if (selected != null && !selected.isEmpty()) {
+            initial.set(Integer.parseInt(selected.substring(0, 4)),
+                    Integer.parseInt(selected.substring(5, 7)) - 1, Integer.parseInt(selected.substring(8, 10)));
+            if (initial.before(earliest)) initial = earliest;
+        }
+        DatePickerDialog dialog = new DatePickerDialog(this, android.R.style.Theme_Material_Dialog_Alert,
+                (picker, year, month, day) -> applyShowtimeDate(
+                        String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day)),
+                initial.get(Calendar.YEAR), initial.get(Calendar.MONTH), initial.get(Calendar.DAY_OF_MONTH));
+        dialog.getDatePicker().setMinDate(earliest.getTimeInMillis());
+        dialog.show();
+    }
+
+    private void applyShowtimeDate(String date) {
+        if (date.equals(viewModel.getUpcomingShowtimeDate().getValue())) return;
+        cancelPendingSearch();
+        viewModel.setUpcomingShowtimeDate(date);
+    }
+
+    private void renderShowtimeDate(String date) {
+        TextView button = findViewById(R.id.btn_upcoming_showtime_date);
+        boolean selected = date != null && !date.isEmpty();
+        if (selected) {
+            button.setText(getString(R.string.movie_filter_showtime_date_selected, formatShowtimeDate(date)));
+        } else {
+            button.setText(R.string.movie_filter_showtime_date);
+        }
+        findViewById(R.id.btn_clear_upcoming_showtime_date).setVisibility(selected ? View.VISIBLE : View.GONE);
+    }
+
+    private static String formatShowtimeDate(String date) {
+        return date.substring(8, 10) + "/" + date.substring(5, 7) + "/" + date.substring(0, 4);
+    }
+
     private void renderState() {
         boolean loading = Boolean.TRUE.equals(viewModel.getLoadingState().getValue());
         boolean empty = Boolean.TRUE.equals(viewModel.getEmptyState().getValue());
         String error = viewModel.getErrorMessage().getValue();
         progress.setVisibility(loading ? View.VISIBLE : View.GONE);
-        errorContainer.setVisibility(!loading && (error != null || empty) ? View.VISIBLE : View.GONE);
+        errorContainer.setVisibility(!loading && error != null ? View.VISIBLE : View.GONE);
         errorText.setVisibility(error != null ? View.VISIBLE : View.GONE);
         errorText.setText(error);
         MovieCategory category = viewModel.getSelectedCategory().getValue();
         boolean upcoming = category == MovieCategory.UPCOMING;
-        if (viewModel.getSearchQuery().isEmpty()) {
+        String showtimeDate = viewModel.getUpcomingShowtimeDate().getValue();
+        if (upcoming && showtimeDate != null && !showtimeDate.isEmpty()) {
+            emptyText.setText(R.string.movie_showtime_date_filter_empty);
+        } else if (viewModel.getSearchQuery().isEmpty()) {
             emptyText.setText(upcoming ? R.string.movie_upcoming_empty
                     : R.string.movie_now_showing_empty);
         } else {

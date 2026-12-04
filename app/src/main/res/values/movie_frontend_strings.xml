@@ -19,4 +19,8 @@
     <string name="showtimes_not_available">Lịch chiếu chưa khả dụng</string>
     <string name="showtimes_empty">Hiện chưa có lịch chiếu khả dụng cho phim này.</string>
     <string name="profile_empty">Chưa có thông tin tài khoản.</string>
+    <string name="movie_filter_showtime_date">Chọn ngày chiếu</string>
+    <string name="movie_filter_showtime_date_selected">Ngày chiếu %1$s</string>
+    <string name="movie_clear_showtime_date">Bỏ lọc</string>
+    <string name="movie_showtime_date_filter_empty">Không có suất chiếu phù hợp vào ngày đã chọn.</string>
 </resources>

@@ -8,9 +8,6 @@ import retrofit2.http.Body;
 import retrofit2.http.POST;
 
 public interface AdminApi {
-    @POST("rpc/admin_dashboard_stats")
-    Call<JsonObject> getDashboard(@Body EmptyBody body);
-
     @POST("rpc/admin_list_entities")
     Call<JsonArray> list(@Body EntityRequest request);
 
@@ -32,7 +29,6 @@ public interface AdminApi {
     @POST("rpc/admin_archive_cinema")
     Call<JsonObject> archiveCinema(@Body CinemaArchiveRequest request);
 
-    final class EmptyBody {}
     final class EntityRequest {
         @SerializedName("p_entity") final String entity;
         public EntityRequest(String entity) { this.entity = entity; }

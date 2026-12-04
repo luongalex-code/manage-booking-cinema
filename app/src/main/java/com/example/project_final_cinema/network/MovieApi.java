@@ -46,6 +46,15 @@ public interface MovieApi {
             @Query("offset") int offset,
             @Query("order") String order);
 
+    @GET("movies?select=" + NOW_SHOWING_COLUMNS + "&publication_status=eq.PUBLISHED"
+            + "&showtimes.status=eq.SCHEDULED")
+    Call<List<Movie>> getUpcomingMoviesOnShowtimeDate(
+            @Query("release_date") String releaseDateFilter,
+            @Query("title") String titleFilter,
+            @Query("showtimes.starts_at") List<String> startFilters,
+            @Query("limit") int limit,
+            @Query("order") String order);
+
     @GET("movies?select=" + MOVIE_COLUMNS + "&publication_status=eq.PUBLISHED&limit=1")
     Call<List<Movie>> getMovieById(
             @Query("id") String idFilter);

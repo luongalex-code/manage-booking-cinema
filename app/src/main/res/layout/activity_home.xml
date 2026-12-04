@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/background"
     android:id="@+id/homeRoot">
-    <!-- Top App Bar Toolbar -->
+
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar_home"
         android:layout_width="0dp"
@@ -197,6 +197,36 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="@dimen/text_label_md" />
             </LinearLayout>
+            <LinearLayout
+                android:id="@+id/upcoming_date_filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_upcoming_showtime_date"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/movie_filter_showtime_date"
+                    android:textAllCaps="false"
+                    app:icon="@drawable/ic_calendar" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_clear_upcoming_showtime_date"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/movie_clear_showtime_date"
+                    android:textAllCaps="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
             <!-- RecyclerView Movie List -->
             <ProgressBar
                 android:id="@+id/progressMovies"
